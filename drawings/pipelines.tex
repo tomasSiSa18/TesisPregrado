@@ -1,0 +1,155 @@
+% Poster versions of the central / local setting pipelines (Figs. "Experimental pipeline..." in PaperQDP.tex).
+% Same colour = same kind of step in every diagram.
+% Page 1 = central, 2 = local, 3 = release designs (central vs local), 4 = measurement experiment (collateral).
+% Build (from drawings/):
+%   pdflatex pipelines.tex && gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=pngalpha -r600 -sOutputFile=pipeline-%d.png pipelines.pdf
+%   latex pipelines.tex && dvisvgm --no-fonts --exact-bbox --page=1- -o pipeline-%p.svg pipelines.dvi
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\definecolor{navy}{HTML}{1B2A5E}
+\definecolor{cData}{HTML}{56B4E9}   % encode / remove row
+\definecolor{cAgg}{HTML}{009E73}    % aggregate
+\definecolor{cNoise}{HTML}{CC79A7}  % noise mechanism M
+\definecolor{cTheo}{HTML}{D55E00}   % trace distance -> eps_theo (orange, as tau in the Bloch figures)
+\definecolor{cExp}{HTML}{0072B2}    % dPD -> eps_exp
+\definecolor{cMeas}{HTML}{F0E442}   % measurement
+\tikzset{
+  every picture/.style={font=\small, color=navy},
+  box/.style={rounded corners, align=center, minimum height=1.2cm,
+    execute at begin node={\thickmuskip=5mu\medmuskip=4mu}},
+  data/.style={box, fill=cData!30},
+  agg/.style={box, fill=cAgg!25},
+  noise/.style={box, fill=cNoise!35},
+  theo/.style={box, fill=cTheo!22},
+  expt/.style={box, fill=cExp!22},
+  theoR/.style={box, fill=cTheo, text=white},
+  exptR/.style={box, fill=cExp, text=white},
+  meas/.style={box, fill=cMeas!55},
+  plain/.style={box, fill=navy!17},
+  outer/.style={draw=navy, line width=1.4pt, rounded corners=8pt, fill=white},
+  inner/.style={draw=navy!70, dashed, line width=1.1pt, rounded corners=8pt, fill=navy!5},
+  mech/.style={draw=navy!70, dashed, line width=1.1pt, rounded corners=8pt},
+  panel/.style={rounded corners=8pt, fill=white},
+  mechlbl/.style={font=\footnotesize\itshape, anchor=north east},
+  looplbl/.style={font=\small\bfseries},
+  arr/.style={-latex, thick, draw=navy},
+}
+\begin{document}
+
+% ---------------- central setting ----------------
+\begin{tikzpicture}[box/.append style={text width=3.3cm}]
+  \draw[outer] (0.3,1.5) rectangle (18.9,-7.4);
+  \node[looplbl, anchor=north west] at (0.45,1.45) {For each column $k = 0, \dots, 7$};
+  \draw[inner] (0.5,-1.0) rectangle (18.7,-5.1);
+  \node[looplbl, anchor=south west] at (0.65,-5.05) {For each row $j = 0, \dots, n-1$};
+  % full dataset
+  \node[data]  (enc)   at (2.6,0)    {\textbf{Encode}\\ $\{\rho_i^k\}_{i=0}^{n-1}$};
+  \node[agg]   (agg)   at (6.5,0)    {\textbf{Aggregate}\\ $\rho^k = \frac{1}{n}\sum_{i}\rho_i^k$};
+  \node[noise] (noise) at (10.8,0)   {\textbf{Noise}\\ $\rho^{\prime k} = \mathcal{M}(\rho^k)$};
+  % neighbouring dataset
+  \node[data]  (rem)    at (2.6,-3.0) {\textbf{Remove row $j$}\\ $\{\rho_i^k\}_{i \neq j}$};
+  \node[agg]   (aggs)   at (6.5,-3.0) {\textbf{Aggregate}\\ $\sigma_j^k = \frac{1}{n-1}\sum_{i \neq j}\rho_i^k$};
+  \node[noise] (noises) at (10.8,-2.3) {\textbf{Noise}\\ $\sigma_j^{\prime k} = \mathcal{M}(\sigma_j^k)$};
+  \node[theo]  (dist)   at (10.8,-4.1) {\textbf{Trace distance}\\ $d_j = \tau(\rho^k, \sigma_j^k)$};
+  \node[expt, text width=4.9cm] (epsj) at (15.9,-2.3) {\textbf{Experimental $\epsilon$ for row $j$}\\ $\epsilon_{exp}^{j} = \max\big(\mathrm{dPD}(\rho^{\prime k}, \sigma_j^{\prime k}),$\\ $\mathrm{dPD}(\sigma_j^{\prime k}, \rho^{\prime k})\big)$};
+  % per-column results
+  \node[theoR, text width=4.6cm] (theo) at (10.8,-6.5) {\textbf{Theoretical $\epsilon$ for column $k$}\\ $\epsilon_{theo}^{k} = \epsilon_{theo}(\max_j d_j)$};
+  \node[exptR, text width=4.6cm] (expk) at (15.9,-6.5) {\textbf{Experimental $\epsilon$ for column $k$}\\ $\epsilon_{exp}^{k} = \max_j \epsilon_{exp}^{j}$};
+  % arrows
+  \draw[arr] (enc) -- (agg);
+  \draw[arr] (agg) -- (noise);
+  \draw[arr] (enc) -- (rem);
+  \draw[arr] (rem) -- (aggs);
+  \draw[arr] (noise.east) -| (epsj.north);
+  \draw[arr] (noises) -- (epsj);
+  \draw[arr] (aggs.east) -- (8.45,-3.0) |- (noises.west);
+  \draw[arr] (8.45,-3.0) |- ([yshift=-0.25cm]dist.west);
+  \fill (8.65,0) circle (1.8pt);
+  \draw[arr] (8.65,0) |- ([yshift=0.25cm]dist.west);
+  \draw[arr] (dist) -- (theo);
+  \draw[arr] (epsj) -- (expk);
+\end{tikzpicture}
+
+% ---------------- local setting ----------------
+\begin{tikzpicture}[box/.append style={text width=5.6cm}]
+  \draw[outer] (0.3,1.5) rectangle (18.9,-6.4);
+  \node[looplbl, anchor=north west] at (0.45,1.45) {For each variable $k$ in its own qubit};
+  \draw[inner] (0.5,-1.0) rectangle (18.7,-4.2);
+  \node[looplbl, anchor=south west] at (0.65,-4.15) {For each pair $c < c'$};
+  \node[data]  (enc)   at (6.0,0)    {\textbf{Encode all $K$ categories}\\[2pt] $\{\rho_c\}_{c=0}^{K-1}$};
+  \node[noise] (noise) at (13.2,0)   {\textbf{Noise}\\ $\rho^{\prime}_c = \mathcal{M}(\rho_c)$};
+  \node[theo]  (dist)  at (6.0,-2.6) {\textbf{Trace distance}\\ $d_{cc'} = \tau(\rho_c, \rho_{c'})$};
+  \node[expt]  (epsp)  at (13.2,-2.6) {\textbf{Experimental $\epsilon$ for pair $\{c, c'\}$}\\[2pt] $\epsilon_{exp}^{cc'} = \max\big(\mathrm{dPD}(\rho^{\prime}_c, \rho^{\prime}_{c'}),$\\ $\mathrm{dPD}(\rho^{\prime}_{c'}, \rho^{\prime}_c)\big)$};
+  \node[theoR] (theo) at (6.0,-5.4)  {\textbf{Theoretical $\epsilon$ of variable $k$}\\ $\epsilon_{theo}(\max_{c,c'} d_{cc'})$};
+  \node[exptR] (expk) at (13.2,-5.4) {\textbf{Experimental $\epsilon$ of variable $k$}\\ $\max_{c,c'} \epsilon_{exp}^{cc'}$};
+  \draw[arr] (enc) -- (noise);
+  \draw[arr] (enc) -- (dist);
+  \draw[arr] (noise) -- (epsp);
+  \draw[arr] (dist) -- (theo);
+  \draw[arr] (epsp) -- (expk);
+\end{tikzpicture}
+
+% ---------------- release designs: central vs local ----------------
+\begin{tikzpicture}[box/.append style={text width=2.8cm, minimum height=1.1cm}]
+  % central
+  \node[looplbl, anchor=west] at (0.3,2.0) {Central release};
+  \draw[outer] (0.3,-1.1) rectangle (2.7,1.5);
+  \node[looplbl, anchor=north west] at (0.4,1.45) {Data subject};
+  \node[data, text width=1.2cm] at (1.5,-0.2) {$\rho_i$};
+  \draw[outer] (3.4,-1.1) rectangle (18.9,1.5);
+  \node[looplbl, anchor=north west] at (3.5,1.45) {Data holder};
+  \draw[mech] (3.7,-0.95) rectangle (14.1,0.95);
+  \node[mechlbl] at (14.05,0.93) {central QDP mechanism};
+  \node[data]  (call)   at (5.4,-0.25)  {$\rho_0, \dots, \rho_{n-1}$};
+  \node[agg]   (cagg)   at (8.9,-0.25)  {\textbf{Aggregate}\\ $\rho = \frac{1}{n}\sum_i \rho_i$};
+  \node[noise] (cnoise) at (12.4,-0.25) {\textbf{Noise}\\ $\rho^{\prime} = \mathcal{M}(\rho)$};
+  \node[meas]  (cmeas)  at (16.4,-0.25) {\textbf{Measure}\\ $N$ copies of $\rho^{\prime}$};
+  \draw[arr] (2.7,-0.2) -- (3.4,-0.2);
+  \draw[arr] (call) -- (cagg);
+  \draw[arr] (cagg) -- (cnoise);
+  \draw[arr] (cnoise) -- (cmeas);
+  \node[font=\small\bfseries] at (16.4,-1.5) {$\epsilon_{total} = N\epsilon$};
+  % local
+  \node[looplbl, anchor=west] at (0.3,-2.6) {Local release};
+  \draw[outer] (0.3,-5.7) rectangle (13.9,-3.1);
+  \node[looplbl, anchor=north west] at (0.4,-3.15) {Data subject $i$};
+  \draw[mech] (0.6,-5.55) rectangle (8.9,-3.65);
+  \node[mechlbl] at (8.85,-3.67) {local QDP mechanism};
+  \node[data]  (li)     at (2.4,-4.85)  {\textbf{Encode}\\ $\rho_i$};
+  \node[noise] (lnoise) at (6.9,-4.85)  {\textbf{Own noise}\\ $\rho_i^{\prime} = \mathcal{M}(\rho_i)$};
+  \node[meas]  (lmeas)  at (11.6,-4.85) {\textbf{Measure}\\ one copy of $\rho_i^{\prime}$};
+  \draw[outer] (14.6,-5.7) rectangle (18.9,-3.1);
+  \node[looplbl, anchor=north west] at (14.7,-3.15) {Data holder};
+  \node[plain] (lcur)   at (16.75,-4.85) {Collects the $n$ outcomes};
+  \draw[arr] (li) -- (lnoise);
+  \draw[arr] (lnoise) -- (lmeas);
+  \draw[arr] (13.9,-4.85) -- (14.6,-4.85);
+  \node[font=\small\bfseries] at (16.75,-6.1) {$\epsilon_{total} = \epsilon$};
+\end{tikzpicture}
+
+% ---------------- measurement experiment (collateral) ----------------
+\begin{tikzpicture}[box/.append style={text width=2.8cm}]
+  \fill[panel] (0.1,1.4) rectangle (19.1,-4.9);
+  \draw[inner] (7.4,1.0) rectangle (18.9,-3.95);
+  \node[looplbl, anchor=south west] at (7.55,-3.9) {Repeat $R = 2000$ times (same random numbers in both branches)};
+  \node[data] (data) at (1.9,-1.3) {\textbf{Data}\\ \texttt{collateral}\\ $n = 1000$, $K = 4$};
+  \node[data] (enc)  at (5.4,-1.3) {\textbf{Encode}\\ one qubit per\\ data subject};
+  % branch B
+  \node[plain] (nb) at (9.4,0)    {\textbf{Baseline B}\\ no noise};
+  \node[meas]  (mb) at (13.0,0)   {\textbf{Measure in $X$}\\ once per data subject};
+  \node[plain] (fb) at (16.6,0)   {\textbf{Statistic}\\ $F_B$ = fraction of $+$};
+  % branch C
+  \node[noise] (nc) at (9.4,-2.6) {\textbf{Noise}\\ $\rho_i^{\prime} = \mathcal{M}(\rho_i)$};
+  \node[meas]  (mc) at (13.0,-2.6) {\textbf{Measure in $X$}\\ once per data subject};
+  \node[plain] (fc) at (16.6,-2.6) {\textbf{Correct}\\ $\hat{F} = \frac{1}{2} + \frac{F_C - 1/2}{s}$};
+  \draw[arr] (data) -- (enc);
+  \draw[arr] (enc.east) -- ++(0.45,0) |- (nb.west);
+  \draw[arr] (enc.east) -- ++(0.45,0) |- (nc.west);
+  \draw[arr] (nb) -- (mb);
+  \draw[arr] (mb) -- (fb);
+  \draw[arr] (nc) -- (mc);
+  \draw[arr] (mc) -- (fc);
+  \node[anchor=north, font=\small\bfseries] at (13.15,-4.1) {$\Rightarrow$ distributions of $F_B$ and $\hat{F}$ over the $R$ repetitions};
+\end{tikzpicture}
+
+\end{document}

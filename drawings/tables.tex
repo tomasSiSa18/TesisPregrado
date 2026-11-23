@@ -1,0 +1,82 @@
+% Poster versions of the results tables of PaperQDP.tex: page 1 = central (Table 5), 2 = local (Table 6), 3 = measurement (Table 7).
+% eps_theo / Theo. in orange and eps_exp / Sim. in blue, as in the pipeline diagrams.
+% Build (from drawings/):
+%   pdflatex tables.tex && gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=pngalpha -r600 -sOutputFile=table-%d.png tables.pdf
+%   latex tables.tex && dvisvgm --no-fonts --exact-bbox --page=1- -o table-%p.svg tables.dvi
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,booktabs,colortbl}
+\definecolor{navy}{HTML}{1B2A5E}
+\definecolor{cTheo}{HTML}{D55E00}
+\definecolor{cExp}{HTML}{0072B2}
+\arrayrulecolor{navy}
+\newcommand{\et}{\textcolor{cTheo}{$\boldsymbol{\epsilon_{theo}}$}}
+\newcommand{\ee}{\textcolor{cExp}{$\boldsymbol{\epsilon_{exp}}$}}
+\newcommand{\T}{\textcolor{cTheo}{\textbf{Theo.}}}
+\newcommand{\Sm}{\textcolor{cExp}{\textbf{Sim.}}}
+\tikzset{panel/.style={fill=white, rounded corners=8pt, inner sep=10pt, text=navy}}
+\begin{document}
+
+% ---------------- Table 5: central ----------------
+\begin{tikzpicture}
+\node[panel]{%
+\begin{tabular}{clccccccc}
+  \toprule
+  & & \multicolumn{7}{c}{All values $\times 10^{-3}$} \\
+  \cmidrule(l){3-9}
+  & & & \multicolumn{2}{c}{DEP} & \multicolumn{2}{c}{PAD} & \multicolumn{2}{c}{GAD} \\
+  \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(l){8-9}
+  $k$ & Variable(s) & $\max_j d_j$ & \et & \ee & \et & \ee & \et & \ee \\
+  \midrule
+  0 & \texttt{collateral}                                 & 0.567 & 1.133 & 0.608 & 1.789 & 0.758 & 2.733 & 0.887 \\
+  1 & \texttt{purpose}                                    & 0.513 & 1.026 & 0.520 & 1.620 & 0.639 & 2.475 & 0.739 \\
+  2 & \texttt{credit\_history}                            & 0.675 & 1.349 & 0.817 & 2.130 & 1.051 & 3.253 & 1.267 \\
+  3 & \texttt{housing}                                    & 0.709 & 1.416 & 0.927 & 2.236 & 1.255 & 3.415 & 1.566 \\
+  4 & \texttt{other\_installment\_plans}                  & 0.773 & 1.545 & 1.150 & 2.439 & 1.595 & 3.725 & 2.080 \\
+  5 & \texttt{status\_savings}, \texttt{month\_duration}  & 0.788 & 1.574 & 1.187 & 2.486 & 1.594 & 3.796 & 2.000 \\
+  6 & \texttt{years\_employment}, \texttt{credit\_amount} & 0.806 & 1.611 & 1.192 & 2.544 & 1.625 & 3.885 & 2.080 \\
+  7 & \texttt{status\_account}                            & 0.708 & 1.414 & 0.943 & 2.234 & 1.020 & 3.411 & 1.100 \\
+  \midrule
+  \multicolumn{3}{l}{\textbf{Sum over $k$}} & \textbf{11.068} & \textbf{7.345} & \textbf{17.478} & \textbf{9.537} & \textbf{26.694} & \textbf{11.721} \\
+  \midrule
+  \multicolumn{2}{l}{All 8 qubits, joint ($D = 256$)} & 0.999 & 227.670 & 199.849 & -- & -- & -- & -- \\
+  \bottomrule
+\end{tabular}};
+\end{tikzpicture}
+
+% ---------------- Table 6: local ----------------
+\begin{tikzpicture}
+\node[panel]{%
+\begin{tabular}{lcccccccc}
+  \toprule
+  & & & \multicolumn{2}{c}{DEP} & \multicolumn{2}{c}{PAD} & \multicolumn{2}{c}{GAD} \\
+  \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(l){8-9}
+  Variable & $K$ & $\max_{c,c'} d_{cc'}$ & \et & \ee & \et & \ee & \et & \ee \\
+  \midrule
+  \texttt{collateral}                & 4  & 1     & 1.099 & 1.099 & 1.425 & 1.425 & 1.763 & 1.763 \\
+  \texttt{purpose}                   & 10 & 1     & 1.099 & 1.099 & 1.425 & 1.425 & 1.763 & 1.763 \\
+  \texttt{credit\_history}           & 5  & 0.951 & 1.065 & 1.049 & 1.388 & 1.365 & 1.721 & 1.693 \\
+  \texttt{housing}                   & 3  & 0.866 & 1.005 & 0.962 & 1.318 & 1.257 & 1.645 & 1.567 \\
+  \texttt{other\_installment\_plans} & 3  & 0.866 & 1.005 & 0.962 & 1.318 & 1.257 & 1.645 & 1.567 \\
+  \texttt{status\_account} (ordinal) & 4  & 1     & 1.099 & 1.099 & 1.425 & 1.117 & 1.763 & 1.290 \\
+  \bottomrule
+\end{tabular}};
+\end{tikzpicture}
+
+% ---------------- Table 7: measurement ----------------
+\begin{tikzpicture}
+\node[panel]{%
+\begin{tabular}{lcccccccccc}
+  \toprule
+  & & & \multicolumn{2}{c}{$E[F_C]$} & \multicolumn{2}{c}{Std.\ dev.\ of $F_C$} & \multicolumn{2}{c}{$E[\hat{F}]$} & \multicolumn{2}{c}{Std.\ dev.\ of $\hat{F}$} \\
+  \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(l){10-11}
+  Mechanism & $s$ & $\epsilon_{meas}$ & \T & \Sm & \T & \Sm & \T & \Sm & \T & \Sm \\
+  \midrule
+  No noise (B: $F_B$) & --    & --    & --     & --     & --      & --      & 0.4500 & 0.4500 & 0.01044 & 0.01027 \\
+  DEP                 & 0.500 & 1.099 & 0.4750 & 0.4751 & 0.01465 & 0.01426 & 0.4500 & 0.4502 & 0.02931 & 0.02852 \\
+  PAD                 & 0.612 & 1.425 & 0.4694 & 0.4694 & 0.01404 & 0.01364 & 0.4500 & 0.4500 & 0.02293 & 0.02227 \\
+  GAD                 & 0.707 & 1.763 & 0.4646 & 0.4646 & 0.01340 & 0.01304 & 0.4500 & 0.4500 & 0.01895 & 0.01844 \\
+  \bottomrule
+\end{tabular}};
+\end{tikzpicture}
+
+\end{document}
