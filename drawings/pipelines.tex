@@ -1,6 +1,7 @@
 % Poster versions of the central / local setting pipelines (Figs. "Experimental pipeline..." in PaperQDP.tex).
 % Same colour = same kind of step in every diagram.
-% Page 1 = central, 2 = local, 3 = release designs (central vs local), 4 = measurement experiment (collateral).
+% Page 1 = central, 2 = local, 3 = release designs (central vs local), 4 = measurement experiment (collateral),
+% 5 = measurement experiment stacked vertically (poster box 6).
 % Build (from drawings/):
 %   pdflatex pipelines.tex && gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=pngalpha -r600 -sOutputFile=pipeline-%d.png pipelines.pdf
 %   latex pipelines.tex && dvisvgm --no-fonts --exact-bbox --page=1- -o pipeline-%p.svg pipelines.dvi
@@ -150,6 +151,31 @@
   \draw[arr] (nc) -- (mc);
   \draw[arr] (mc) -- (fc);
   \node[anchor=north, font=\small\bfseries] at (13.15,-4.1) {$\Rightarrow$ distributions of $F_B$ and $\hat{F}$ over the $R$ repetitions};
+\end{tikzpicture}
+
+% ---------------- measurement experiment, vertical (poster box 6) ----------------
+\begin{tikzpicture}[box/.append style={text width=2.9cm}]
+  \fill[panel] (-0.25,0.95) rectangle (7.65,-12.15);
+  \node[data, text width=4.2cm] (data) at (3.7,0)    {\textbf{Data}\\ \texttt{collateral}\\ $n = 1000$, $K = 4$};
+  \node[data, text width=4.2cm] (enc)  at (3.7,-2.1) {\textbf{Encode}\\ one qubit per\\ data subject};
+  \draw[inner] (-0.05,-3.75) rectangle (7.45,-10.7);
+  % branch B (left)
+  \node[plain] (nb) at (1.75,-4.75) {\textbf{Baseline B}\\ no noise};
+  \node[meas]  (mb) at (1.75,-6.75) {\textbf{Measure in $X$}\\ once per\\ data subject};
+  \node[plain] (fb) at (1.75,-8.75) {\textbf{Statistic}\\ $F_B$ = fraction of $+$};
+  % branch C (right)
+  \node[noise] (nc) at (5.65,-4.75) {\textbf{Noise}\\ $\rho_i^{\prime} = \mathcal{M}(\rho_i)$};
+  \node[meas]  (mc) at (5.65,-6.75) {\textbf{Measure in $X$}\\ once per\\ data subject};
+  \node[plain] (fc) at (5.65,-8.75) {\textbf{Correct}\\ $\hat{F} = \frac{1}{2} + \frac{F_C - 1/2}{s}$};
+  \node[looplbl, align=center] at (3.7,-10.1) {Repeat $R = 2000$ times\\ (same random numbers in both branches)};
+  \draw[arr] (data) -- (enc);
+  \draw[arr] (enc.south) -- ++(0,-0.45) -| (nb.north);
+  \draw[arr] (enc.south) -- ++(0,-0.45) -| (nc.north);
+  \draw[arr] (nb) -- (mb);
+  \draw[arr] (mb) -- (fb);
+  \draw[arr] (nc) -- (mc);
+  \draw[arr] (mc) -- (fc);
+  \node[font=\small\bfseries, align=center] at (3.7,-11.45) {$\Rightarrow$ distributions of $F_B$ and $\hat{F}$\\ over the $R$ repetitions};
 \end{tikzpicture}
 
 \end{document}
