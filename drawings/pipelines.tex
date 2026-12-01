@@ -1,9 +1,11 @@
 % Poster versions of the central / local setting pipelines (Figs. "Experimental pipeline..." in PaperQDP.tex).
 % Same colour = same kind of step in every diagram.
 % Page 1 = central, 2 = local, 3 = release designs (central vs local), 4 = measurement experiment (collateral),
-% 5 = measurement experiment stacked vertically (poster box 6).
+% 5 = measurement experiment stacked vertically (poster box 6), 6-10 = page 3 with one part highlighted (slides).
 % Build (from drawings/):
-%   pdflatex pipelines.tex && gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=pngalpha -r600 -sOutputFile=pipeline-%d.png pipelines.pdf
+%   pdflatex pipelines.tex
+%   gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=pngalpha -r600 -sPageList=1-5 -sOutputFile=pipeline-%d.png pipelines.pdf
+%   gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=pngalpha -r600 -sPageList=6-10 -sOutputFile=pipeline-3-step%d.png pipelines.pdf
 %   latex pipelines.tex && dvisvgm --no-fonts --exact-bbox --page=1- -o pipeline-%p.svg pipelines.dvi
 \documentclass[tikz,border=4pt]{standalone}
 \usepackage{amsmath}
@@ -35,6 +37,65 @@
   looplbl/.style={font=\small\bfseries},
   arr/.style={-latex, thick, draw=navy},
 }
+% Release diagram (pages 3, 6-10). \releasediagram{n}: 0 = plain, 1 = encode, 2 = noise, 3 = central QDP mechanism,
+% 4 = local QDP mechanism, 5 = measure. n > 0 highlights that part and fades the rest; the canvas never changes size (slide build-up).
+\newcommand{\relstep}{0}
+\newcommand{\relmech}{3}
+% \relside{n}: the mechanism drawn next is the one highlighted in step n
+\newcommand{\relside}[1]{\renewcommand{\relmech}{#1}\colorlet{inmech}{navy!45}%
+  \ifnum\relstep=0 \colorlet{inmech}{navy}\fi\ifnum\relstep=#1 \colorlet{inmech}{navy}\fi}
+\tikzset{
+  hot/.style={fill=#1, draw=navy, line width=1.8pt, font=\small\bfseries\boldmath},
+  dim/.style={fill=#1!16, text=navy!45},
+  % part={step}{colour}: highlighted in its step, faded in the others
+  part/.code 2 args={\ifnum\relstep>0 \ifnum\relstep=#1 \pgfkeysalso{/tikz/hot=#2}\else\pgfkeysalso{/tikz/dim=#2}\fi\fi},
+  % same for the boxes inside the mechanism, which keep their normal colours in their mechanism step
+  mpart/.code 2 args={\ifnum\relstep=\relmech \else\pgfkeysalso{/tikz/part={#1}{#2}}\fi},
+  marr/.style={arr, draw=inmech},
+  mframe/.code={\ifnum\relstep=\relmech \pgfkeysalso{/tikz/draw=navy, /tikz/line width=1.8pt, /tikz/fill=navy!10}\else\pgfkeysalso{/tikz/draw=inmech!70}\fi},
+  mtext/.code={\ifnum\relstep=\relmech \pgfkeysalso{/tikz/font=\footnotesize\itshape\bfseries}\else\pgfkeysalso{/tikz/text=inmech}\fi},
+}
+\newcommand{\releasediagram}[1]{%
+  \renewcommand{\relstep}{#1}%
+  \colorlet{faded}{navy!45}\colorlet{budget}{navy!45}%
+  \ifnum#1=0 \colorlet{faded}{navy}\colorlet{budget}{navy}\fi
+  \ifnum#1=5 \colorlet{budget}{navy}\fi
+\begin{tikzpicture}[box/.append style={text width=2.8cm, minimum height=1.1cm}, arr/.append style={draw=faded}]
+  \relside{3}% central
+  \node[looplbl, anchor=west] at (0.3,2.0) {Central release};
+  \draw[outer] (0.3,-1.1) rectangle (2.8,1.5);
+  \node[looplbl, anchor=north west] at (0.4,1.45) {Data subject};
+  \node[plain, text width=1.2cm, part={9}{navy}] at (1.55,-0.25) {$x_i$};
+  \draw[outer] (3.5,-1.1) rectangle (18.9,1.5);
+  \node[looplbl, anchor=north west] at (3.6,1.45) {Data holder};
+  \draw[mech, mframe] (3.7,-0.95) rectangle (14.1,0.95);
+  \node[mechlbl, mtext] at (14.05,0.93) {central QDP mechanism};
+  \node[data, mpart={1}{cData}]   (call)   at (5.4,-0.25)  {\textbf{Encode}\\ $\rho_0, \dots, \rho_{n-1}$};
+  \node[agg, mpart={9}{cAgg}]     (cagg)   at (8.9,-0.25)  {\textbf{Aggregate}\\ $\rho = \frac{1}{n}\sum_i \rho_i$};
+  \node[noise, mpart={2}{cNoise}] (cnoise) at (12.4,-0.25) {\textbf{Noise}\\ $\rho^{\prime} = \mathcal{M}(\rho)$};
+  \node[meas, part={5}{cMeas}]    (cmeas)  at (16.4,-0.25) {\textbf{Measure}\\ $N$ copies of $\rho^{\prime}$};
+  \draw[arr] (2.8,-0.25) -- (3.5,-0.25);
+  \draw[marr] (call) -- (cagg);
+  \draw[marr] (cagg) -- (cnoise);
+  \draw[arr] (cnoise) -- (cmeas);
+  \node[font=\small\bfseries, text=budget] at (16.4,-1.5) {$\epsilon_{total} = N\epsilon$};
+  \relside{4}% local
+  \node[looplbl, anchor=west] at (0.3,-2.6) {Local release};
+  \draw[outer] (0.3,-5.7) rectangle (13.9,-3.1);
+  \node[looplbl, anchor=north west] at (0.4,-3.15) {Data subject $i$};
+  \draw[mech, mframe] (0.6,-5.55) rectangle (8.9,-3.65);
+  \node[mechlbl, mtext] at (8.85,-3.67) {local QDP mechanism};
+  \node[data, mpart={1}{cData}]   (li)     at (2.4,-4.85)  {\textbf{Encode}\\ $\rho_i$};
+  \node[noise, mpart={2}{cNoise}] (lnoise) at (6.9,-4.85)  {\textbf{Noise}\\ $\rho_i^{\prime} = \mathcal{M}(\rho_i)$};
+  \node[meas, part={5}{cMeas}]    (lmeas)  at (11.6,-4.85) {\textbf{Measure}\\ one copy of $\rho_i^{\prime}$};
+  \draw[outer] (14.6,-5.7) rectangle (18.9,-3.1);
+  \node[looplbl, anchor=north west] at (14.7,-3.15) {Data holder};
+  \node[plain, part={9}{navy}]    (lcur)   at (16.75,-4.85) {Collects the $n$ outcomes};
+  \draw[marr] (li) -- (lnoise);
+  \draw[arr] (lnoise) -- (lmeas);
+  \draw[arr] (13.9,-4.85) -- (14.6,-4.85);
+  \node[font=\small\bfseries, text=budget] at (16.75,-6.1) {$\epsilon_{total} = \epsilon$};
+\end{tikzpicture}}
 \begin{document}
 
 % ---------------- central setting ----------------
@@ -91,42 +152,7 @@
 \end{tikzpicture}
 
 % ---------------- release designs: central vs local ----------------
-\begin{tikzpicture}[box/.append style={text width=2.8cm, minimum height=1.1cm}]
-  % central
-  \node[looplbl, anchor=west] at (0.3,2.0) {Central release};
-  \draw[outer] (0.3,-1.1) rectangle (2.7,1.5);
-  \node[looplbl, anchor=north west] at (0.4,1.45) {Data subject};
-  \node[data, text width=1.2cm] at (1.5,-0.2) {$\rho_i$};
-  \draw[outer] (3.4,-1.1) rectangle (18.9,1.5);
-  \node[looplbl, anchor=north west] at (3.5,1.45) {Data holder};
-  \draw[mech] (3.7,-0.95) rectangle (14.1,0.95);
-  \node[mechlbl] at (14.05,0.93) {central QDP mechanism};
-  \node[data]  (call)   at (5.4,-0.25)  {$\rho_0, \dots, \rho_{n-1}$};
-  \node[agg]   (cagg)   at (8.9,-0.25)  {\textbf{Aggregate}\\ $\rho = \frac{1}{n}\sum_i \rho_i$};
-  \node[noise] (cnoise) at (12.4,-0.25) {\textbf{Noise}\\ $\rho^{\prime} = \mathcal{M}(\rho)$};
-  \node[meas]  (cmeas)  at (16.4,-0.25) {\textbf{Measure}\\ $N$ copies of $\rho^{\prime}$};
-  \draw[arr] (2.7,-0.2) -- (3.4,-0.2);
-  \draw[arr] (call) -- (cagg);
-  \draw[arr] (cagg) -- (cnoise);
-  \draw[arr] (cnoise) -- (cmeas);
-  \node[font=\small\bfseries] at (16.4,-1.5) {$\epsilon_{total} = N\epsilon$};
-  % local
-  \node[looplbl, anchor=west] at (0.3,-2.6) {Local release};
-  \draw[outer] (0.3,-5.7) rectangle (13.9,-3.1);
-  \node[looplbl, anchor=north west] at (0.4,-3.15) {Data subject $i$};
-  \draw[mech] (0.6,-5.55) rectangle (8.9,-3.65);
-  \node[mechlbl] at (8.85,-3.67) {local QDP mechanism};
-  \node[data]  (li)     at (2.4,-4.85)  {\textbf{Encode}\\ $\rho_i$};
-  \node[noise] (lnoise) at (6.9,-4.85)  {\textbf{Own noise}\\ $\rho_i^{\prime} = \mathcal{M}(\rho_i)$};
-  \node[meas]  (lmeas)  at (11.6,-4.85) {\textbf{Measure}\\ one copy of $\rho_i^{\prime}$};
-  \draw[outer] (14.6,-5.7) rectangle (18.9,-3.1);
-  \node[looplbl, anchor=north west] at (14.7,-3.15) {Data holder};
-  \node[plain] (lcur)   at (16.75,-4.85) {Collects the $n$ outcomes};
-  \draw[arr] (li) -- (lnoise);
-  \draw[arr] (lnoise) -- (lmeas);
-  \draw[arr] (13.9,-4.85) -- (14.6,-4.85);
-  \node[font=\small\bfseries] at (16.75,-6.1) {$\epsilon_{total} = \epsilon$};
-\end{tikzpicture}
+\releasediagram{0}
 
 % ---------------- measurement experiment (collateral) ----------------
 \begin{tikzpicture}[box/.append style={text width=2.8cm}]
@@ -177,5 +203,16 @@
   \draw[arr] (mc) -- (fc);
   \node[font=\small\bfseries, align=center] at (3.7,-11.45) {$\Rightarrow$ distributions of $F_B$ and $\hat{F}$\\ over the $R$ repetitions};
 \end{tikzpicture}
+
+% ---------------- release designs, one part highlighted (slide build-up) ----------------
+\releasediagram{1}
+
+\releasediagram{2}
+
+\releasediagram{3}
+
+\releasediagram{4}
+
+\releasediagram{5}
 
 \end{document}
