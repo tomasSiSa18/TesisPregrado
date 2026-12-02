@@ -77,7 +77,7 @@ TEXT = {
         ("{Local release}", "{Publicación local}"),
         ("anchor=north west] at (0.4,1.45) {Data subject}", r"anchor=north west, align=left] at (0.4,1.45) {Titular\\ de datos}"),
         ("{Data subject $i$}", "{Titular de datos $i$}"),
-        ("{Data holder}", "{Custodio de datos}"),
+        ("{Data holder}", "{Responsable de datos}"),
         ("central QDP mechanism}", "mecanismo central de QDP}"),
         ("local QDP mechanism}", "mecanismo local de QDP}"),
         ("$N$ copies of", "$N$ copias de"),
