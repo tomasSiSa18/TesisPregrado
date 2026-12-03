@@ -91,7 +91,7 @@ TEXT = {
         (r"\textbf{Baseline B}\\ no noise", r"\textbf{Línea base B}\\ sin ruido"),
         ("Measure in $X$", "Medir en $X$"),
         (r"\textbf{Statistic}", r"\textbf{Estadístico}"),
-        ("fraction of $+$", "fracción de $+$"),
+        (r"fraction\\ of $\lvert + \rangle$", r"fracción\\ de $\lvert + \rangle$"),
         (r"\node[plain] (fb) at (16.6,0)", r"\node[plain, text width=2.95cm] (fb) at (16.6,0)"),  # room for "fracción"
         (r"\node[plain] (fc) at (16.6,-2.6)", r"\node[plain, text width=2.95cm] (fc) at (16.6,-2.6)"),
         (r"\textbf{Correct}", r"\textbf{Corregir}"),
