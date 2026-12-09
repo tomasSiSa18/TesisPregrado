@@ -17,6 +17,8 @@
 \let\year\accessyear
 \definecolor{accessblue}{cmyk}{1,0.3,0,0.2}
 \definecolor{greycolor}{cmyk}{0,0,0,.8}
+\definecolor{navy}{HTML}{1B2A5E}
+\definecolor{cData}{HTML}{56B4E9}
 \newlength\qdpabstractwidth\setlength\qdpabstractwidth{\dimexpr\titlewidth-.5em-1.5mm\relax}\let\abstractwidth\qdpabstractwidth
 \raggedbottom
 \def\xfigwd{0pt}
@@ -493,9 +495,9 @@ To be able to propose a useful and relevant project, we first needed to narrow d
   \resizebox{\textwidth}{!}{
     \begin{tikzpicture}[
         font=\small,
-        box/.style={draw, rounded corners, align=center, text width=4.4cm, minimum height=1.0cm, anchor=north},
-        kept/.style={box, fill=gray!20},
-        arr/.style={-latex, thick}
+        box/.style={draw=navy, fill=white, text=navy, rounded corners, align=center, text width=4.4cm, minimum height=1.0cm, anchor=north},
+        kept/.style={box, fill=cData!30},
+        arr/.style={-latex, thick, draw=navy}
       ]
       \node[box] (priv) at (9.6,0) {\textbf{Privacy}};
       \node[kept] (cdp) at (2.7,-1.6) {\textbf{Classical DP (17)}};
@@ -619,7 +621,7 @@ These are variables which are either ranges of an amount (ordinal) or numerical.
 
 The question that remained, however, was: which variables were going to be encoded together? To answer this question we first created all 15 possible arrangements of the 5 numerical and ordinal variables into two pairs and a single variable. Then, we once again used the PhiK method to analyze the correlation between each pair of variables which is documented in Table~\ref{tab:phik_numerical_ordinal} (Appendix~\ref{ap:selected_features}). From this comparison, we concluded that the combination of variables that yielded the smallest correlation in the worst case was \texttt{status\_account} as the lone variable, \texttt{status\_savings} and \texttt{month\_duration} as the first pair, and \texttt{years\_employment} and \texttt{credit\_amount} as the second pair. We chose this combination as the smallest correlation between the worst pair would imply that the qubits carried as little redundant information within each qubit as possible.
 
-Before the encoding definition, we defined a function $\minmax(\min, \max, a)$, which normalizes a value $a \in [\min, \max]$ to $a \in [0 , \pi ]$.
+Before the encoding definition, we defined the function $\minmax$, which normalizes a value $a \in [\min, \max]$ to $a \in [0 , \pi ]$.
 
 \begin{definition}
   ($\min$-$\max$ normalization). Given a value $a \in [\min, \max]$ with $\min, \max \in \mathbb{R}$ we define the function $\minmax$ as
