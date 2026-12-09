@@ -10,6 +10,7 @@
 \usepackage{booktabs}
 \usepackage{float}
 \usepackage{physics}
+\DeclareMathOperator{\minmax}{minmax}
 \usepackage{multirow}
 \let\accessyear\year \let\year\texyear
 \usepackage{quantikz}
@@ -76,11 +77,13 @@ T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \label{sec:introduction}
 \PARstart{N}{owadays} our most important asset is data. From our liked posts, our daily google maps routine all the way with our intention to vote, we are now in a place where companies, governments and third parties want to analyse our data with different intentions. With this in mind it has become crucial to set clear boundaries as to how that data is going to be collected, managed and distributed. One of the tools to set such boundaries is differential privacy. Differential privacy describes a promise that is made by a data holder to a data subject: ``You will not be affected, adversely or otherwise, by allowing your data to be used in any study or analysis, no matter what other studies, data sets, or information sources, are available''~\cite{dwork2014algorithmic}. In other words, differential privacy is the process that a data holder must do in order to ensure that a single data subject's data cannot be extracted from the study as a whole.
 
-On the other hand, quantum information and computation is rapidly becoming mainstream as a response to the growing necessity of larger and faster computation. Quantum computing significantly advances computational capabilities, outperforming its classical counterpart in certain areas. Given the inherent noise of current quantum hardware, one could argue that it is a perfect scenario for differential privacy. In fact, the promise that the data holder makes to the data subject in classical DP will not change in the quantum setting; however, the means that the data holder will take to reach that promise do.
+On the other hand, quantum information and computation is rapidly becoming mainstream as a response to the growing necessity of larger and faster computation. Quantum computing significantly advances computational capabilities, outperforming its classical counterpart in certain areas~\cite[Sec.~1.4.5]{Nielsen_Chuang_2010}. Given the inherent noise of current quantum hardware, one could argue that it is a perfect scenario for differential privacy. In fact, the promise that the data holder makes to the data subject in classical DP will not change in the quantum setting; however, the means that the data holder will take to reach that promise do.
 
-The motivation for this project is to understand the literature that involves techniques of quantum differential privacy, in particular the theoretical privacy budgets derived by Zhou and Ying~\cite{zhou2017differential}, and to contrast those techniques with experimental data collected in a quantum simulation experiment. With these results, the project hopes to open the door to further studies in quantum differential privacy applications, whose results might keep getting better as quantum computing keeps growing.
+The motivation for this project is to understand the literature that involves techniques of quantum differential privacy, in particular the theoretical privacy budgets derived by Zhou and Ying~\cite{zhou2017differential}, and to contrast those techniques with experimental data collected in a quantum simulation experiment.
 
 Our main contributions involve the proposal and subsequent study of a series of experiments that measure the privacy budget $\epsilon$ with which the data is protected, in both the central and local settings of differential privacy, and compare it with the theoretical budget. These experiments were run as quantum simulations in the PennyLane Python framework~\cite{bergholm2018pennylane} using classical data. Since the classical data needs a way to be translated into qubits for the simulator to use, we also propose encoding methods for the various types of variables used throughout the experiments. Finally, we study what happens when the noisy quantum data is measured and released as a classical statistic, and what that release costs in privacy and precision.
+
+Our results show that, in the central setting, the experimental privacy budget was below the theoretical one in all cases. The theoretical privacy budget accounts for the worst case over every pair of states at distance at most $d$, while the leave-one-out pairs handle specifically the neighboring states within the dataset. Since the experimental budget was below the results showed that the dataset doesn't contain the worst possible pair of states which the theoretical does. In the local setting, the experimental budget reached the theoretical bound for categorical variables with an even number of categories. This is due to the fact that their encoding produces two opposite states with the largest possible distance $d=1$ which the theoretical bound accounts for. Finally, the classical release experiment showed that the cost of privacy appears in the standard deviation of the released estimate, which grew 1.8 to 2.8 times after the noise.
 
 The rest of this paper is organized as follows. Section~\ref{sec:background} introduces formal definitions of the topics used throughout this investigation, so that the reader is familiar with each term and methodology used further. Section~\ref{sec:related_work} briefly discusses previous investigations in topics that align with this one. Section~\ref{sec:data_processing_and_analysis} details the processing and analysis made to select, clean and encode the classical variables into usable quantum data. Sections~\ref{sec:finding_epsilon} and~\ref{sec:measurement_release} detail the design of the experiments, and Section~\ref{sec:experimental_results} analyzes their results. Finally, Section~\ref{sec:discussion_and_conclusion} gathers the insights of the investigation as a whole and discusses possible future work.
 
@@ -579,13 +582,13 @@ These are variables which are either ranges of an amount (ordinal) or numerical.
 
 The question that remained, however, was: which variables were going to be encoded together? To answer this question we first created all 15 possible arrangements of the 5 numerical and ordinal variables into two pairs and a single variable. Then, we once again used the PhiK method to analyze the correlation between each pair of variables which is documented in Table~\ref{tab:phik_numerical_ordinal} (Appendix~\ref{ap:selected_features}). From this small investigation it was concluded that the combination of variables that yielded the smallest correlation in the worst case was \texttt{status\_account} as the lone variable, \texttt{status\_savings} and \texttt{month\_duration} as the first pair, and \texttt{years\_employment} and \texttt{credit\_amount} as the second pair. We chose this combination as the smallest correlation between the worst pair would imply that the qubits carried as little redundant information within each qubit as possible.
 
-Before the encoding definition, we defined a function \textbf{minmax}(min, max, a), which normalizes a value $a \in [min , max]$ to $a \in [0 , \pi ]$.
+Before the encoding definition, we defined a function $\minmax(\min, \max, a)$, which normalizes a value $a \in [\min, \max]$ to $a \in [0 , \pi ]$.
 
 \begin{definition}
-  (Min-max normalization). Given a value $a \in [min , max]$ with $min, max \in \mathbb{R}$ we define the function \textbf{minmax} as
+  ($\min$-$\max$ normalization). Given a value $a \in [\min, \max]$ with $\min, \max \in \mathbb{R}$ we define the function $\minmax$ as
 
   \[
-    \textbf{minmax(min, max, a)} = \pi \times \frac{a-min}{max-min}
+    \minmax(\min, \max, a) = \pi \times \frac{a-\min}{\max-\min}
   \]
   \label{def:minmax}
 \end{definition}
@@ -593,17 +596,17 @@ Before the encoding definition, we defined a function \textbf{minmax}(min, max, 
 With this definition the method to encode numerical and ordinal variables is dense angle encoding~\cite{ibm_encoding}, which we define as:
 
 \begin{definition}
-  (Method for encoding numerical and ordinal variables with dense angle encoding). For an ordinal variable with $K$ categories and a numerical variable with range $[n_{Min}, n_{Max}]$, when encoding the ordinal variable with label $c \in \{0, \dots, K-1\}$ and the numerical variable with value $n \in [n_{Min}, n_{Max}]$, the resulting dense angle encoding is given by
+  (Method for encoding numerical and ordinal variables with dense angle encoding). For an ordinal variable with $K$ categories and a numerical variable with range $[n_{\min}, n_{\max}]$, when encoding the ordinal variable with label $c \in \{0, \dots, K-1\}$ and the numerical variable with value $n \in [n_{\min}, n_{\max}]$, the resulting dense angle encoding is given by
 
   \begin{align*}
     \ket{\psi} &= RZ(\phi)RY(\theta)\ket{0},\\
-    \text{with } \phi &= minmax(n_{Min}, n_{Max}, n),\\
-    \text{and } \theta &= minmax(-0.5, K - 0.5, c)
+    \text{with } \phi &= \minmax(n_{\min}, n_{\max}, n),\\
+    \text{and } \theta &= \minmax(-0.5, K - 0.5, c)
   \end{align*}
   \label{def:encoding_dense_angle}
 \end{definition}
 
-Because of the pairing selection, the definition only needs to cover the case where an ordinal variable is paired with a numerical one. Thus it is important to note that the reason \textbf{minmax} is calibrated from $-0.5$ to $K-0.5$ for the ordinal variables is so that the resulting categories cannot reach the poles, which would result in the gate RZ being invalidated. This calibration then sets each category into the middle of a bin of length $\frac{\pi}{K}$. An exception to this definition is the lone variable \texttt{status\_account}, since it does not need this calibration as there is no RZ gate to invalidate, so the range for \textbf{minmax} is $[0, K-1]$.
+Because of the pairing selection, the definition only needs to cover the case where an ordinal variable is paired with a numerical one. Thus it is important to note that the reason $\minmax$ is calibrated from $-0.5$ to $K-0.5$ for the ordinal variables is so that the resulting categories cannot reach the poles, which would result in the gate RZ being invalidated. This calibration then sets each category into the middle of a bin of length $\frac{\pi}{K}$. An exception to this definition is the lone variable \texttt{status\_account}, since it does not need this calibration as there is no RZ gate to invalidate, so the range for $\minmax$ is $[0, K-1]$.
 
 As the reader can observe, thanks to dense angle encoding we can actually reduce the number of qubits necessary for encoding the full 10 variables to 8 which helps reduce the computational toll from the original $2^{10}\times 2^{10}$ matrices with a 1:1 qubit-to-variable encoding to $2^{8}\times 2^{8}$ matrices. The final quantum circuit can be seen in Figure~\ref{fig:quantum_encoding_circuit}.
 
