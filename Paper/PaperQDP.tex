@@ -75,11 +75,11 @@ T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 
 \section{Introduction}
 \label{sec:introduction}
-\PARstart{N}{owadays} our most important asset is data. From our liked posts, our daily google maps routine all the way with our intention to vote, we are now in a place where companies, governments and third parties want to analyse our data with different intentions. With this in mind it has become crucial to set clear boundaries as to how that data is going to be collected, managed and distributed. One of the tools to set such boundaries is differential privacy. Differential privacy describes a promise that is made by a data holder to a data subject: ``You will not be affected, adversely or otherwise, by allowing your data to be used in any study or analysis, no matter what other studies, data sets, or information sources, are available''~\cite{dwork2014algorithmic}. In other words, differential privacy is the process that a data holder must do in order to ensure that a single data subject's data cannot be extracted from the study as a whole.
+\PARstart{N}{owadays} our most important asset is data. From our liked posts, our daily google maps routine all the way with our intention to vote, we are now in a place where companies, governments and third parties want to analyse our data with different intentions. With this in mind it has become crucial to set clear boundaries as to how that data is going to be collected, managed and distributed. One of the tools to set such boundaries is differential privacy (DP). Differential privacy describes a promise that is made by a data holder to a data subject: ``You will not be affected, adversely or otherwise, by allowing your data to be used in any study or analysis, no matter what other studies, data sets, or information sources, are available''~\cite{dwork2014algorithmic}. In other words, differential privacy is the process that a data holder must do in order to ensure that a single data subject's data cannot be extracted from the study as a whole.
 
 On the other hand, quantum information and computation is rapidly becoming mainstream as a response to the growing necessity of larger and faster computation. Quantum computing significantly advances computational capabilities, outperforming its classical counterpart in certain areas~\cite[Sec.~1.4.5]{Nielsen_Chuang_2010}. Given the inherent noise of current quantum hardware, one could argue that it is a perfect scenario for differential privacy. In fact, the promise that the data holder makes to the data subject in classical DP will not change in the quantum setting; however, the means that the data holder will take to reach that promise do.
 
-The motivation for this project is to understand the literature that involves techniques of quantum differential privacy, in particular the theoretical privacy budgets derived by Zhou and Ying~\cite{zhou2017differential}, and to contrast those techniques with experimental data collected in a quantum simulation experiment.
+The motivation for this project is to understand the literature that involves techniques of quantum differential privacy (QDP), in particular the theoretical privacy budgets derived by Zhou and Ying~\cite{zhou2017differential}, and to contrast those techniques with experimental data collected in a quantum simulation experiment.
 
 Our main contributions involve the proposal and subsequent study of a series of experiments that measure the privacy budget $\epsilon$ with which the data is protected, in both the central and local settings of differential privacy, and compare it with the theoretical budget. These experiments were run as quantum simulations in the PennyLane Python framework~\cite{bergholm2018pennylane} using classical data. Since the classical data needs a way to be translated into qubits for the simulator to use, we also propose encoding methods for the various types of variables used throughout the experiments. Finally, we study what happens when the noisy quantum data is measured and released as a classical statistic, and what that release costs in privacy and precision.
 
@@ -95,7 +95,7 @@ In this section we introduce the background that the reader might find useful fo
 \subsection{Quantum Information and Computation}
 
 \begin{definition}
-  (Quantum states~\cite{watrous_quantum_channels}). A quantum state of the system X is described by a density matrix $\rho$ whose entries are complex numbers and whose indices (for both its rows and columns) have been placed in correspondence with the classical state set $\Sigma$.
+  (Quantum states~\cite{watrous_quantum_channels}). A quantum state of a system is described by a density matrix $\rho$ whose entries are complex numbers and whose indices (for both its rows and columns) have been placed in correspondence with the classical state set $\Sigma$. A density matrix is Hermitian ($\rho = \rho^{\dagger}$, where $^{\dagger}$ denotes the conjugate transpose), positive semidefinite (all its eigenvalues are non-negative) and has unit trace (its diagonal entries sum to one).
   In particular, when $\Sigma = \{0, 1\}$ the system is a \textbf{qubit}, and a pure qubit state is a unit vector
   \[
     \ket{\psi} = \alpha\ket{0} + \beta\ket{1}, \qquad \alpha, \beta \in \mathbb{C}, \quad \abs{\alpha}^2 + \abs{\beta}^2 = 1,
@@ -106,8 +106,12 @@ In this section we introduce the background that the reader might find useful fo
     \begin{pmatrix} \abs{\alpha}^2 & \alpha\beta^{*} \\ \alpha^{*}\beta & \abs{\beta}^2
     \end{pmatrix}.
   \]
+
+  Here $\ket{0} = (1, 0)^{T}$ and $\ket{1} = (0, 1)^{T}$ form the computational basis, the bra $\bra{\psi} = \ket{\psi}^{\dagger}$ is the conjugate transpose of the ket $\ket{\psi}$, and $\alpha^{*}$ denotes the complex conjugate of $\alpha$.
   \label{def:quantum_state}
 \end{definition}
+
+The state vectors of a system whose classical state set $\Sigma$ has $D$ elements belong to the complex vector space $\mathbb{C}^{D}$, called its Hilbert space $\mathcal{H}$, and its density matrices are $D \times D$ matrices acting on it. A qubit has $\mathcal{H}_2 = \mathbb{C}^{2}$, and a system of $n$ qubits has dimension $D = 2^{n}$.
 
 \begin{definition}
   (Mixed state~\cite{zhou2017differential}). A mixed state of a quantum system is an ensemble
@@ -123,6 +127,8 @@ In this section we introduce the background that the reader might find useful fo
   \]
 
   thus the resulting $\rho_{\mathbb{E}}$ will be the density matrix representation of the ensemble.
+
+  Here the system is in the pure state $\ket{\psi_i}$ with probability $p_i$, so $p_i \geq 0$ and $\sum_{i} p_i = 1$. Throughout this paper we use the terms density operator and density matrix interchangeably.
   \label{def:mixed_state}
 \end{definition}
 
@@ -130,6 +136,12 @@ In this section we introduce the background that the reader might find useful fo
   (Quantum channel~\cite{watrous_quantum_channels}). A quantum channel describes a linear mapping over density matrices.
   \label{def:quantum_channel}
 \end{definition}
+
+Every quantum channel $\mathcal{E}$ can be written in its operator-sum representation~\cite[Sec.~8.2.3]{Nielsen_Chuang_2010}
+\[
+  \mathcal{E}(\rho) = \sum_{k} E_k \rho E_k^{\dagger}, \qquad \sum_{k} E_k^{\dagger} E_k = I,
+\]
+where the matrices $E_k$ are called the Kraus operators of the channel and $I$ is the identity matrix. This form guarantees that $\mathcal{E}(\rho)$ is again a density matrix, with the condition on the right keeping its trace equal to one.
 
 Quantum channels are important as they are the generalization of an operation over a quantum state, and in the case of this project we need to use operations such as the depolarizing channel, which is defined thanks to this general definition.
 
@@ -145,15 +157,29 @@ Quantum channels are important as they are the generalization of an operation ov
   \]
   and its density matrix is
   \[
-    \ket{\psi}\bra{\psi} = \frac{\mathbb{I} + \sin\theta\cos\phi\, X + \sin\theta\sin\phi\, Y + \cos\theta\, Z}{2},
+    \ket{\psi}\bra{\psi} = \frac{I + \sin\theta\cos\phi\, X + \sin\theta\sin\phi\, Y + \cos\theta\, Z}{2},
   \]
   which corresponds to the point $(\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$ on the surface of the Bloch sphere. Mixed states are convex combinations of pure states, so they correspond to points inside the sphere: every state can be written as
   \[
-    \rho = \frac{\mathbb{I} + xX + yY + zZ}{2}, \qquad x^2 + y^2 + z^2 \leq 1,
+    \rho = \frac{I + xX + yY + zZ}{2}, \qquad x^2 + y^2 + z^2 \leq 1,
   \]
-  where $(x, y, z)$ is its Bloch vector. The completely mixed state $\mathbb{I}/2$ sits at the center, $(0, 0, 0)$.
+  where $(x, y, z)$ is its Bloch vector. The completely mixed state $I/2$ sits at the center, $(0, 0, 0)$.
   \label{def:bloch_representation}
 \end{definition}
+
+Here $X$, $Y$ and $Z$ are the Pauli matrices
+\[
+  X =
+  \begin{pmatrix} 0 & 1 \\ 1 & 0
+  \end{pmatrix}, \quad
+  Y =
+  \begin{pmatrix} 0 & -i \\ i & 0
+  \end{pmatrix}, \quad
+  Z =
+  \begin{pmatrix} 1 & 0 \\ 0 & -1
+  \end{pmatrix},
+\]
+whose eigenvectors correspond to the two points where the $x$, $y$ and $z$ axes, respectively, cross the sphere. For instance, $Z$ gives $\ket{0}$ and $\ket{1}$, and $X$ gives $\ket{\pm} = (\ket{0} \pm \ket{1})/\sqrt{2}$, the basis used for the measurements of Section~\ref{sec:measurement_release}.
 
 
 
@@ -161,12 +187,14 @@ Quantum channels are important as they are the generalization of an operation ov
   (Trace distance~\cite{zhou2017differential}). It is the distance between two density operators and it is defined by:
 
   \[
-    \tau(\rho, \sigma) = \frac{1}{2}Tr\abs{\rho - \sigma}
+    \tau(\rho, \sigma) = \frac{1}{2}\Tr\abs{\rho - \sigma}
   \]
 
-  where $Tr(x)$ is the trace of the matrix $x$.
+  where $\Tr(x)$ is the trace of the matrix $x$.
   \label{def:trace_distance}
 \end{definition}
+
+Here $\abs{A} = \sqrt{A^{\dagger}A}$ is the absolute value of a matrix~\cite[Sec.~9.2.1]{Nielsen_Chuang_2010}, not of its entries, so $\Tr\abs{\rho - \sigma}$ is the sum of the absolute values of the eigenvalues of $\rho - \sigma$. The trace distance lies in $[0, 1]$: it is $0$ only when $\rho = \sigma$, and $1$ when the two states can be told apart perfectly by a measurement.
 
 Another useful form to define the trace distance in terms of vectors, by Nielsen \& Chuang~\cite{Nielsen_Chuang_2010}, is
 
@@ -178,6 +206,8 @@ Another useful form to define the trace distance in terms of vectors, by Nielsen
   \]
   \label{def:trace_distance_vector}
 \end{definition}
+
+Here $\norm{(x, y, z)} = \sqrt{x^2 + y^2 + z^2}$ is the Euclidean norm (length) of a vector in $\mathbb{R}^3$. Since $\vec{u}$ and $\vec{v}$ are the Bloch vectors of Definition~\ref{def:bloch_representation}, for two qubit states $\rho$ and $\sigma$ with Bloch vectors $\vec{u}$ and $\vec{v}$ this gives the same value as Definition~\ref{def:trace_distance}, $\tau(\rho, \sigma) = \tau(\vec{u}, \vec{v})$.
 
 Figure~\ref{fig:bloch_sphere} shows these definitions on the Bloch sphere: a pure state $\rho$ on the surface with its angles $\theta$ and $\phi$, a mixed state $\sigma$ inside the sphere, and the trace distance between them as half the Euclidean distance between their Bloch vectors.
 
@@ -195,18 +225,20 @@ Figure~\ref{fig:bloch_sphere} shows these definitions on the Bloch sphere: a pur
     \sum_m K^{\dagger}_{m}K_{m} = I
   \]
 
-  with $I$ being the identity of the density operator (i.e., for a qubit, $I$ is the $2\times2$ identity matrix).
+  with $I$ the identity on the Hilbert space of the system (i.e., for a qubit, $I$ is the $2\times2$ identity matrix), where each index $m$ labels one possible outcome of the measurement.
   \label{def:quantum_measurement}
 \end{definition}
 
-When talking about quantum differential privacy below, it will not really matter what the quantum state collapses into. Given this liberty, we can define a POVM (Positive Operator-Valued Measure) which is a simplification over the measurement where we get a set of matrices $M = \{M_m\}$ with $M_m = K^{\dagger}_{m}K_{m}$ $\forall m$. This is possible since we only care about the probabilities, and so $p_m = Tr(K_{m} \rho K^{\dagger}_{m}) = Tr(M_m\rho)$.
+When talking about quantum differential privacy below, it will not really matter what the quantum state collapses into. Given this liberty, we can define a POVM (Positive Operator-Valued Measure) which is a simplification over the measurement where we get a set of matrices $M = \{M_m\}$ with $M_m = K^{\dagger}_{m}K_{m}$ $\forall m$. This is possible since we only care about the probabilities, and so $p_m = \Tr(K_{m} \rho K^{\dagger}_{m}) = \Tr(M_m\rho)$.
+
+Each $M_m$ is positive semidefinite and, by the condition of Definition~\ref{def:quantum_measurement}, $\sum_m M_m = I$. For matrices we write $A \leq B$ when $B - A$ is positive semidefinite, so every POVM element satisfies $0 \leq M_m \leq I$; these are the matrices $M$ over which Definition~\ref{def:dpd} takes its supremum, excluding $M = 0$.
 
 \begin{definition}
   (Quantum noise~\cite{zhou2017differential}). It is an inherent physical process that occurs on the quantum state that causes it to change in some way.
   \label{def:quantum_noise}
 \end{definition}
 
-For the purposes of this investigation we are interested in three types of noise: generalized amplitude damping, phase-amplitude damping and depolarizing noise. Each one of these types represents a unique physical process which is summarized in greater detail in \cite{song2025hybrid} and \cite{zhou2017differential}. The definitions of the noise channels are:
+For the purposes of this investigation we are interested in three types of noise: generalized amplitude damping, phase-amplitude damping and depolarizing noise. Each one of these types represents a unique physical process which is summarized in greater detail in \cite{song2025hybrid} and \cite{zhou2017differential}. We write $\mathcal{E}$ for a noise channel and $\mathcal{M}$ when the channel is used as a privacy mechanism. The definitions of the noise channels are:
 
 \begin{definition}
   (Generalized amplitude damping mechanism~\cite{zhou2017differential}). The generalized amplitude damping channel operation ($\mathcal{E}_{GAD}$) over a density matrix $\rho$ is defined as
@@ -303,7 +335,7 @@ In their investigation Dwork and Roth~\cite{dwork2014algorithmic} formalize the 
   \[
     \Pr[\mathcal{K}(x) \in S] \leq e^{\epsilon} \Pr[\mathcal{K}(x^{\prime}) \in S] + \delta.
   \]
-  If $\delta = 0$, we say that $\mathcal{K}$ is $\epsilon$-differentially private.
+  Informally, $\delta$ is the probability with which this bound is allowed to fail. If $\delta = 0$, we say that $\mathcal{K}$ is $\epsilon$-differentially private.
   \label{def:dp}
 \end{definition}
 
@@ -316,6 +348,7 @@ In order to bound this $\epsilon$, we define the privacy loss of an output as:
   \[
     \mathcal{L}^{(\xi)}_{\mathcal{K}(x) \| \mathcal{K}(x^{\prime})} = \ln\left(\frac{\Pr[\mathcal{K}(x) = \xi]}{\Pr[\mathcal{K}(x^{\prime}) = \xi]}\right)
   \]
+  where the symbol $\|$ separates the two output distributions being compared.
   \label{def:privacy_loss}
 \end{definition}
 
@@ -331,11 +364,13 @@ For the purpose of our investigation we were interested in the two settings that
 As mentioned in Section~\ref{sec:introduction}, the promise of differential privacy does not change in the quantum setting, but the means to reach it do. Zhou and Ying~\cite{zhou2017differential} define quantum differential privacy as follows
 
 \begin{definition}
-  (Quantum differential privacy~\cite{zhou2017differential}). Let $d \in (0,1]$ and $\epsilon,\delta \geq 0$ be three constants. A quantum operation $\mathcal{E}$ is $(\epsilon, \delta)$-differentially private if for every POVM $M = \{M_m\}$, for all outputs $S \subseteq Out(M)$ and for all inputs $\rho, \sigma$ such that $\tau(\rho, \sigma)\leq d$, it holds that:
+  (Quantum differential privacy~\cite{zhou2017differential}). Let $d \in (0,1]$ and $\epsilon,\delta \geq 0$ be three constants. A quantum operation $\mathcal{E}$ is $(\epsilon, \delta)$-differentially private if for every POVM $M = \{M_m\}$, for all outputs $S \subseteq \mathrm{Out}(M)$ and for all inputs $\rho, \sigma$ such that $\tau(\rho, \sigma)\leq d$, it holds that:
 
   \[
-    Pr[\mathcal{E}(\rho)\in_{M}S] \leq e^{\epsilon} Pr[\mathcal{E}(\sigma)\in_{M}S] + \delta
+    \Pr[\mathcal{E}(\rho)\in_{M}S] \leq e^{\epsilon} \Pr[\mathcal{E}(\sigma)\in_{M}S] + \delta
   \]
+
+  Here $\mathrm{Out}(M)$ is the set of all possible outcomes of the POVM $M$, and $\Pr[\mathcal{E}(\rho) \in_{M} S] = \sum_{m \in S} \Tr(M_m \mathcal{E}(\rho))$ is the probability that measuring $\mathcal{E}(\rho)$ with $M$ gives an outcome in $S$.
   \label{def:qdp}
 \end{definition}
 
@@ -345,13 +380,13 @@ There are many ways to obtain $\epsilon$ in theory; however, Zhou and Ying propo
   (Proportional Distance~\cite{zhou2017differential}). For two density operators $\rho$ and $\sigma$, their proportional distance is defined as:
 
   \[
-    PD(\rho, \sigma) = \sup_{\{M_m\}, m} \max\left(\ln\frac{q_m}{p_m}, \ln\frac{p_m}{q_m}\right)
+    \mathrm{PD}(\rho, \sigma) = \sup_{\{M_m\}, m} \max\left(\ln\frac{q_m}{p_m}, \ln\frac{p_m}{q_m}\right)
   \]
 
-  where the supremum is over all POVMs $\{M_m\}$ and all possible outcomes $m$,
+  where the supremum $\sup$ (the least upper bound) is over all POVMs $\{M_m\}$ and all possible outcomes $m$,
 
   \[
-    p_m \equiv Tr[\rho M_m], \quad q_m \equiv Tr[\sigma M_m]
+    p_m \equiv \Tr[\rho M_m], \quad q_m \equiv \Tr[\sigma M_m]
   \]
 
   are the probabilities of obtaining outcome $m$ when the measurement is performed on $\rho$, $\sigma$, respectively, and we make the conventions $\frac{0}{0} = 1$, $\frac{1}{0} = +\infty$, $\ln 0 = -\infty$, $\ln{+\infty} = +\infty$.
@@ -364,7 +399,7 @@ There are many ways to obtain $\epsilon$ in theory; however, Zhou and Ying propo
   \[
     \mathrm{PD}(\rho, \sigma) = \sup_{\ket{\psi}} \max\left(\ln\frac{\bra{\psi}\rho\ket{\psi}}{\bra{\psi}\sigma\ket{\psi}}, \ln\frac{\bra{\psi}\sigma\ket{\psi}}{\bra{\psi}\rho\ket{\psi}}\right)
   \]
-  where the supremum is over all pure states.
+  where the supremum is over all pure states, and $\bra{\psi}\rho\ket{\psi}$ is the probability of obtaining $\ket{\psi}$ when measuring $\rho$ in a basis that contains $\ket{\psi}$.
   \label{prop:pd_pure_states}
 \end{proposition}
 
@@ -381,7 +416,7 @@ There are many ways to obtain $\epsilon$ in theory; however, Zhou and Ying propo
   \label{def:dpd}
 \end{definition}
 
-As the reader can observe, dPD is the quantum counterpart of the privacy loss of Definition~\ref{def:privacy_loss}, where $\Tr(M\rho)$ plays the role of the $PR[\mathcal{K}(x) = \xi]$, but instead of a single output it takes the largest privacy loss over all outputs of all possible measurements. Now since Definition~\ref{def:qdp} with $\delta = 0$ requires $e^{\epsilon}$ to bound this ratio for every output and in both directions, the smallest $\epsilon$ for a pair of noisy states is exactly their PD~\eqref{eq:pd_dpd}, and thus if we can find dPD in both directions, we can find $\epsilon$. Algorithm~\ref{alg:dpd}~\cite{zhou2017differential} provides a linear programming algorithm in order to compute dPD between two density operators $\sigma$ and $\rho$ with an accuracy of $\mathit{acc}$.
+As the reader can observe, dPD is the quantum counterpart of the privacy loss of Definition~\ref{def:privacy_loss}, where $\Tr(M\rho)$ plays the role of the $\Pr[\mathcal{K}(x) = \xi]$, but instead of a single output it takes the largest privacy loss over all outputs of all possible measurements. Now since Definition~\ref{def:qdp} with $\delta = 0$ requires $e^{\epsilon}$ to bound this ratio for every output and in both directions, the smallest $\epsilon$ for a pair of noisy states is exactly their PD~\eqref{eq:pd_dpd}, and thus if we can find dPD in both directions, we can find $\epsilon$. Algorithm~\ref{alg:dpd}~\cite{zhou2017differential} provides a linear programming algorithm in order to compute dPD between two density operators $\sigma$ and $\rho$ with an accuracy of $\mathit{acc}$.
 
 \begin{algorithm}[!t]
   \caption{Computing $\mathrm{dPD}$ \cite{zhou2017differential}}
@@ -435,6 +470,8 @@ As the reader can observe, dPD is the quantum counterpart of the privacy loss of
     \mathcal{M}_{[k]}(\rho_1, \rho_2, \dots, \rho_k) = \bigotimes_{i=1}^{k} \mathcal{M}_i(\rho_i)
   \]
   for all density operators $\rho_i$ in $\mathcal{H}_i$. Then $\mathcal{M}_{[k]}$ is $\left(\sum_{i=1}^{k} \epsilon_i\right)$-differentially private.
+
+  Here $[k] = \{1, \dots, k\}$, and $\otimes$ denotes the tensor product, which describes the joint state of independent systems.
   \label{cor:composition}
 \end{corollary}
 
@@ -487,7 +524,7 @@ To be able to propose an investigation which was useful and relevant we first ne
 
 We had 17 papers with theory on the classical theory and applications of differential privacy which gave us an idea of the basics and the theory behind the investigation we were developing. From this branch we chose to focus on papers such as \cite{dwork2014algorithmic} which gave the mathematical foundations and motivation of classical differential privacy.
 
-On the other hand, we had another branch of papers which were focused on different levels of quantum privacy. Since we wanted to focus our investigation on quantum differential privacy mechanisms, we chose to skip the 6 papers of Quantum federated learning and 2 of QDP verification as the former is another topic entirely and the latter was based on the verification of the mechanisms themselves. In that regard, we chose a subset of papers on the topics of QDP foundations, QDP mechanisms and some applications of QDP and quantum machine learning (QML).
+On the other hand, we had another branch of papers which were focused on different levels of quantum privacy. Since we wanted to focus our investigation on quantum differential privacy mechanisms, we chose to skip the 6 papers of quantum federated learning (QFL) and 2 of QDP verification as the former is another topic entirely and the latter was based on the verification of the mechanisms themselves. In that regard, we chose a subset of papers on the topics of QDP foundations, QDP mechanisms and some applications of QDP and quantum machine learning (QML).
 
 Among the most interesting ones we chose to investigate further and their contributions to our own investigation were: \cite{watkins2023quantum} in which a hybrid quantum machine learning framework was proposed to allow differential privacy to be used during training. This paper was interesting as it gave us insights on the practical applications that QDP could have. \cite{song2025hybrid} tested different quantum differential privacy mechanisms along with proposing its own \textbf{Lifted} quantum differential privacy, which enhanced the randomness induced in the quantum states. This paper was important as it gave us a detailed explanation on the different quantum noise mechanisms that could be used to provide differential privacy in the quantum setting. \cite{yang2023improved} made an extended analysis to characterize the protection quantum noise can offer in the setting of quantum-classical algorithms. This one was important as it gave us the most and least likely noise mechanisms to give positive QDP results. Finally, in the study of Zhou and Ying~\cite{zhou2017differential}, they define a framework of differential privacy in the quantum setting and examine how different noise mechanisms change the protection of a privacy budget $\epsilon$. This paper became the cornerstone of our investigation as it gave us theoretical bounds and an algorithm to measure and analyze differential privacy with quantum noise mechanisms.
 
@@ -927,9 +964,9 @@ Table~\ref{tab:central_results} compiles the results of the central setting expe
   \end{tabular}
 \end{table*}
 
-In all 24 cases, $\epsilon_{exp} < \epsilon_{theo}$. This is good as $\epsilon_{theo}$ is the upper bound for the privacy budget given by the longest possible distance $d$ among the dataset's leave-one-out pairs, and $\epsilon_{exp}$ is the lower bound. For starters, at every iteration of Algorithm~\ref{alg:dpd} the matrices are $\rho^{\prime}$ and $\sigma^{\prime}$ rotated by a unitary $P$ (lines 6 through 8). When we calculate $\rho_{ii}$ and $\sigma_{ii}$, we are measuring over $\ket{\psi_i} = P\ket{i}$ and because $P$ is unitary, $\ket{\psi_i}$ is a unit vector. From that result, the maximum ratio $r$ of line 4 is the ratio for a particular pure state, which means that the result produced by the algorithm $\epsilon_{exp}^{j}$ is at most $PD(\rho^{\prime}, \sigma_{j}^{\prime})$, since PD is no more than the supremum over all pure states (Proposition~\ref{prop:pd_pure_states}). Next, every leave-one-out pair satisfies $\tau(\rho, \sigma_j) = d_j \leq d = \max_j d_j$, so $(\rho, \sigma_j)$ is one of the pairs covered by the supremum that defines $\epsilon^{d}$, and thus $PD(\rho^{\prime}, \sigma_{j}^{\prime}) \leq \epsilon^{d}$. On the other hand, Theorems~\ref{thm:epsilon_gad} through~\ref{thm:epsilon_dep} guarantee that the mechanism is $\epsilon_{theo}$-differentially private (Definition~\ref{def:qdp} with $\delta = 0$) for every pair of inputs at trace distance at most $d = \max_j d_j$, which includes every leave-one-out pair $(\rho, \sigma_j)$. Taking a single outcome $S = \{m\}$ in Definition~\ref{def:qdp}, the privacy loss (Definition~\ref{def:privacy_loss}) of every outcome of every measurement is at most $\epsilon_{theo}$, and since PD is the largest of these privacy losses (Definition~\ref{def:proportional_distance}), $PD(\mathcal{M}(\rho), \mathcal{M}(\sigma)) \leq \epsilon_{theo}$ for every such pair. As $\epsilon^{d}$ is the supremum over exactly these pairs, $\epsilon^{d} \leq \epsilon_{theo}$. Associating these results, we find the final bound
+In all 24 cases, $\epsilon_{exp} < \epsilon_{theo}$. This is good as $\epsilon_{theo}$ is the upper bound for the privacy budget given by the longest possible distance $d$ among the dataset's leave-one-out pairs, and $\epsilon_{exp}$ is the lower bound. For starters, at every iteration of Algorithm~\ref{alg:dpd} the matrices are $\rho^{\prime}$ and $\sigma^{\prime}$ rotated by a unitary $P$ (lines 6 through 8). When we calculate $\rho_{ii}$ and $\sigma_{ii}$, we are measuring over $\ket{\psi_i} = P\ket{i}$ and because $P$ is unitary, $\ket{\psi_i}$ is a unit vector. From that result, the maximum ratio $r$ of line 4 is the ratio for a particular pure state, which means that the result produced by the algorithm $\epsilon_{exp}^{j}$ is at most $\mathrm{PD}(\rho^{\prime}, \sigma_{j}^{\prime})$, since PD is no more than the supremum over all pure states (Proposition~\ref{prop:pd_pure_states}). Next, every leave-one-out pair satisfies $\tau(\rho, \sigma_j) = d_j \leq d = \max_j d_j$, so $(\rho, \sigma_j)$ is one of the pairs covered by the supremum that defines $\epsilon^{d}$, and thus $\mathrm{PD}(\rho^{\prime}, \sigma_{j}^{\prime}) \leq \epsilon^{d}$. On the other hand, Theorems~\ref{thm:epsilon_gad} through~\ref{thm:epsilon_dep} guarantee that the mechanism is $\epsilon_{theo}$-differentially private (Definition~\ref{def:qdp} with $\delta = 0$) for every pair of inputs at trace distance at most $d = \max_j d_j$, which includes every leave-one-out pair $(\rho, \sigma_j)$. Taking a single outcome $S = \{m\}$ in Definition~\ref{def:qdp}, the privacy loss (Definition~\ref{def:privacy_loss}) of every outcome of every measurement is at most $\epsilon_{theo}$, and since PD is the largest of these privacy losses (Definition~\ref{def:proportional_distance}), $\mathrm{PD}(\mathcal{M}(\rho), \mathcal{M}(\sigma)) \leq \epsilon_{theo}$ for every such pair. As $\epsilon^{d}$ is the supremum over exactly these pairs, $\epsilon^{d} \leq \epsilon_{theo}$. Associating these results, we find the final bound
 \begin{equation}
-  \epsilon_{exp}^{j} \leq PD(\rho^{\prime}, \sigma_{j}^{\prime}) \leq \epsilon^{d} \leq \epsilon_{theo}
+  \epsilon_{exp}^{j} \leq \mathrm{PD}(\rho^{\prime}, \sigma_{j}^{\prime}) \leq \epsilon^{d} \leq \epsilon_{theo}
   \label{eq:final_bound}
 \end{equation}
 for every row $j$, and therefore $\epsilon_{exp} \leq \epsilon^{d}\leq \epsilon_{theo}$.
