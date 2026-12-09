@@ -168,13 +168,22 @@ Quantum channels are important as they are the generalization of an operation ov
 Another useful form to define the trace distance in terms of vectors, by Nielsen \& Chuang~\cite{Nielsen_Chuang_2010}, is
 
 \begin{definition}
-  (Trace distance~\cite[Sec.~9.2.1, Eq.~(9.20)]{Nielsen_Chuang_2010}). It is the distance between the Bloch vectors $u$ and $v$ of two qubit states, defined by:
+  (Trace distance~\cite[Sec.~9.2.1, Eq.~(9.20)]{Nielsen_Chuang_2010}). It is the distance between the Bloch vectors $\vec{u}$ and $\vec{v}$ of two qubit states, defined by:
 
   \[
-    \tau(u, v) = \frac{1}{2}\norm{u - v}
+    \tau(\vec{u}, \vec{v}) = \frac{1}{2}\norm{\vec{u} - \vec{v}}
   \]
   \label{def:trace_distance_vector}
 \end{definition}
+
+Figure~\ref{fig:bloch_sphere} shows these definitions on the Bloch sphere: a pure state $\rho$ on the surface with its angles $\theta$ and $\phi$, a mixed state $\sigma$ inside the sphere, and the trace distance between them as half the Euclidean distance between their Bloch vectors.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.85\columnwidth]{bloch_sphere.png}
+  \caption{Bloch sphere representation of a pure state $\rho$ with Bloch vector $\vec{u}$ and angles $\theta$ and $\phi$, a mixed state $\sigma$ with Bloch vector $\vec{v}$, and their trace distance $\tau(\rho, \sigma) = \frac{1}{2}\norm{\vec{u} - \vec{v}}$.}
+  \label{fig:bloch_sphere}
+\end{figure}
 
 \begin{definition}
   (Quantum measurement~\cite{zhou2017differential}). It is the way to extract information from a quantum system. Mathematically, a measurement is modeled as a set of matrices $M = \{K_m\}$ with the condition of
@@ -562,13 +571,13 @@ The proposed encoding for these types of variables is given by Definition~\ref{d
 
 This encoding ends up with a qubit state in one of $K$ equally distributed points across the equator of the Bloch sphere. We choose to place the qubit on the equator because, from Definition~\ref{def:trace_distance_vector}, we can express $\tau$ in terms of the angle between two points of a circle $\Delta$ and the radius of that circle as $r\sin{\frac{\Delta}{2}}$. With this expression the reader can note that the minimum distance $\tau$ is maximized for all other angles on the sphere when the radius is maximum, which happens at the equator of the sphere. Moreover, one could argue that having a smaller $\theta$ (i.e., the angle of rotation about the y-axis of the Bloch sphere) would reduce $\epsilon$, and one would be right if not for the fact that it comes with the tradeoff of making the categories less distinguishable. In the case where $\theta = 0$, any rotation over the z-axis would be invalidated, since without a rotation over the y-axis it would only add a global phase.
 
-This method assures then that $\tau$ between two categories is at least $\sin(\frac{\pi}{K})$. What this means in theory is that the privacy in the local setting will not change the final $\epsilon$, as regardless of the labels given to any category, the angle between the labels themselves might change, but the possible angles between different categories will remain the same. However, what this encoding does not prevent is the fact that different categories can have different proportions. The labels given to each category can impact the distance $\tau$ between the dataset and that same dataset without a data subject included, which, as will be explained in Section~\ref{sec:finding_epsilon}, is crucial when computing $\epsilon_{exp}$ and $\epsilon_{theo}$ and therefore, in theory, can lead to different results. In Appendix~\ref{ap:label_categorical} we compiled the $c$ values given to each variable's categories.
+This method assures then that $\tau$ between two categories is at least $\sin(\frac{\pi}{K})$. What this means in theory is that the privacy in the local setting will not change the final $\epsilon$, as regardless of the labels given to any category, the angle between the labels themselves might change, but the possible angles between different categories will remain the same. However, what this encoding does not prevent is the fact that different categories can have different proportions. The labels given to each category can impact the distance $\tau$ between the dataset and that same dataset without a data subject included, which, as will be explained in Section~\ref{sec:finding_epsilon}, is crucial when computing $\epsilon_{exp}$ and $\epsilon_{theo}$ and therefore, in theory, can lead to different results. In Appendix~\ref{ap:selected_features} we compiled the $c$ values given to each variable's categories.
 
 \subsubsection{Numerical and ordinal variables}
 
 These are variables which are either ranges of an amount (ordinal) or numerical. An example of these variables is \texttt{month\_duration}, which gives the loan's duration in months. A loan that goes for 4 months is clearly shorter than a loan that goes for 72, thus it is important to preserve that order. The encoding method which we believed would be able to preserve this order was dense angle encoding~\cite{ibm_encoding}.
 
-The question that remained, however, was: which variables were going to be encoded together? To answer this question we first created all 15 possible arrangements of the 5 numerical and ordinal variables into two pairs and a single variable. Then, we once again used the PhiK method to analyze the correlation between each pair of variables which is documented in Table~\ref{tab:phik_numerical_ordinal} (Appendix~\ref{ap:phik_numerical_ordinal}). From this small investigation it was concluded that the combination of variables that yielded the smallest correlation in the worst case was \texttt{status\_account} as the lone variable, \texttt{status\_savings} and \texttt{month\_duration} as the first pair, and \texttt{years\_employment} and \texttt{credit\_amount} as the second pair. We chose this combination as the smallest correlation between the worst pair would imply that the qubits carried as little redundant information within each qubit as possible.
+The question that remained, however, was: which variables were going to be encoded together? To answer this question we first created all 15 possible arrangements of the 5 numerical and ordinal variables into two pairs and a single variable. Then, we once again used the PhiK method to analyze the correlation between each pair of variables which is documented in Table~\ref{tab:phik_numerical_ordinal} (Appendix~\ref{ap:selected_features}). From this small investigation it was concluded that the combination of variables that yielded the smallest correlation in the worst case was \texttt{status\_account} as the lone variable, \texttt{status\_savings} and \texttt{month\_duration} as the first pair, and \texttt{years\_employment} and \texttt{credit\_amount} as the second pair. We chose this combination as the smallest correlation between the worst pair would imply that the qubits carried as little redundant information within each qubit as possible.
 
 Before the encoding definition, we defined a function \textbf{minmax}(min, max, a), which normalizes a value $a \in [min , max]$ to $a \in [0 , \pi ]$.
 
@@ -600,17 +609,7 @@ As the reader can observe, thanks to dense angle encoding we can actually reduce
 
 \begin{figure}[!t]
   \centering
-  \footnotesize
-  \begin{quantikz}[row sep=0.25cm, column sep=0.3cm]
-    \lstick{\texttt{collateral}~~$\ket{0}$}              & \gate{H}          & \gate{R_Z(2\pi c/K)} & \qw \\
-    \lstick{\texttt{purpose}~~$\ket{0}$}                 & \gate{H}          & \gate{R_Z(2\pi c/K)} & \qw \\
-    \lstick{\texttt{credit\_history}~~$\ket{0}$}         & \gate{H}          & \gate{R_Z(2\pi c/K)} & \qw \\
-    \lstick{\texttt{housing}~~$\ket{0}$}                 & \gate{H}          & \gate{R_Z(2\pi c/K)} & \qw \\
-    \lstick{\texttt{other\_installment\_plans}~~$\ket{0}$} & \gate{H}        & \gate{R_Z(2\pi c/K)} & \qw \\
-    \lstick{\shortstack[r]{\texttt{status\_savings}\\\texttt{month\_duration}}~~$\ket{0}$}     & \gate{R_Y(\theta)} & \gate{R_Z(\phi)} & \qw \\
-    \lstick{\shortstack[r]{\texttt{years\_employment}\\\texttt{credit\_amount}}~~$\ket{0}$}    & \gate{R_Y(\theta)} & \gate{R_Z(\phi)} & \qw \\
-    \lstick{\texttt{status\_account}~~$\ket{0}$}         & \gate{R_Y(\theta)} & \qw                 & \qw
-  \end{quantikz}
+  \includegraphics[width=\columnwidth]{circuit.pdf}
   \caption{8-qubit encoding circuit for the 10 selected variables}
   \label{fig:quantum_encoding_circuit}
 \end{figure}
@@ -644,45 +643,7 @@ The first experiment that was carried out was finding the $\epsilon_{theo}$ and 
 
 \begin{figure*}[!t]
   \centering
-  \resizebox{\textwidth}{!}{
-    \begin{tikzpicture}[
-        font=\small,
-        box/.style={draw, rounded corners, align=center, text width=3.3cm, minimum height=1.2cm},
-        arr/.style={-latex, thick}
-      ]
-      % loop frames
-      \draw[rounded corners] (0.3,1.5) rectangle (18.9,-7.4);
-      \node[anchor=north west] at (0.45,1.45) {For each column $k = 0, \dots, 7$};
-      \draw[rounded corners] (0.5,-1.0) rectangle (18.7,-5.1);
-      \node[anchor=south west] at (0.65,-5.05) {For each row $j = 0, \dots, n-1$};
-      % full dataset
-      \node[box] (enc) at (2.6,0) {\textbf{Encode}\\ $\{\rho_i^k\}_{i=0}^{n-1}$};
-      \node[box] (agg) at (6.5,0) {\textbf{Aggregate}\\ $\rho^k = \frac{1}{n}\sum_{i}\rho_i^k$};
-      \node[box] (noise) at (10.8,0) {\textbf{Noise}\\ $\rho^{\prime k} = \mathcal{M}(\rho^k)$};
-      % neighboring dataset
-      \node[box] (rem) at (2.6,-3.0) {\textbf{Remove row $j$}\\ $\{\rho_i^k\}_{i \neq j}$};
-      \node[box] (aggs) at (6.5,-3.0) {\textbf{Aggregate}\\ $\sigma_j^k = \frac{1}{n-1}\sum_{i \neq j}\rho_i^k$};
-      \node[box] (noises) at (10.8,-2.3) {\textbf{Noise}\\ $\sigma_j^{\prime k} = \mathcal{M}(\sigma_j^k)$};
-      \node[box] (dist) at (10.8,-4.1) {\textbf{Trace distance}\\ $d_j = \tau(\rho^k, \sigma_j^k)$};
-      \node[box, text width=4.9cm] (epsj) at (15.9,-2.3) {\textbf{Experimental $\epsilon$ for row $j$} (Alg.~\ref{alg:dpd})\\ $\epsilon_{exp}^{j} = \max\big(\mathrm{dPD}(\rho^{\prime k}, \sigma_j^{\prime k}),$\\ $\mathrm{dPD}(\sigma_j^{\prime k}, \rho^{\prime k})\big)$};
-      % per-column results
-      \node[box, text width=4.1cm] (theo) at (10.8,-6.5) {\textbf{Theoretical $\epsilon$ for column $k$}\\ $\epsilon_{theo}^{k} = \epsilon_{theo}(\max_j d_j)$};
-      \node[box, text width=4.1cm] (expk) at (15.9,-6.5) {\textbf{Experimental $\epsilon$ for column $k$}\\ $\epsilon_{exp}^{k} = \max_j \epsilon_{exp}^{j}$};
-      % arrows
-      \draw[arr] (enc) -- (agg);
-      \draw[arr] (agg) -- (noise);
-      \draw[arr] (enc) -- (rem);
-      \draw[arr] (rem) -- (aggs);
-      \draw[arr] (noise.east) -| (epsj.north);
-      \draw[arr] (noises) -- (epsj);
-      \draw[arr] (aggs.east) -- (8.45,-3.0) |- (noises.west);
-      \draw[arr] (8.45,-3.0) |- ([yshift=-0.25cm]dist.west);
-      \fill (8.65,0) circle (1.5pt);
-      \draw[arr] (8.65,0) |- ([yshift=0.25cm]dist.west);
-      \draw[arr] (dist) -- (theo);
-      \draw[arr] (epsj) -- (expk);
-    \end{tikzpicture}%
-  }
+  \includegraphics[width=\textwidth]{pipeline-1.pdf}
   \caption{Experimental pipeline for finding $\epsilon_{exp}$ and $\epsilon_{theo}$}
   \label{fig:central_setting}
 \end{figure*}
@@ -729,32 +690,7 @@ We have now considered an experiment where a trusted data holder applies the noi
 In the central setting we defined neighbors as two aggregated density matrices, the one for the full 1000 $\rho$ rows and the leave-one-out $\sigma$. In this setting (as mentioned in Section~\ref{sec:background}), however, since it is just one data subject at a time who is privatizing their data, it would not make sense to compare two different data subjects as neighbors, as in reality what the analyst would want to know is ``what was data subject A's original category?''. With this idea, this experiment defines the neighbors as the possible states that each label is encoded into, and because of Definition~\ref{def:qdp} we can compare two states as neighbors by their trace distance $\tau$. This experiment, however, limits the variables we can encode. As mentioned in Section~\ref{subsec:encoding_variables} the numerical variables need to be normalized within the Bloch sphere with the minimum and maximum values of the variables. In the local setting a single data subject has no way to access that data and thus cannot encode it in that manner. With that limitation in mind, this setting calculates the $\epsilon$ for all the categorical variables and the sole variable \texttt{status\_account} since the other two ordinal variables are accompanied in the same qubit by a numerical variable and thus cannot be encoded independently. Figure~\ref{fig:local_setting} shows the pipeline for the local setting experiment.
 \begin{figure*}[!t]
   \centering
-  \resizebox{\textwidth}{!}{%
-    \begin{tikzpicture}[
-        font=\small,
-        box/.style={draw, rounded corners, align=center, text width=5.6cm, minimum height=1.2cm},
-        arr/.style={-latex, thick}
-      ]
-      % pair-loop frame (same width as Fig.~\ref{fig:central_setting}, so both figures share one scale)
-      \draw[rounded corners] (0.3,-1.0) rectangle (18.9,-4.2);
-      \node[anchor=south west] at (0.45,-4.15) {For each pair $\{c, c'\}$, $c < c'$};
-      % all values of the variable
-      \node[box] (enc) at (6.0,0) {\textbf{Encode all $K$ values} (Sec.~\ref{subsec:encoding_variables})\\[3pt] $\{\rho_c\}_{c=0}^{K-1}$};
-      \node[box] (noise) at (13.2,0) {\textbf{Noise}\\ $\rho^{\prime}_c = \mathcal{M}(\rho_c)$};
-      % pair of values
-      \node[box] (dist) at (6.0,-2.6) {\textbf{Trace distance}\\ $d_{cc'} = \tau(\rho_c, \rho_{c'})$};
-      \node[box] (epsp) at (13.2,-2.6) {\textbf{Experimental $\epsilon$ for pair $\{c, c'\}$} (Alg.~\ref{alg:dpd})\\[2pt] $\epsilon_{exp}^{cc'} = \max\big(\mathrm{dPD}(\rho^{\prime}_c, \rho^{\prime}_{c'}),$\\ $\mathrm{dPD}(\rho^{\prime}_{c'}, \rho^{\prime}_c)\big)$};
-      % results for the variable
-      \node[box] (theo) at (6.0,-5.4) {\textbf{Theoretical $\epsilon$ of the variable}\\ $\epsilon_{theo}(\max_{c,c'} d_{cc'})$};
-      \node[box] (expk) at (13.2,-5.4) {\textbf{Experimental $\epsilon$ of the variable}\\ $\max_{c,c'} \epsilon_{exp}^{cc'}$};
-      % arrows
-      \draw[arr] (enc) -- (noise);
-      \draw[arr] (enc) -- (dist);
-      \draw[arr] (noise) -- (epsp);
-      \draw[arr] (dist) -- (theo);
-      \draw[arr] (epsp) -- (expk);
-    \end{tikzpicture}%
-  }
+  \includegraphics[width=\textwidth]{pipeline-2.pdf}
   \caption{Pipeline for the local setting experiment for finding $\epsilon$ for a categorical or ordinal variable}
   \label{fig:local_setting}
 \end{figure*}
@@ -773,50 +709,7 @@ Figure~\ref{fig:release_designs} shows what happens to the data after the pipeli
 
 \begin{figure*}[!t]
   \centering
-  \resizebox{\textwidth}{!}{%
-    \begin{tikzpicture}[
-        font=\small,
-        box/.style={draw, rounded corners, align=center, text width=2.8cm, minimum height=1.1cm, fill=white},
-        noisebox/.style={box, fill=gray!20},
-        group/.style={draw, rounded corners, thick},
-        mech/.style={draw, rounded corners, dashed},
-        lbl/.style={font=\footnotesize\itshape, anchor=north east},
-        arr/.style={-latex, thick}
-      ]
-      % ---------- C: central setting (Sec. V-A) ----------
-      \node[anchor=west] at (0.3,2.0) {\textbf{C: central setting}};
-      \draw[group] (0.3,-1.1) rectangle (2.7,1.5);
-      \node[anchor=north west] at (0.4,1.45) {Data subject};
-      \node[box, text width=1.2cm] (ci) at (1.5,-0.2) {$\rho_i$};
-      \draw[group] (3.4,-1.1) rectangle (18.9,1.5);
-      \node[anchor=north west] at (3.5,1.45) {Data holder};
-      \draw[mech] (3.7,-0.95) rectangle (14.1,0.95);
-      \node[lbl] at (14.05,0.93) {central QDP mechanism (Sec.~\ref{subsec:experiment_central_setting})};
-      \node[box] (call) at (5.4,-0.25) {$\rho_0, \dots, \rho_{n-1}$};
-      \node[box] (cagg) at (8.9,-0.25) {\textbf{Aggregate}\\ $\rho = \frac{1}{n}\sum_i \rho_i$};
-      \node[noisebox] (cnoise) at (12.4,-0.25) {\textbf{Noise}\\ $\rho^{\prime} = \mathcal{M}(\rho)$};
-      \node[box] (cmeas) at (16.4,-0.25) {\textbf{Measure}\\ $N$ copies of $\rho^{\prime}$};
-      \draw[arr] (2.7,-0.2) -- (3.4,-0.2);
-      \draw[arr] (call) -- (cagg);
-      \draw[arr] (cagg) -- (cnoise);
-      \draw[arr] (cnoise) -- (cmeas);
-      \node at (16.4,-1.5) {$\epsilon_{total} = N \cdot \epsilon$ per copy};
-      % ---------- L: local setting (Sec. V-B) ----------
-      \node[anchor=west] at (0.3,-2.6) {\textbf{L: local setting}};
-      \draw[group] (0.3,-5.7) rectangle (13.9,-3.1);
-      \node[anchor=north west] at (0.4,-3.15) {Data subject $i$};
-      \draw[mech] (0.6,-5.55) rectangle (8.9,-3.65);
-      \node[lbl] at (8.85,-3.67) {local QDP mechanism (Sec.~\ref{subsec:experiment_local_setting})};
-      \node[box] (li) at (2.4,-4.85) {\textbf{Encode}\\ $\rho_i$};
-      \node[noisebox] (lnoise) at (6.9,-4.85) {\textbf{Own noise}\\ $\rho_i^{\prime} = \mathcal{M}(\rho_i)$};
-      \node[box] (lmeas) at (11.6,-4.85) {\textbf{Measure}\\ one copy of $\rho_i^{\prime}$};
-      \node[box] (lcur) at (16.4,-4.85) {\textbf{Data holder}\\ collects the outcomes};
-      \draw[arr] (li) -- (lnoise);
-      \draw[arr] (lnoise) -- (lmeas);
-      \draw[arr] (13.9,-4.85) -- (lcur);
-      \node at (16.4,-6.1) {$\epsilon_{total} = \epsilon$ of one data subject};
-    \end{tikzpicture}%
-  }
+  \includegraphics[width=\textwidth]{pipeline-3.pdf}
   \caption{The two methodologies for measuring each setting of quantum differential privacy}
   \label{fig:release_designs}
 \end{figure*}
@@ -982,39 +875,7 @@ With the preliminaries explained, we can use Figure~\ref{fig:measurement_experim
 
 \begin{figure*}[!t]
   \centering
-  \resizebox{\textwidth}{!}{%
-    \begin{tikzpicture}[
-        font=\small,
-        box/.style={draw, rounded corners, align=center, text width=2.8cm, minimum height=1.2cm, fill=white},
-        noisebox/.style={box, fill=gray!20},
-        arr/.style={-latex, thick}
-      ]
-      % repetition frame (same width as Figs. 3--5)
-      \draw[rounded corners] (7.4,1.0) rectangle (18.9,-3.95);
-      \node[anchor=south west] at (7.55,-3.9) {Repeat $R = 2000$ times, with the same random numbers for both branches};
-      % shared steps
-      \node[box] (data) at (1.9,-1.3) {\textbf{Data}\\ \texttt{collateral}\\ $n = 1000$, $K = 4$};
-      \node[box] (enc) at (5.4,-1.3) {\textbf{Encode}\\ one qubit per data subject\\ (Def.~\ref{def:encoding_categorical})};
-      % branch B
-      \node[box] (nb) at (9.4,0) {\textbf{Baseline B}\\ no noise};
-      \node[box] (mb) at (13.0,0) {\textbf{Measure in $X$}\\ once per data subject};
-      \node[box] (fb) at (16.6,0) {\textbf{Statistic}\\ $F_B$ = fraction of $+$};
-      % branch C
-      \node[noisebox] (nc) at (9.4,-2.6) {\textbf{Noise}\\ $\rho_i^{\prime} = \mathcal{M}(\rho_i)$\\ (Table~\ref{tab:shrinking_coefficient})};
-      \node[box] (mc) at (13.0,-2.6) {\textbf{Measure in $X$}\\ once per data subject};
-      \node[box] (fc) at (16.6,-2.6) {\textbf{Correct}\\ $F_C \mapsto \hat{F}$ using \eqref{eq:estimator}};
-      % arrows
-      \draw[arr] (data) -- (enc);
-      \draw[arr] (enc.east) -- ++(0.45,0) |- (nb.west);
-      \draw[arr] (enc.east) -- ++(0.45,0) |- (nc.west);
-      \draw[arr] (nb) -- (mb);
-      \draw[arr] (mb) -- (fb);
-      \draw[arr] (nc) -- (mc);
-      \draw[arr] (mc) -- (fc);
-      % output
-      \node[anchor=north] at (13.15,-4.15) {$\Rightarrow$ distributions of $F_B$ and $\hat{F}$ over the $R$ repetitions (Section~\ref{sec:experimental_results})};
-    \end{tikzpicture}%
-  }
+  \includegraphics[width=\textwidth]{pipeline-4.pdf}
   \caption{Experiment to measure the distributions of $F_B$ and $\hat{F}$ for $\texttt{collateral}$}
   \label{fig:measurement_experiment}
 \end{figure*}
@@ -1174,12 +1035,12 @@ The last results we are going to explore are the ones for the experiment of the 
   \end{tabular}
 \end{table*}
 
-\begin{figure}[!t]
+\begin{figure*}[!t]
   \centering
-  \includegraphics[width=\columnwidth]{histograma_collateral_mecanismos.png}
-  \caption{Density histogram of the fraction of data subjects whose measured state was $\ket{+}$ without noise, $F_B$, and post noise and corrected, $\hat{F}$, for DEP, PAD and GAD (top to bottom)}
+  \includegraphics[width=\textwidth]{histograms.png}
+  \caption{Density histogram of the fraction of data subjects whose measured state was $\ket{+}$ without noise, $F_B$, and post noise and corrected, $\hat{F}$, for DEP, PAD and GAD (left to right)}
   \label{fig:measurement_histograms}
-\end{figure}
+\end{figure*}
 
 We can observe that the mean value of $F_C$ matches the theory and, after the correction $\hat{F}$, the mean value returns to that of $F_B$ yet the standard deviation increases in all cases. The simulated standard deviations are all slightly below the theoretical ones, by $1.6\%$ (for $F_B$) up to $2.9\%$ (for $\hat{F}$ with PAD). Since $1/\sqrt{2R} \approx 1.6\%$ is the typical size of this error (one standard error), and about $95\%$ of runs fall within two standard errors ($3.2\%$), these differences are expected. Moreover, all of them deviate in the same direction because both branches share the same random numbers, so this is a single fluctuation rather than four independent ones.
 
@@ -1211,119 +1072,6 @@ All in all, the investigation achieved its objective, which was to compare and c
 
 \renewcommand{\thelemma}{\Alph{section}.\arabic{lemma}}
 \renewcommand{\theproposition}{\Alph{section}.\arabic{proposition}}
-
-\section{Description of selected features}
-\label{ap:selected_features}
-
-Table~\ref{tab:variables_descriptions} compiles the name, type and description of the variables that were selected for use in the quantum experiments.
-
-\begin{table*}[!t]
-  \caption{Description of the selected variables.}
-  \label{tab:variables_descriptions}
-  \centering
-  \begin{tabular}{llp{0.5\textwidth}}
-    \toprule
-    Name & Type & Description \\
-    \midrule
-    \texttt{status\_account}           & Categorical (Ordinal)     & Status of the existing checking account, in DM (Deutsche Marks) \\
-    \texttt{month\_duration}           & Numerical   & Duration of the credit in months \\
-    \texttt{credit\_amount}            & Numerical   & Credit amount \\
-    \texttt{collateral}                & Categorical & Possible collateral for the loan \\
-    \texttt{purpose}                   & Categorical & Purpose of the credit \\
-    \texttt{credit\_history}           & Categorical & Credit history of the applicant \\
-    \texttt{housing}                   & Categorical & Current housing situation (rented, owned, or free) \\
-    \texttt{years\_employment}         & Categorical (Ordinal)     & Length of time in current employment \\
-    \texttt{status\_savings}           & Categorical (Ordinal)     & Status of the savings account, in DM (Deutsche Marks) \\
-    \texttt{other\_installment\_plans} & Categorical & Whether the client has other installment plans \\
-    \bottomrule
-  \end{tabular}
-\end{table*}
-
-\section{Description of label assigned to each categorical variable}
-\label{ap:label_categorical}
-
-Table~\ref{tab:label_categorical} compiles the labels given to each variable's categories using the scikit-learn Python library.
-
-\begin{table*}[!t]
-  \caption{Assignment of the label given to each categorical variable's category}
-  \label{tab:label_categorical}
-  \centering
-  \begin{tabular}{llc}
-    \toprule
-    Variable & Category & Label \\
-    \midrule
-    \multirow{4}{*}{\texttt{collateral}}
-    & car & 0 \\
-    & none & 1 \\
-    & real estate & 2 \\
-    & savings agreement/life insurance & 3 \\
-    \midrule
-    \multirow{10}{*}{\texttt{purpose}}
-    & business & 0 \\
-    & car (new) & 1 \\
-    & car (used) & 2 \\
-    & domestic appliances & 3 \\
-    & education & 4 \\
-    & furniture/equipment & 5 \\
-    & others & 6 \\
-    & radio/television & 7 \\
-    & repairs & 8 \\
-    & retraining & 9 \\
-    \midrule
-    \multirow{5}{*}{\texttt{credit\_history}}
-    & all credits at this bank paid back duly & 0 \\
-    & critical account/ other credits existing (not at this bank) & 1 \\
-    & delay in paying off in the past & 2 \\
-    & existing credits paid back duly till now & 3 \\
-    & no credits taken/ all credits paid back duly & 4 \\
-    \midrule
-    \multirow{3}{*}{\texttt{housing}}
-    & for free & 0 \\
-    & own & 1 \\
-    & rent & 2 \\
-    \midrule
-    \multirow{3}{*}{\texttt{other\_installment\_plans}}
-    & bank & 0 \\
-    & none & 1 \\
-    & stores & 2 \\
-    \bottomrule
-  \end{tabular}
-\end{table*}
-
-\section{$\phi_{K}$ correlation for all combinations of numerical and ordinal variables}
-\label{ap:phik_numerical_ordinal}
-
-Table~\ref{tab:phik_numerical_ordinal} shows the $\phi_{K}$ correlation results for all combinations of numerical and ordinal variables, as well as their worst correlation between the two pairs.
-
-\begin{table*}[htbp]
-  \caption{Comparison of variable pairs and PhiK metrics}
-  \label{tab:phik_numerical_ordinal}
-  \centering
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lllrrr@{}}
-    \toprule
-    & & & \multicolumn{3}{c}{$\phi_K$} \\
-    \cmidrule(l){4-6}
-    Alone & First pair & Second pair & First pair & Second pair & Worst \\
-    \midrule
-    \texttt{status\_account} & \texttt{status\_savings}, \texttt{month\_duration} & \texttt{years\_employment}, \texttt{credit\_amount} & 0.000 & 0.043 & 0.043 \\
-    \texttt{credit\_amount} & \texttt{status\_account}, \texttt{years\_employment} & \texttt{status\_savings}, \texttt{month\_duration} & 0.088 & 0.000 & 0.088 \\
-    \texttt{status\_savings} & \texttt{status\_account}, \texttt{month\_duration} & \texttt{years\_employment}, \texttt{credit\_amount} & 0.091 & 0.043 & 0.091 \\
-    \texttt{status\_account} & \texttt{status\_savings}, \texttt{credit\_amount} & \texttt{years\_employment}, \texttt{month\_duration} & 0.092 & 0.065 & 0.092 \\
-    \texttt{years\_employment} & \texttt{status\_account}, \texttt{month\_duration} & \texttt{status\_savings}, \texttt{credit\_amount} & 0.091 & 0.092 & 0.092 \\
-    \texttt{month\_duration} & \texttt{status\_account}, \texttt{years\_employment} & \texttt{status\_savings}, \texttt{credit\_amount} & 0.088 & 0.092 & 0.092 \\
-    \texttt{status\_savings} & \texttt{status\_account}, \texttt{credit\_amount} & \texttt{years\_employment}, \texttt{month\_duration} & 0.114 & 0.065 & 0.114 \\
-    \texttt{years\_employment} & \texttt{status\_account}, \texttt{credit\_amount} & \texttt{status\_savings}, \texttt{month\_duration} & 0.114 & 0.000 & 0.114 \\
-    \texttt{credit\_amount} & \texttt{status\_account}, \texttt{month\_duration} & \texttt{status\_savings}, \texttt{years\_employment} & 0.091 & 0.150 & 0.150 \\
-    \texttt{month\_duration} & \texttt{status\_account}, \texttt{credit\_amount} & \texttt{status\_savings}, \texttt{years\_employment} & 0.114 & 0.150 & 0.150 \\
-    \texttt{credit\_amount} & \texttt{status\_account}, \texttt{status\_savings} & \texttt{years\_employment}, \texttt{month\_duration} & 0.200 & 0.065 & 0.200 \\
-    \texttt{month\_duration} & \texttt{status\_account}, \texttt{status\_savings} & \texttt{years\_employment}, \texttt{credit\_amount} & 0.200 & 0.043 & 0.200 \\
-    \texttt{status\_account} & \texttt{status\_savings}, \texttt{years\_employment} & \texttt{credit\_amount}, \texttt{month\_duration} & 0.150 & 0.689 & 0.689 \\
-    \texttt{status\_savings} & \texttt{status\_account}, \texttt{years\_employment} & \texttt{credit\_amount}, \texttt{month\_duration} & 0.088 & 0.689 & 0.689 \\
-    \texttt{years\_employment} & \texttt{status\_account}, \texttt{status\_savings} & \texttt{credit\_amount}, \texttt{month\_duration} & 0.200 & 0.689 & 0.689 \\
-    \bottomrule
-  \end{tabular}
-\end{table*}
 
 \section{Per-qubit noise as a combined mechanism}
 \label{ap:composition_proof}
@@ -1380,6 +1128,109 @@ In this appendix we prove Lemma~\ref{lem:product_channel} which is used in Secti
     = \bigotimes_{i} \mathcal{E}_i(\rho_i).
   \end{align*}
 \end{IEEEproof}
+
+\section{Details of the selected variables}
+\label{ap:selected_features}
+
+This appendix compiles the details of the variables that were selected for use in the quantum experiments. Table~\ref{tab:variables_descriptions} compiles their name, type and description, Table~\ref{tab:label_categorical} the labels given to each categorical variable's categories using the scikit-learn Python library, and Table~\ref{tab:phik_numerical_ordinal} the $\phi_{K}$ correlation results for all combinations of numerical and ordinal variables, as well as their worst correlation between the two pairs.
+
+\begin{table*}[!t]
+  \caption{Description of the selected variables.}
+  \label{tab:variables_descriptions}
+  \centering
+  \begin{tabular}{llp{0.5\textwidth}}
+    \toprule
+    Name & Type & Description \\
+    \midrule
+    \texttt{status\_account}           & Categorical (Ordinal)     & Status of the existing checking account, in DM (Deutsche Marks) \\
+    \texttt{month\_duration}           & Numerical   & Duration of the credit in months \\
+    \texttt{credit\_amount}            & Numerical   & Credit amount \\
+    \texttt{collateral}                & Categorical & Possible collateral for the loan \\
+    \texttt{purpose}                   & Categorical & Purpose of the credit \\
+    \texttt{credit\_history}           & Categorical & Credit history of the applicant \\
+    \texttt{housing}                   & Categorical & Current housing situation (rented, owned, or free) \\
+    \texttt{years\_employment}         & Categorical (Ordinal)     & Length of time in current employment \\
+    \texttt{status\_savings}           & Categorical (Ordinal)     & Status of the savings account, in DM (Deutsche Marks) \\
+    \texttt{other\_installment\_plans} & Categorical & Whether the client has other installment plans \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{table*}[!t]
+  \caption{Assignment of the label given to each categorical variable's category}
+  \label{tab:label_categorical}
+  \centering
+  \begin{tabular}{llc}
+    \toprule
+    Variable & Category & Label \\
+    \midrule
+    \multirow{4}{*}{\texttt{collateral}}
+    & car & 0 \\
+    & none & 1 \\
+    & real estate & 2 \\
+    & savings agreement/life insurance & 3 \\
+    \midrule
+    \multirow{10}{*}{\texttt{purpose}}
+    & business & 0 \\
+    & car (new) & 1 \\
+    & car (used) & 2 \\
+    & domestic appliances & 3 \\
+    & education & 4 \\
+    & furniture/equipment & 5 \\
+    & others & 6 \\
+    & radio/television & 7 \\
+    & repairs & 8 \\
+    & retraining & 9 \\
+    \midrule
+    \multirow{5}{*}{\texttt{credit\_history}}
+    & all credits at this bank paid back duly & 0 \\
+    & critical account/ other credits existing (not at this bank) & 1 \\
+    & delay in paying off in the past & 2 \\
+    & existing credits paid back duly till now & 3 \\
+    & no credits taken/ all credits paid back duly & 4 \\
+    \midrule
+    \multirow{3}{*}{\texttt{housing}}
+    & for free & 0 \\
+    & own & 1 \\
+    & rent & 2 \\
+    \midrule
+    \multirow{3}{*}{\texttt{other\_installment\_plans}}
+    & bank & 0 \\
+    & none & 1 \\
+    & stores & 2 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+  \caption{Comparison of variable pairs and PhiK metrics}
+  \label{tab:phik_numerical_ordinal}
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lllrrr@{}}
+    \toprule
+    & & & \multicolumn{3}{c}{$\phi_K$} \\
+    \cmidrule(l){4-6}
+    Alone & First pair & Second pair & First pair & Second pair & Worst \\
+    \midrule
+    \texttt{status\_account} & \texttt{status\_savings}, \texttt{month\_duration} & \texttt{years\_employment}, \texttt{credit\_amount} & 0.000 & 0.043 & 0.043 \\
+    \texttt{credit\_amount} & \texttt{status\_account}, \texttt{years\_employment} & \texttt{status\_savings}, \texttt{month\_duration} & 0.088 & 0.000 & 0.088 \\
+    \texttt{status\_savings} & \texttt{status\_account}, \texttt{month\_duration} & \texttt{years\_employment}, \texttt{credit\_amount} & 0.091 & 0.043 & 0.091 \\
+    \texttt{status\_account} & \texttt{status\_savings}, \texttt{credit\_amount} & \texttt{years\_employment}, \texttt{month\_duration} & 0.092 & 0.065 & 0.092 \\
+    \texttt{years\_employment} & \texttt{status\_account}, \texttt{month\_duration} & \texttt{status\_savings}, \texttt{credit\_amount} & 0.091 & 0.092 & 0.092 \\
+    \texttt{month\_duration} & \texttt{status\_account}, \texttt{years\_employment} & \texttt{status\_savings}, \texttt{credit\_amount} & 0.088 & 0.092 & 0.092 \\
+    \texttt{status\_savings} & \texttt{status\_account}, \texttt{credit\_amount} & \texttt{years\_employment}, \texttt{month\_duration} & 0.114 & 0.065 & 0.114 \\
+    \texttt{years\_employment} & \texttt{status\_account}, \texttt{credit\_amount} & \texttt{status\_savings}, \texttt{month\_duration} & 0.114 & 0.000 & 0.114 \\
+    \texttt{credit\_amount} & \texttt{status\_account}, \texttt{month\_duration} & \texttt{status\_savings}, \texttt{years\_employment} & 0.091 & 0.150 & 0.150 \\
+    \texttt{month\_duration} & \texttt{status\_account}, \texttt{credit\_amount} & \texttt{status\_savings}, \texttt{years\_employment} & 0.114 & 0.150 & 0.150 \\
+    \texttt{credit\_amount} & \texttt{status\_account}, \texttt{status\_savings} & \texttt{years\_employment}, \texttt{month\_duration} & 0.200 & 0.065 & 0.200 \\
+    \texttt{month\_duration} & \texttt{status\_account}, \texttt{status\_savings} & \texttt{years\_employment}, \texttt{credit\_amount} & 0.200 & 0.043 & 0.200 \\
+    \texttt{status\_account} & \texttt{status\_savings}, \texttt{years\_employment} & \texttt{credit\_amount}, \texttt{month\_duration} & 0.150 & 0.689 & 0.689 \\
+    \texttt{status\_savings} & \texttt{status\_account}, \texttt{years\_employment} & \texttt{credit\_amount}, \texttt{month\_duration} & 0.088 & 0.689 & 0.689 \\
+    \texttt{years\_employment} & \texttt{status\_account}, \texttt{status\_savings} & \texttt{credit\_amount}, \texttt{month\_duration} & 0.200 & 0.689 & 0.689 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
 
 \clearpage
 \section*{Acknowledgments}

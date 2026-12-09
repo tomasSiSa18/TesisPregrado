@@ -7,8 +7,14 @@
 %   gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=pngalpha -r600 -sPageList=1-5 -sOutputFile=pipeline-%d.png pipelines.pdf
 %   gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=pngalpha -r600 -sPageList=6-10 -sOutputFile=pipeline-3-step%d.png pipelines.pdf
 %   latex pipelines.tex && dvisvgm --no-fonts --exact-bbox --page=1- -o pipeline-%p.svg pipelines.dvi
+% Paper copies (pages 1-4 with the paper's cross-references, see \paperref below):
+%   pdflatex -jobname=pipelines-paper "\newcommand{\paperref}[1]{\space#1}\input{pipelines}"
+%   for n in 1 2 3 4; do gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -dFirstPage=$n -dLastPage=$n -o ../Paper/imgs/pipeline-$n.pdf pipelines-paper.pdf; done
 \documentclass[tikz,border=4pt]{standalone}
 \usepackage{amsmath}
+% Cross-references to the paper (Alg. 1, Sec. IV-C, ...): empty here, filled only in the paper build above.
+% The numbers are typed by hand, so check them against PaperQDP.pdf before rebuilding the paper copies.
+\providecommand{\paperref}[1]{}
 \definecolor{navy}{HTML}{1B2A5E}
 \definecolor{cData}{HTML}{56B4E9}   % encode / remove row
 \definecolor{cAgg}{HTML}{009E73}    % aggregate
@@ -69,7 +75,7 @@
   \draw[outer] (3.5,-1.1) rectangle (18.9,1.5);
   \node[looplbl, anchor=north west] at (3.6,1.45) {Data holder};
   \draw[mech, mframe] (3.7,-0.95) rectangle (14.1,0.95);
-  \node[mechlbl, mtext] at (14.05,0.93) {central QDP mechanism};
+  \node[mechlbl, mtext] at (14.05,0.93) {central QDP mechanism\paperref{(Sec.~V-A)}};
   \node[data, mpart={1}{cData}]   (call)   at (5.4,-0.25)  {\textbf{Encode}\\ $\rho_0, \dots, \rho_{n-1}$};
   \node[agg, mpart={9}{cAgg}]     (cagg)   at (8.9,-0.25)  {\textbf{Aggregate}\\ $\rho = \frac{1}{n}\sum_i \rho_i$};
   \node[noise, mpart={2}{cNoise}] (cnoise) at (12.4,-0.25) {\textbf{Noise}\\ $\rho^{\prime} = \mathcal{M}(\rho)$};
@@ -84,7 +90,7 @@
   \draw[outer] (0.3,-5.7) rectangle (13.9,-3.1);
   \node[looplbl, anchor=north west] at (0.4,-3.15) {Data subject $i$};
   \draw[mech, mframe] (0.6,-5.55) rectangle (8.9,-3.65);
-  \node[mechlbl, mtext] at (8.85,-3.67) {local QDP mechanism};
+  \node[mechlbl, mtext] at (8.85,-3.67) {local QDP mechanism\paperref{(Sec.~V-B)}};
   \node[data, mpart={1}{cData}]   (li)     at (2.4,-4.85)  {\textbf{Encode}\\ $\rho_i$};
   \node[noise, mpart={2}{cNoise}] (lnoise) at (6.9,-4.85)  {\textbf{Noise}\\ $\rho_i^{\prime} = \mathcal{M}(\rho_i)$};
   \node[meas, part={5}{cMeas}]    (lmeas)  at (11.6,-4.85) {\textbf{Measure}\\ one copy of $\rho_i^{\prime}$};
@@ -113,7 +119,7 @@
   \node[agg]   (aggs)   at (6.5,-3.0) {\textbf{Aggregate}\\ $\sigma_j^k = \frac{1}{n-1}\sum_{i \neq j}\rho_i^k$};
   \node[noise] (noises) at (10.8,-2.3) {\textbf{Noise}\\ $\sigma_j^{\prime k} = \mathcal{M}(\sigma_j^k)$};
   \node[theo]  (dist)   at (10.8,-4.1) {\textbf{Trace distance}\\ $d_j = \tau(\rho^k, \sigma_j^k)$};
-  \node[expt, text width=4.9cm] (epsj) at (15.9,-2.3) {\textbf{Experimental $\epsilon$ for row $j$}\\ $\epsilon_{exp}^{j} = \max\big(\mathrm{dPD}(\rho^{\prime k}, \sigma_j^{\prime k}),$\\ $\mathrm{dPD}(\sigma_j^{\prime k}, \rho^{\prime k})\big)$};
+  \node[expt, text width=4.9cm] (epsj) at (15.9,-2.3) {\textbf{Experimental $\epsilon$ for row $j$}\paperref{(Alg.~1)}\\ $\epsilon_{exp}^{j} = \max\big(\mathrm{dPD}(\rho^{\prime k}, \sigma_j^{\prime k}),$\\ $\mathrm{dPD}(\sigma_j^{\prime k}, \rho^{\prime k})\big)$};
   % per-column results
   \node[theoR, text width=4.6cm] (theo) at (10.8,-6.5) {\textbf{Theoretical $\epsilon$ for column $k$}\\ $\epsilon_{theo}^{k} = \epsilon_{theo}(\max_j d_j)$};
   \node[exptR, text width=4.6cm] (expk) at (15.9,-6.5) {\textbf{Experimental $\epsilon$ for column $k$}\\ $\epsilon_{exp}^{k} = \max_j \epsilon_{exp}^{j}$};
@@ -138,10 +144,10 @@
   \node[looplbl, anchor=north west] at (0.45,1.45) {For each variable $k$ in its own qubit};
   \draw[inner] (0.5,-1.0) rectangle (18.7,-4.2);
   \node[looplbl, anchor=south west] at (0.65,-4.15) {For each pair $c < c'$};
-  \node[data]  (enc)   at (6.0,0)    {\textbf{Encode all $K$ categories}\\[2pt] $\{\rho_c\}_{c=0}^{K-1}$};
+  \node[data]  (enc)   at (6.0,0)    {\textbf{Encode all $K$ categories}\paperref{(Sec.~IV-C)}\\[2pt] $\{\rho_c\}_{c=0}^{K-1}$};
   \node[noise] (noise) at (13.2,0)   {\textbf{Noise}\\ $\rho^{\prime}_c = \mathcal{M}(\rho_c)$};
   \node[theo]  (dist)  at (6.0,-2.6) {\textbf{Trace distance}\\ $d_{cc'} = \tau(\rho_c, \rho_{c'})$};
-  \node[expt]  (epsp)  at (13.2,-2.6) {\textbf{Experimental $\epsilon$ for pair $\{c, c'\}$}\\[2pt] $\epsilon_{exp}^{cc'} = \max\big(\mathrm{dPD}(\rho^{\prime}_c, \rho^{\prime}_{c'}),$\\ $\mathrm{dPD}(\rho^{\prime}_{c'}, \rho^{\prime}_c)\big)$};
+  \node[expt]  (epsp)  at (13.2,-2.6) {\textbf{Experimental $\epsilon$ for pair $\{c, c'\}$}\paperref{(Alg.~1)}\\[2pt] $\epsilon_{exp}^{cc'} = \max\big(\mathrm{dPD}(\rho^{\prime}_c, \rho^{\prime}_{c'}),$\\ $\mathrm{dPD}(\rho^{\prime}_{c'}, \rho^{\prime}_c)\big)$};
   \node[theoR] (theo) at (6.0,-5.4)  {\textbf{Theoretical $\epsilon$ of variable $k$}\\ $\epsilon_{theo}(\max_{c,c'} d_{cc'})$};
   \node[exptR] (expk) at (13.2,-5.4) {\textbf{Experimental $\epsilon$ of variable $k$}\\ $\max_{c,c'} \epsilon_{exp}^{cc'}$};
   \draw[arr] (enc) -- (noise);
@@ -160,15 +166,15 @@
   \draw[inner] (7.4,1.0) rectangle (18.9,-3.95);
   \node[looplbl, anchor=south west] at (7.55,-3.9) {Repeat $R = 2000$ times (same random numbers in both branches)};
   \node[data] (data) at (1.9,-1.3) {\textbf{Data}\\ \texttt{collateral}\\ $n = 1000$, $K = 4$};
-  \node[data] (enc)  at (5.4,-1.3) {\textbf{Encode}\\ one qubit per\\ data subject};
+  \node[data] (enc)  at (5.4,-1.3) {\textbf{Encode}\\ one qubit per\\ data subject\paperref{\\ (Def.~4.1)}};
   % branch B
   \node[plain] (nb) at (9.4,0)    {\textbf{Baseline B}\\ no noise};
   \node[meas]  (mb) at (13.0,0)   {\textbf{Measure in $X$}\\ once per data subject};
   \node[plain] (fb) at (16.6,0)   {\textbf{Statistic}\\ $F_B$ = fraction\\ of $\lvert + \rangle$};
   % branch C
-  \node[noise] (nc) at (9.4,-2.6) {\textbf{Noise}\\ $\rho_i^{\prime} = \mathcal{M}(\rho_i)$};
+  \node[noise] (nc) at (9.4,-2.6) {\textbf{Noise}\\ $\rho_i^{\prime} = \mathcal{M}(\rho_i)$\paperref{\\ (Table~3)}};
   \node[meas]  (mc) at (13.0,-2.6) {\textbf{Measure in $X$}\\ once per data subject};
-  \node[plain] (fc) at (16.6,-2.6) {\textbf{Correct}\\ $\hat{F} = \frac{1}{2} + \frac{F_C - 1/2}{s}$};
+  \node[plain] (fc) at (16.6,-2.6) {\textbf{Correct}\\ $\hat{F} = \frac{1}{2} + \frac{F_C - 1/2}{s}$\paperref{\\ using (10)}};
   \draw[arr] (data) -- (enc);
   \draw[arr] (enc.east) -- ++(0.45,0) |- (nb.west);
   \draw[arr] (enc.east) -- ++(0.45,0) |- (nc.west);
