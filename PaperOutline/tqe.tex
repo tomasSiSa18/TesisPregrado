@@ -52,7 +52,7 @@ T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \end{abstract}
 
 \begin{keywords}
-  Differential privacy, Quantum computing, Quantum noise, Privacy budget, Quantum simulations
+  Differential privacy, Quantum computing, Quantum noise, Privacy budget, Quantum simulations, Quantum differential privacy
 \end{keywords}
 
 \titlepgskip=-15pt
@@ -61,182 +61,34 @@ T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 
 \section{Introduction}
 \label{sec:introduction}
-\PARstart{N}{owadays} our most important asset is data. From our liked posts, our daily google maps routine all the way with our intention to vote, we are now in a place where companies, governments and third parties want to analyse our data with different intentions. With this in mind it has become crucial to set clear boundaries as to how that data is going to be collected, managed and distributed. One of the tools to set such boundaries is differential privacy (DP). Differential privacy describes a promise that is made by a data holder to a data subject: ``You will not be affected, adversely or otherwise, by allowing your data to be used in any study or analysis, no matter what other studies, data sets, or information sources, are available''~\cite{dwork2014algorithmic}. In other words, differential privacy is the process that a data holder must do in order to ensure that a single data subject's data cannot be extracted from the study as a whole.
+\PARstart{D}{ata} has become one of today's most valuable assets: from social media activity and daily location history to voting intentions, personal data is collected and analyzed by companies, governments and third parties with different intentions. With this in mind it has become crucial to set clear boundaries as to how that data is going to be collected, managed and distributed. One of the tools to set such boundaries is differential privacy (DP), which describes a promise that is made by a data holder to a data subject: ``You will not be affected, adversely or otherwise, by allowing your data to be used in any study or analysis, no matter what other studies, data sets, or information sources, are available''~\cite{dwork2014algorithmic}. That is, under DP the data of a single data subject cannot be extracted from the study as a whole.
 
-On the other hand, quantum information and computation is rapidly becoming mainstream as a response to the growing necessity of larger and faster computation. Quantum computing significantly advances computational capabilities, outperforming its classical counterpart in certain areas~\cite[Sec.~1.4.5]{Nielsen_Chuang_2010}. Given the inherent noise of current quantum hardware, one could argue that it is a perfect scenario for differential privacy. In fact, the promise that the data holder makes to the data subject in classical DP will not change in the quantum setting; however, the means that the data holder will take to reach that promise do.
+At the same time, quantum information and computation is rapidly becoming mainstream as a response to the growing necessity of larger and faster computation, outperforming classical computing in certain areas~\cite[Sec.~1.4.5]{Nielsen_Chuang_2010}. Given the inherent noise of current quantum hardware, one could argue that it is a natural scenario for differential privacy. The promise that the data holder makes to the data subject in classical DP will not change in the quantum setting. However, the means that the data holder will take to reach that promise do.
 
-The motivation for this project is to understand the literature that involves techniques of quantum differential privacy (QDP), in particular the theoretical privacy budgets derived by Zhou and Ying~\cite{zhou2017differential}, and to contrast those techniques with experimental data collected in a quantum simulation experiment.
+In this work, we contrast the theoretical privacy budgets derived by Zhou and Ying~\cite{zhou2017differential} for quantum noise mechanisms under quantum differential privacy (QDP) with experimental ones. To do so, we first propose a parametrization of existing encoding methods that maps the categorical, ordinal and numerical variables of the German Credit dataset~\cite{hofmann1994german, germancredit2026} into qubit states. We then propose an experimental pipeline that measures the privacy budget $\epsilon$ of the depolarizing, generalized amplitude damping and phase-amplitude damping mechanisms, in both the central and local settings, and compares it with the theoretical budget. Finally, we study what happens when the noisy quantum data is measured and released as a classical statistic, which offers insight into what privacy actually looks like after the release. All experiments were run as quantum simulations in the PennyLane Python framework~\cite{bergholm2018pennylane}.
 
-Our main contributions involve the proposal and subsequent study of a series of experiments that measure the privacy budget $\epsilon$ with which the data is protected, in both the central and local settings of differential privacy, and compare it with the theoretical budget. These experiments were run as quantum simulations in the PennyLane Python framework~\cite{bergholm2018pennylane} using classical data. Since the classical data needs a way to be translated into qubits for the simulator to use, we also propose encoding methods for the various types of variables used throughout the experiments. Finally, we study what happens when the noisy quantum data is measured and released as a classical statistic, and what that release costs in privacy and precision.
+Our results show that, in the central setting, the experimental privacy budget was below the theoretical one in all cases. The theoretical privacy budget accounts for the worst case over every pair of states at distance at most $d$, while the experimental one covers only the leave-one-out pairs of the dataset, which do not include that worst-case pair. Since the experimental budget was below the results showed that the dataset doesn't contain the worst possible pair of states which the theoretical does. In the local setting, the experimental budget reached the theoretical bound for categorical variables with an even number of categories. This is because their encoding produces two opposite states with the largest possible distance $d=1$ which the theoretical bound accounts for. Finally, the classical release experiment showed that the cost of privacy appears in the standard deviation of the released estimate, which grew 1.8 to 2.8 times after the noise.
 
-Our results show that, in the central setting, the experimental privacy budget was below the theoretical one in all cases. The theoretical privacy budget accounts for the worst case over every pair of states at distance at most $d$, while the leave-one-out pairs handle specifically the neighboring states within the dataset. Since the experimental budget was below the results showed that the dataset doesn't contain the worst possible pair of states which the theoretical does. In the local setting, the experimental budget reached the theoretical bound for categorical variables with an even number of categories. This is due to the fact that their encoding produces two opposite states with the largest possible distance $d=1$ which the theoretical bound accounts for. Finally, the classical release experiment showed that the cost of privacy appears in the standard deviation of the released estimate, which grew 1.8 to 2.8 times after the noise.
-
-The rest of this paper is organized as follows. Section~\ref{sec:background} introduces formal definitions of the topics used throughout this paper, so that the reader is familiar with each term and methodology used later. Section~\ref{sec:related_work} briefly discusses previous work on topics that align with ours. Section~\ref{sec:data_processing_and_analysis} details the processing and analysis made to select, clean and encode the classical variables into usable quantum data. Sections~\ref{sec:finding_epsilon} and~\ref{sec:measurement_release} detail the design of the experiments, and Section~\ref{sec:experimental_results} analyzes their results. Finally, Section~\ref{sec:discussion_and_conclusion} gathers the overall insights and discusses possible future work.
+The rest of this paper is organized as follows. Section~\ref{sec:background} fixes the notation and reviews classical and quantum differential privacy. Section~\ref{sec:related_work} discusses related work. Section~\ref{sec:data_processing_and_analysis} describes the dataset and the selection and encoding of its variables into quantum states. Sections~\ref{sec:finding_epsilon} and~\ref{sec:measurement_release} present the design of the experiments, and Section~\ref{sec:experimental_results} analyzes their results. Finally, Section~\ref{sec:discussion_and_conclusion} discusses the results, the limitations of this work and future work.
 
 \section{Background}
 \label{sec:background}
 
-In this section we introduce the background that the reader might find useful for understanding this work. We first present the quantum information concepts used throughout the paper: quantum states, channels, the Bloch sphere, trace distance, measurement, and the noise channels later used as privacy mechanisms. We then present the classical definition of differential privacy and, finally, its quantum counterpart, together with the tools of Zhou and Ying~\cite{zhou2017differential} to obtain $\epsilon$ both theoretically and experimentally.
+This section fixes the notation, presents the noise channels used as privacy mechanisms, and reviews classical and quantum differential privacy, together with the tools of Zhou and Ying~\cite{zhou2017differential} to obtain $\epsilon$ both theoretically and experimentally.
 
-\subsection{Quantum Information and Computation}
+\subsection{Notation and Quantum Noise Channels}
+\label{subsec:notation}
 
-\begin{definition}
-  (Quantum states~\cite{watrous_quantum_channels}). A quantum state of a system is described by a density matrix $\rho$ whose entries are complex numbers and whose indices (for both its rows and columns) have been placed in correspondence with the classical state set $\Sigma$. A density matrix is Hermitian ($\rho = \rho^{\dagger}$, where $^{\dagger}$ denotes the conjugate transpose), positive semidefinite (all its eigenvalues are non-negative) and has unit trace (its diagonal entries sum to one).
-  In particular, when $\Sigma = \{0, 1\}$ the system is a \textbf{qubit}, and a pure qubit state is a unit vector
-  \[
-    \ket{\psi} = \alpha\ket{0} + \beta\ket{1}, \qquad \alpha, \beta \in \mathbb{C}, \quad \abs{\alpha}^2 + \abs{\beta}^2 = 1,
-  \]
-  whose density matrix is the outer product
-  \[
-    \rho = \ket{\psi}\bra{\psi} =
-    \begin{pmatrix} \abs{\alpha}^2 & \alpha\beta^{*} \\ \alpha^{*}\beta & \abs{\beta}^2
-    \end{pmatrix}.
-  \]
+We follow the standard notation of~\cite{Nielsen_Chuang_2010} and only fix here the notation specific to this paper. A qubit state is described either by its Bloch angles $\theta \in [0, \pi]$ and $\phi \in [0, 2\pi)$, with pure states $\ket{\psi} = \cos(\theta/2)\ket{0} + e^{i\phi}\sin(\theta/2)\ket{1}$, or by its Bloch vector $(x, y, z)$, with $\rho = (I + xX + yY + zZ)/2$~\cite{watrous_bloch_sphere}. We denote by $\tau(\rho, \sigma) = \frac{1}{2}\Tr\abs{\rho - \sigma}$ the trace distance between two states, which for qubits with Bloch vectors $\vec{u}$ and $\vec{v}$ equals $\frac{1}{2}\norm{\vec{u} - \vec{v}}$~\cite[Sec.~9.2.1]{Nielsen_Chuang_2010}.
 
-  Here $\ket{0} = (1, 0)^{T}$ and $\ket{1} = (0, 1)^{T}$ form the computational basis, the bra $\bra{\psi} = \ket{\psi}^{\dagger}$ is the conjugate transpose of the ket $\ket{\psi}$, and $\alpha^{*}$ denotes the complex conjugate of $\alpha$.
-  \label{def:quantum_state}
-\end{definition}
-
-The state vectors of a system whose classical state set $\Sigma$ has $D$ elements belong to the complex vector space $\mathbb{C}^{D}$, called its Hilbert space $\mathcal{H}$, and its density matrices are $D \times D$ matrices acting on it. A qubit has $\mathcal{H}_2 = \mathbb{C}^{2}$, and a system of $n$ qubits has dimension $D = 2^{n}$.
+We use three types of noise as privacy mechanisms: generalized amplitude damping (GAD), phase-amplitude damping (PAD) and depolarizing (DEP) noise. Each one represents a distinct physical process, summarized in greater detail in~\cite{song2025hybrid, zhou2017differential}. We write $\mathcal{E}$ for a noise channel and $\mathcal{M}$ when the channel is used as a privacy mechanism.
 
 \begin{definition}
-  (Mixed state~\cite{zhou2017differential}). A mixed state of a quantum system is an ensemble
-
+  (Generalized amplitude damping mechanism~\cite{zhou2017differential}). The generalized amplitude damping channel $\mathcal{E}_{GAD}$ with parameters $\eta$ and $\gamma$ acts on a qubit density matrix $\rho$ as
   \[
-    \mathbb{E} = \{(p_1,\ket{\psi_1}),...,(p_k,\ket{\psi_k})\}
+    \mathcal{E}_{GAD}(\rho) = \sum_{k = 0}^{3}E_{k}\rho E_{k}^{\dagger},
   \]
-
-  which in turn can be represented by the density operator
-
-  \[
-    \rho_{\mathbb{E}} = \sum_{i}p_i\ket{\psi_i}\bra{\psi_i}
-  \]
-
-  thus the resulting $\rho_{\mathbb{E}}$ will be the density matrix representation of the ensemble.
-
-  Here the system is in the pure state $\ket{\psi_i}$ with probability $p_i$, so $p_i \geq 0$ and $\sum_{i} p_i = 1$. Throughout this paper we use the terms density operator and density matrix interchangeably.
-  \label{def:mixed_state}
-\end{definition}
-
-\begin{definition}
-  (Quantum channel~\cite{watrous_quantum_channels}). A quantum channel describes a linear mapping over density matrices.
-  \label{def:quantum_channel}
-\end{definition}
-
-Every quantum channel $\mathcal{E}$ can be written in its operator-sum representation~\cite[Sec.~8.2.3]{Nielsen_Chuang_2010}
-\[
-  \mathcal{E}(\rho) = \sum_{k} E_k \rho E_k^{\dagger}, \qquad \sum_{k} E_k^{\dagger} E_k = I,
-\]
-where the matrices $E_k$ are called the Kraus operators of the channel and $I$ is the identity matrix. This form guarantees that $\mathcal{E}(\rho)$ is again a density matrix, with the condition on the right keeping its trace equal to one.
-
-Quantum channels are important as they are the generalization of an operation over a quantum state, and in the case of this project we need to use operations such as the depolarizing channel, which is defined thanks to this general definition.
-
-\begin{definition}
-  (Bloch sphere~\cite{watrous_quantum_channels}). The Bloch sphere is a useful geometrical representation for a single qubit.
-  \label{def:bloch_sphere}
-\end{definition}
-
-\begin{definition}
-  (Bloch sphere representation of a quantum state~\cite{watrous_bloch_sphere}). A pure qubit state can be written in terms of two angles $\theta \in [0, \pi]$ and $\phi \in [0, 2\pi)$ as
-  \[
-    \ket{\psi} = \cos\left(\frac{\theta}{2}\right)\ket{0} + e^{i\phi}\sin\left(\frac{\theta}{2}\right)\ket{1},
-  \]
-  and its density matrix is
-  \[
-    \ket{\psi}\bra{\psi} = \frac{I + \sin\theta\cos\phi\, X + \sin\theta\sin\phi\, Y + \cos\theta\, Z}{2},
-  \]
-  which corresponds to the point $(\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$ on the surface of the Bloch sphere. Mixed states are convex combinations of pure states, so they correspond to points inside the sphere: every state can be written as
-  \[
-    \rho = \frac{I + xX + yY + zZ}{2}, \qquad x^2 + y^2 + z^2 \leq 1,
-  \]
-  where $(x, y, z)$ is its Bloch vector. The completely mixed state $I/2$ sits at the center, $(0, 0, 0)$.
-  \label{def:bloch_representation}
-\end{definition}
-
-Here $X$, $Y$ and $Z$ are the Pauli matrices
-\[
-  X =
-  \begin{pmatrix} 0 & 1 \\ 1 & 0
-  \end{pmatrix}, \quad
-  Y =
-  \begin{pmatrix} 0 & -i \\ i & 0
-  \end{pmatrix}, \quad
-  Z =
-  \begin{pmatrix} 1 & 0 \\ 0 & -1
-  \end{pmatrix},
-\]
-whose eigenvectors correspond to the two points where the $x$, $y$ and $z$ axes, respectively, cross the sphere. For instance, $Z$ gives $\ket{0}$ and $\ket{1}$, and $X$ gives $\ket{\pm} = (\ket{0} \pm \ket{1})/\sqrt{2}$, the basis used for the measurements of Section~\ref{sec:measurement_release}.
-
-
-
-\begin{definition}
-  (Trace distance~\cite{zhou2017differential}). It is the distance between two density operators and it is defined by:
-
-  \[
-    \tau(\rho, \sigma) = \frac{1}{2}\Tr\abs{\rho - \sigma}
-  \]
-
-  where $\Tr(x)$ is the trace of the matrix $x$.
-  \label{def:trace_distance}
-\end{definition}
-
-Here $\abs{A} = \sqrt{A^{\dagger}A}$ is the absolute value of a matrix~\cite[Sec.~9.2.1]{Nielsen_Chuang_2010}, not of its entries, so $\Tr\abs{\rho - \sigma}$ is the sum of the absolute values of the eigenvalues of $\rho - \sigma$. The trace distance lies in $[0, 1]$: it is $0$ only when $\rho = \sigma$, and $1$ when the two states can be told apart perfectly by a measurement.
-
-Another useful form to define the trace distance in terms of vectors, by Nielsen \& Chuang~\cite{Nielsen_Chuang_2010}, is
-
-\begin{definition}
-  (Trace distance~\cite[Sec.~9.2.1, Eq.~(9.20)]{Nielsen_Chuang_2010}). It is the distance between the Bloch vectors $\vec{u}$ and $\vec{v}$ of two qubit states, defined by:
-
-  \[
-    \tau(\vec{u}, \vec{v}) = \frac{1}{2}\norm{\vec{u} - \vec{v}}
-  \]
-  \label{def:trace_distance_vector}
-\end{definition}
-
-Here $\norm{(x, y, z)} = \sqrt{x^2 + y^2 + z^2}$ is the Euclidean norm (length) of a vector in $\mathbb{R}^3$. Since $\vec{u}$ and $\vec{v}$ are the Bloch vectors of Definition~\ref{def:bloch_representation}, for two qubit states $\rho$ and $\sigma$ with Bloch vectors $\vec{u}$ and $\vec{v}$ this gives the same value as Definition~\ref{def:trace_distance}, $\tau(\rho, \sigma) = \tau(\vec{u}, \vec{v})$.
-
-Figure~\ref{fig:bloch_sphere} shows these definitions on the Bloch sphere: a pure state $\rho$ on the surface with its angles $\theta$ and $\phi$, a mixed state $\sigma$ inside the sphere, and the trace distance between them as half the Euclidean distance between their Bloch vectors.
-
-\begin{figure}[!t]
-  \centering
-  \includegraphics[width=0.85\columnwidth]{bloch_sphere.png}
-  \caption{Bloch sphere representation of a pure state $\rho$ with Bloch vector $\vec{u}$ and angles $\theta$ and $\phi$, a mixed state $\sigma$ with Bloch vector $\vec{v}$, and their trace distance $\tau(\rho, \sigma) = \frac{1}{2}\norm{\vec{u} - \vec{v}}$.}
-  \label{fig:bloch_sphere}
-\end{figure}
-
-\begin{definition}
-  (Quantum measurement~\cite{zhou2017differential}). It is the way to extract information from a quantum system. Mathematically, a measurement is modeled as a set of matrices $M = \{K_m\}$ with the condition of
-
-  \[
-    \sum_m K^{\dagger}_{m}K_{m} = I
-  \]
-
-  with $I$ the identity on the Hilbert space of the system (i.e., for a qubit, $I$ is the $2\times2$ identity matrix), where each index $m$ labels one possible outcome of the measurement.
-  \label{def:quantum_measurement}
-\end{definition}
-
-When talking about quantum differential privacy below, it will not really matter what the quantum state collapses into. Given this liberty, we can define a POVM (Positive Operator-Valued Measure) which is a simplification over the measurement where we get a set of matrices $M = \{M_m\}$ with $M_m = K^{\dagger}_{m}K_{m}$ $\forall m$. This is possible since we only care about the probabilities, and so $p_m = \Tr(K_{m} \rho K^{\dagger}_{m}) = \Tr(M_m\rho)$.
-
-Each $M_m$ is positive semidefinite and, by the condition of Definition~\ref{def:quantum_measurement}, $\sum_m M_m = I$. For matrices we write $A \leq B$ when $B - A$ is positive semidefinite, so every POVM element satisfies $0 \leq M_m \leq I$; these are the matrices $M$ over which Definition~\ref{def:dpd} takes its supremum, excluding $M = 0$.
-
-\begin{definition}
-  (Quantum noise~\cite{zhou2017differential}). It is an inherent physical process that occurs on the quantum state that causes it to change in some way.
-  \label{def:quantum_noise}
-\end{definition}
-
-We are interested in three types of noise: generalized amplitude damping, phase-amplitude damping and depolarizing noise. Each one of these types represents a unique physical process which is summarized in greater detail in \cite{song2025hybrid} and \cite{zhou2017differential}. We write $\mathcal{E}$ for a noise channel and $\mathcal{M}$ when the channel is used as a privacy mechanism. The definitions of the noise channels are:
-
-\begin{definition}
-  (Generalized amplitude damping mechanism~\cite{zhou2017differential}). The generalized amplitude damping channel operation ($\mathcal{E}_{GAD}$) over a density matrix $\rho$ is defined as
-
-  \[
-    \mathcal{E}_{GAD}(\rho) = \sum_{k = 0}^{3}E_{k}\rho E_{k}^{\dagger}
-  \]
-
-  in the 2-dimensional Hilbert space
-
   where
-
   \begin{align*}
     E_0 &= \sqrt{\eta}
     \begin{pmatrix} 1 & 0 \\ 0 & \sqrt{1-\gamma}
@@ -249,72 +101,50 @@ We are interested in three types of noise: generalized amplitude damping, phase-
     \end{pmatrix}, &
     E_3 &= \sqrt{1-\eta}
     \begin{pmatrix} 0 & 0 \\ \sqrt{\gamma} & 0
-    \end{pmatrix}
+    \end{pmatrix}.
   \end{align*}
-
-  and $\eta$ and $\gamma$ are two parameters
-  and the generalized amplitude damping mechanism ($\mathcal{M}_{GAD}$) is the mapping
-
-  \[
-    \mathcal{M}_{GAD}(\rho) = \mathcal{E}_{GAD}(\rho)
-  \]
+  The corresponding mechanism is ${\mathcal{M}_{GAD} = \mathcal{E}_{GAD}}$.
   \label{def:gad}
 \end{definition}
 
 \begin{definition}
-  (Phase damping channel~\cite{zhou2017differential}). The phase damping channel operation ($\mathcal{E}_{PD}$) over a density matrix $\rho$ is defined as
-
+  (Phase damping channel~\cite{zhou2017differential}). The phase damping channel $\mathcal{E}_{PhD}$ with parameter $\lambda$ acts on a qubit density matrix $\rho$ as
   \[
-    \mathcal{E}_{PD}(\rho) = \sum_{k = 0}^{1}E_{k}\rho E_{k}^{\dagger}
+    \mathcal{E}_{PhD}(\rho) = \sum_{k = 0}^{1}E_{k}\rho E_{k}^{\dagger},
   \]
-
-  in the 2-dimensional Hilbert space
-
   where
-
   \[
     E_0 =
     \begin{pmatrix} 1 & 0 \\ 0 & \sqrt{1-\lambda}
     \end{pmatrix}, \quad
     E_1 =
     \begin{pmatrix} 0 & 0 \\ 0 & \sqrt{\lambda}
-    \end{pmatrix}
+    \end{pmatrix}.
   \]
-
-  with $\lambda$ being a parameter
   \label{def:phase_damping}
 \end{definition}
 
 \begin{definition}
-  (Phase-amplitude damping mechanism~\cite{zhou2017differential}). The phase-amplitude damping channel operation ($\mathcal{E}_{PAD}$) over a density matrix $\rho$ in the Hilbert space $\mathcal{H}_2$ is defined as the mapping
-
+  (Phase-amplitude damping mechanism~\cite{zhou2017differential}). The phase-amplitude damping mechanism applies the phase damping channel followed by the generalized amplitude damping channel to a qubit density matrix $\rho$:
   \[
-    \mathcal{M}_{PAD}(\rho) = \mathcal{E}_{GAD}(\mathcal{E}_{PD}(\rho))
+    \mathcal{M}_{PAD}(\rho) = \mathcal{E}_{GAD}(\mathcal{E}_{PhD}(\rho)).
   \]
   \label{def:pad}
 \end{definition}
 
 \begin{definition}
-  (Depolarizing channel mechanism~\cite{zhou2017differential}). The depolarizing channel operation ($\mathcal{E}_{DEP}$) over a density matrix $\rho$ with a Hilbert space dimension $D$ and $I$ the $D \times D$ identity matrix can be represented by the quantum operation
-
+  (Depolarizing channel mechanism~\cite{zhou2017differential}). The depolarizing channel $\mathcal{E}_{DEP}$ with probability parameter $p$ acts on a $D \times D$ density matrix $\rho$ as
   \[
-    \mathcal{E}_{DEP}(\rho) = \frac{pI}{D} + (1-p)\rho
+    \mathcal{E}_{DEP}(\rho) = \frac{pI}{D} + (1-p)\rho,
   \]
-
-  where $p$ is the probability parameter
-
-  and the depolarizing mechanism ($\mathcal{M}_{DEP}$) is the mapping
-
-  \[
-    \mathcal{M}_{DEP}(\rho) = \mathcal{E}_{DEP}(\rho)
-  \]
+  where $I$ is the $D \times D$ identity matrix. The corresponding mechanism is ${\mathcal{M}_{DEP} = \mathcal{E}_{DEP}}$.
   \label{def:dep}
 \end{definition}
 
 
 \subsection{Differential Privacy}
 
-In their work, Dwork and Roth~\cite{dwork2014algorithmic} formalize the promise described in Section~\ref{sec:introduction}. However, for our scope we thought it better to use the definition posed by \cite{zhou2017differential}:
+Dwork and Roth~\cite{dwork2014algorithmic} formalize the promise described in Section~\ref{sec:introduction}; here we follow the formulation of Zhou and Ying~\cite{zhou2017differential}.
 
 \begin{definition}
   (Differential privacy~\cite[Def.~1]{zhou2017differential}). A randomized function $\mathcal{K}$ gives $(\epsilon, \delta)$-differential privacy if for all data sets $x$ and $x^{\prime}$ differing on one single participant, and for any set of possible outcomes $S \subseteq \mathrm{Range}(\mathcal{K})$:
@@ -325,9 +155,9 @@ In their work, Dwork and Roth~\cite{dwork2014algorithmic} formalize the promise 
   \label{def:dp}
 \end{definition}
 
-We are interested in the privacy guarantee $\epsilon$ when $\delta = 0$. The value of $\epsilon$ can be interpreted as a privacy guarantee from the differentially private algorithm as it implies that adding or removing one record (i.e., adding or removing a data subject) in the dataset $x$ will change the probability of any output by a factor of at most $e^{\epsilon}$. In other words, an analyst who wants to analyze the dataset will not be able to reliably tell if a data subject was included in the dataset or not.
+We consider the case $\delta = 0$, in which the privacy budget $\epsilon$ guarantees that adding or removing one record (i.e., one data subject) changes the probability of any output by a factor of at most $e^{\epsilon}$. Hence, an analyst cannot reliably tell whether a data subject was included in the dataset.
 
-In order to bound this $\epsilon$, we define the privacy loss of an output as:
+To measure $\epsilon_{exp}$ in the experiments of Section~\ref{sec:finding_epsilon}, we use the privacy loss of an output.
 
 \begin{definition}
   (Privacy loss~\cite[Sec.~2.3]{dwork2014algorithmic}). Let $x$ and $x^{\prime}$ be data sets differing on one single participant and let $\xi$ be an output of $\mathcal{K}$. The privacy loss incurred by observing $\xi$ is
@@ -338,16 +168,14 @@ In order to bound this $\epsilon$, we define the privacy loss of an output as:
   \label{def:privacy_loss}
 \end{definition}
 
-This privacy loss will be used to experimentally measure $\epsilon_{exp}$ in the experiments explained in Section~\ref{sec:finding_epsilon}.
+We refer to three roles in differential privacy. A \emph{data subject} is an individual whose record is part of the dataset. The \emph{data holder} is the individual or party that collects the records, applies the differentially private mechanism, releases the results and, therefore, makes the promise of Definition~\ref{def:dp}. The \emph{analyst} is whoever receives the released results and wants to learn from them. Since the analyst only sees what the data holder releases, Definition~\ref{def:dp} limits how much the analyst can learn about any single data subject.
 
-Throughout this paper, we refer to three roles that an individual might take in the context of differential privacy. A \textbf{data subject} is an individual whose record is part of the dataset. The \textbf{data holder} is the individual or party of individuals that collects the records, applies the differentially private mechanisms and releases the results. This individual is the one making the promise mentioned in Definition~\ref{def:dp}. The \textbf{analyst} is whoever receives the released results and wants to learn from them. The analyst never sees the original data, only what the data holder releases, which in turn means that Definition~\ref{def:dp} is what limits how much the analyst can learn about any single data subject from the released data.
-
-We consider the two settings that can be thought of when working on differential privacy: \textbf{Central} and \textbf{Local}. The central setting (or curator model, as explained in~\cite{dwork2014algorithmic} and by Definition~\ref{def:dp}) explains how the trusted data holder receives the unprotected data, applies differentially private methods to the data and releases the outputs computed from them. On the other hand, the local setting explains how each data subject is responsible for applying a differentially private method to their own data and then releases the result. In other words, each data subject takes over the part of the data holder's role that applies the mechanism, so the data holder only collects outcomes that are already private and no longer needs to be trusted.
+We consider the two settings of differential privacy. In the \emph{central} setting, also called the curator model~\cite{dwork2014algorithmic} and described by Definition~\ref{def:dp}, a trusted data holder receives the unprotected data, applies the differentially private mechanism and releases the outputs computed from them. In the \emph{local} setting, each data subject applies the mechanism to their own data before releasing it, so the data holder only collects outcomes that are already private and no longer needs to be trusted.
 
 
 \subsection{Quantum Differential Privacy}
 
-As mentioned in Section~\ref{sec:introduction}, the promise of differential privacy does not change in the quantum setting, but the means to reach it do. Zhou and Ying~\cite{zhou2017differential} define quantum differential privacy as follows
+In the quantum setting, the promise of differential privacy stays the same, but the means to reach it change. Zhou and Ying~\cite{zhou2017differential} define quantum differential privacy as follows.
 
 \begin{definition}
   (Quantum differential privacy~\cite{zhou2017differential}). Let $d \in (0,1]$ and $\epsilon,\delta \geq 0$ be three constants. A quantum operation $\mathcal{E}$ is $(\epsilon, \delta)$-differentially private if for every POVM $M = \{M_m\}$, for all outputs $S \subseteq \mathrm{Out}(M)$ and for all inputs $\rho, \sigma$ such that $\tau(\rho, \sigma)\leq d$, it holds that:
@@ -360,7 +188,7 @@ As mentioned in Section~\ref{sec:introduction}, the promise of differential priv
   \label{def:qdp}
 \end{definition}
 
-There are many ways to obtain $\epsilon$ in theory; however, Zhou and Ying proposed the following algorithm to obtain a quantity called proportional distance which can help obtain $\epsilon$.
+To compute $\epsilon$ for a pair of states, Zhou and Ying~\cite{zhou2017differential} introduce the proportional distance.
 
 \begin{definition}
   (Proportional Distance~\cite{zhou2017differential}). For two density operators $\rho$ and $\sigma$, their proportional distance is defined as:
@@ -369,10 +197,10 @@ There are many ways to obtain $\epsilon$ in theory; however, Zhou and Ying propo
     \mathrm{PD}(\rho, \sigma) = \sup_{\{M_m\}, m} \max\left(\ln\frac{q_m}{p_m}, \ln\frac{p_m}{q_m}\right)
   \]
 
-  where the supremum $\sup$ (the least upper bound) is over all POVMs $\{M_m\}$ and all possible outcomes $m$,
+  where the supremum is over all POVMs $\{M_m\}$ and all possible outcomes $m$,
 
   \[
-    p_m \equiv \Tr[\rho M_m], \quad q_m \equiv \Tr[\sigma M_m]
+    p_m \equiv \Tr(\rho M_m), \quad q_m \equiv \Tr(\sigma M_m)
   \]
 
   are the probabilities of obtaining outcome $m$ when the measurement is performed on $\rho$, $\sigma$, respectively, and we make the conventions $\frac{0}{0} = 1$, $\frac{1}{0} = +\infty$, $\ln 0 = -\infty$, $\ln{+\infty} = +\infty$.
@@ -385,7 +213,7 @@ There are many ways to obtain $\epsilon$ in theory; however, Zhou and Ying propo
   \[
     \mathrm{PD}(\rho, \sigma) = \sup_{\ket{\psi}} \max\left(\ln\frac{\bra{\psi}\rho\ket{\psi}}{\bra{\psi}\sigma\ket{\psi}}, \ln\frac{\bra{\psi}\sigma\ket{\psi}}{\bra{\psi}\rho\ket{\psi}}\right)
   \]
-  where the supremum is over all pure states, and $\bra{\psi}\rho\ket{\psi}$ is the probability of obtaining $\ket{\psi}$ when measuring $\rho$ in a basis that contains $\ket{\psi}$.
+  where the supremum is over all pure states $\ket{\psi}$.
   \label{prop:pd_pure_states}
 \end{proposition}
 
@@ -402,7 +230,7 @@ There are many ways to obtain $\epsilon$ in theory; however, Zhou and Ying propo
   \label{def:dpd}
 \end{definition}
 
-As the reader can observe, dPD is the quantum counterpart of the privacy loss of Definition~\ref{def:privacy_loss}, where $\Tr(M\rho)$ plays the role of the $\Pr[\mathcal{K}(x) = \xi]$, but instead of a single output it takes the largest privacy loss over all outputs of all possible measurements. Now since Definition~\ref{def:qdp} with $\delta = 0$ requires $e^{\epsilon}$ to bound this ratio for every output and in both directions, the smallest $\epsilon$ for a pair of noisy states is exactly their PD~\eqref{eq:pd_dpd}, and thus if we can find dPD in both directions, we can find $\epsilon$. Algorithm~\ref{alg:dpd}~\cite{zhou2017differential} provides a linear programming algorithm in order to compute dPD between two density operators $\sigma$ and $\rho$ with an accuracy of $\mathit{acc}$.
+dPD is the quantum counterpart of the privacy loss of Definition~\ref{def:privacy_loss}, with $\Tr(M\rho)$ in the role of $\Pr[\mathcal{K}(x) = \xi]$; instead of a single output, it takes the largest privacy loss over all outputs of all possible measurements. Since Definition~\ref{def:qdp} with $\delta = 0$ requires $e^{\epsilon}$ to bound this ratio for every output and in both directions, the smallest $\epsilon$ for a pair of noisy states is exactly their PD~\eqref{eq:pd_dpd}, so computing dPD in both directions gives $\epsilon$. Algorithm~\ref{alg:dpd}~\cite{zhou2017differential} is a linear programming algorithm that computes dPD between two density operators $\rho$ and $\sigma$ up to an accuracy $\mathit{acc}$.
 
 \begin{algorithm}[!t]
   \caption{Computing $\mathrm{dPD}$ \cite{zhou2017differential}}
@@ -431,7 +259,7 @@ As the reader can observe, dPD is the quantum counterpart of the privacy loss of
 \end{theorem}
 
 \begin{theorem}[Zhou and Ying~\cite{zhou2017differential}]
-  Let $\eta = 0.5$ in $\mathcal{E}_{GAD}$. If the parameter $\gamma$ in $\mathcal{E}_{GAD}$ and $\lambda$ in $\mathcal{E}_{PD}$ satisfy $\lambda \leq \gamma$, then for all inputs $\rho$ and $\sigma$ such that $\tau(\rho, \sigma) \leq d$, the phase-amplitude damping mechanism $\mathcal{M}_{PAD}$ provides $\epsilon$-differential privacy where
+  Let $\eta = 0.5$ in $\mathcal{E}_{GAD}$. If the parameter $\gamma$ in $\mathcal{E}_{GAD}$ and $\lambda$ in $\mathcal{E}_{PhD}$ satisfy $\lambda \leq \gamma$, then for all inputs $\rho$ and $\sigma$ such that $\tau(\rho, \sigma) \leq d$, the phase-amplitude damping mechanism $\mathcal{M}_{PAD}$ provides $\epsilon$-differential privacy where
   \[
     \epsilon = \ln\left[1 + \frac{2d\sqrt{1-\gamma}\sqrt{1-\lambda}}{1-\sqrt{1-\gamma}\sqrt{1-\lambda}}\right]
   \]
@@ -457,7 +285,7 @@ As the reader can observe, dPD is the quantum counterpart of the privacy loss of
   \]
   for all density operators $\rho_i$ in $\mathcal{H}_i$. Then $\mathcal{M}_{[k]}$ is $\left(\sum_{i=1}^{k} \epsilon_i\right)$-differentially private.
 
-  Here $[k] = \{1, \dots, k\}$, and $\otimes$ denotes the tensor product, which describes the joint state of independent systems.
+  Here $[k] = \{1, \dots, k\}$.
   \label{cor:composition}
 \end{corollary}
 
@@ -595,7 +423,7 @@ The proposed encoding for these types of variables is given by Definition~\ref{d
 \end{definition}
 
 
-This encoding ends up with a qubit state in one of $K$ equally distributed points across the equator of the Bloch sphere. We choose to place the qubit on the equator because, from Definition~\ref{def:trace_distance_vector}, we can express $\tau$ in terms of the angle between two points of a circle $\Delta$ and the radius of that circle as $r\sin{\frac{\Delta}{2}}$. With this expression the reader can note that the minimum distance $\tau$ is maximized for all other angles on the sphere when the radius is maximum, which happens at the equator of the sphere. Moreover, one could argue that having a smaller $\theta$ (i.e., the angle of rotation about the y-axis of the Bloch sphere) would reduce $\epsilon$, and one would be right if not for the fact that it comes with the tradeoff of making the categories less distinguishable. In the case where $\theta = 0$, any rotation over the z-axis would be invalidated, since without a rotation over the y-axis it would only add a global phase.
+This encoding ends up with a qubit state in one of $K$ equally distributed points across the equator of the Bloch sphere. We choose to place the qubit on the equator because, from the Bloch-vector form of the trace distance (Section~\ref{subsec:notation}), we can express $\tau$ in terms of the angle between two points of a circle $\Delta$ and the radius of that circle as $r\sin{\frac{\Delta}{2}}$. With this expression the reader can note that the minimum distance $\tau$ is maximized for all other angles on the sphere when the radius is maximum, which happens at the equator of the sphere. Moreover, one could argue that having a smaller $\theta$ (i.e., the angle of rotation about the y-axis of the Bloch sphere) would reduce $\epsilon$, and one would be right if not for the fact that it comes with the tradeoff of making the categories less distinguishable. In the case where $\theta = 0$, any rotation over the z-axis would be invalidated, since without a rotation over the y-axis it would only add a global phase.
 
 This method assures then that $\tau$ between two categories is at least $\sin(\frac{\pi}{K})$. What this means in theory is that the privacy in the local setting will not change the final $\epsilon$, as regardless of the labels given to any category, the angle between the labels themselves might change, but the possible angles between different categories will remain the same. However, what this encoding does not prevent is the fact that different categories can have different proportions. The labels given to each category can impact the distance $\tau$ between the dataset and that same dataset without a data subject included, which, as will be explained in Section~\ref{sec:finding_epsilon}, is crucial when computing $\epsilon_{exp}$ and $\epsilon_{theo}$ and therefore, in theory, can lead to different results. In Appendix~\ref{ap:selected_features} we compiled the $c$ values given to each variable's categories.
 
@@ -731,7 +559,7 @@ With the previous two experiments we have been able to find $\epsilon_{theo}$ an
 
 To answer this question, we first need to clarify the concept of a \textbf{copy}. In this work, a copy is one qubit in a specific quantum state, either a pure state $\ket{\psi}$ or a mixed state with density matrix $\rho$. When that copy is measured, it collapses into one of the two states of the measurement basis (i.e., $\ket{+}$ or $\ket{-}$ for the $X$ basis). Since a single measurement gives only one outcome, estimating the distribution  (in the central setting) will require many copies which as will be seen later on in Section~\ref{sec:discussion_and_conclusion} this will imply a trade-off for differential privacy.
 
-Figure~\ref{fig:release_designs} shows what happens to the data after the pipelines of Subsections~\ref{subsec:experiment_central_setting} and~\ref{subsec:experiment_local_setting}. In the central setting, the final state is the aggregation of the full dataset, $\rho = \frac{1}{n}\sum_{i=1}^{n}\rho_i$, so by the law of total probability, measuring a copy of $\rho^{\prime}$ is no different from drawing a random data subject $i$ and then measuring their state. In other words, every data subject is hidden within the full aggregation, and the privacy of each copy is the $\epsilon$ calculated in Subsection~\ref{subsec:experiment_central_setting}. However, each new copy needed to estimate the distribution is another draw and thus costs another $\epsilon$, resulting in a total of $N\epsilon$ because of Corollary~\ref{cor:composition}, with $N$ being the number of copies measured. In the local setting, on the other hand, each data subject only needs a single measurement. Since a measurement (Definition~\ref{def:quantum_measurement}) can be thought of as a quantum operation in itself, Proposition~\ref{prop:post_processing} implies that the final $\epsilon$ is at most the one found in the local setting experiment.
+Figure~\ref{fig:release_designs} shows what happens to the data after the pipelines of Subsections~\ref{subsec:experiment_central_setting} and~\ref{subsec:experiment_local_setting}. In the central setting, the final state is the aggregation of the full dataset, $\rho = \frac{1}{n}\sum_{i=1}^{n}\rho_i$, so by the law of total probability, measuring a copy of $\rho^{\prime}$ is no different from drawing a random data subject $i$ and then measuring their state. In other words, every data subject is hidden within the full aggregation, and the privacy of each copy is the $\epsilon$ calculated in Subsection~\ref{subsec:experiment_central_setting}. However, each new copy needed to estimate the distribution is another draw and thus costs another $\epsilon$, resulting in a total of $N\epsilon$ because of Corollary~\ref{cor:composition}, with $N$ being the number of copies measured. In the local setting, on the other hand, each data subject only needs a single measurement. Since a measurement can be thought of as a quantum operation in itself, Proposition~\ref{prop:post_processing} implies that the final $\epsilon$ is at most the one found in the local setting experiment.
 
 \begin{figure*}[!t]
   \centering
@@ -744,7 +572,7 @@ With this in mind, we propose an experiment that measures the encoded qubit of t
 
 Measuring a qubit first requires choosing a measurement basis, and for the categorical encoding of Section~\ref{subsec:encoding_variables} this choice is not arbitrary. Since the encoding leaves the qubits of the categorical variables on the equator ($\theta = \frac{\pi}{2}$), measuring in the $Z$ basis would return $\ket{0}$ with probability $P(0) = \frac{1 + \cos\theta}{2} = \frac{1}{2}$ (and the same for $\ket{1}$) for every category, so the analyst would not get any useful information back about the category of the qubit they are reading. For the experiment we therefore chose $X$ as the measurement basis. We chose $X$ instead of another basis that also distinguishes states on the equator, such as $Y$, because $X$ aligns the label car (0) with the basis state $\ket{+}$.
 
-Now that the basis is clear, the next step is to find the probability of each outcome for each category. In the $X$ basis, a state with Bloch angles $\theta$ and $\phi$ (Definition~\ref{def:bloch_representation}) gives $P(+) = \frac{1 + \sin\theta\cos\phi}{2}$, which on the equator becomes $P(+) = \frac{1 + \cos\phi}{2}$. The four categories of \texttt{collateral} (see Table~\ref{tab:label_categorical}) sit at $\phi = 0, \frac{\pi}{2}, \pi$ and $\frac{3\pi}{2}$, respectively, so their probabilities of measuring $\ket{+}$ are $1, \frac{1}{2}, 0$ and $\frac{1}{2}$, with $P(-) = 1 - P(+)$.
+Now that the basis is clear, the next step is to find the probability of each outcome for each category. In the $X$ basis, a state with Bloch angles $\theta$ and $\phi$ (Section~\ref{subsec:notation}) gives $P(+) = \frac{1 + \sin\theta\cos\phi}{2}$, which on the equator becomes $P(+) = \frac{1 + \cos\phi}{2}$. The four categories of \texttt{collateral} (see Table~\ref{tab:label_categorical}) sit at $\phi = 0, \frac{\pi}{2}, \pi$ and $\frac{3\pi}{2}$, respectively, so their probabilities of measuring $\ket{+}$ are $1, \frac{1}{2}, 0$ and $\frac{1}{2}$, with $P(-) = 1 - P(+)$.
 
 This immediately shows one limitation of the measurement, noted in~\cite{watrous_limitations}: a measurement can only tell two states apart perfectly if they are orthogonal to one another, and since a qubit has at most two mutually orthogonal states, we cannot distinguish all four categories perfectly with a single measurement.
 
@@ -768,7 +596,7 @@ As mentioned before, the probability of measuring the state $\ket{+}$ without no
   P_B(+) = \frac{1+\cos\phi}{2}.
   \label{eq:p_b}
 \end{equation}
-However, after the noise the state vector is shortened by a factor $s$, which we call the ``shrinking coefficient''. The shrinking coefficient of each mechanism is the factor by which the mechanism multiplies the off-diagonal entries of the density matrix $\rho$. This is because, if we write the representation in Definition~\ref{def:bloch_representation} as a matrix, the $x$ and $y$ values of the vector lie on the off-diagonal entries, and thus anything that alters those entries alters $x$ and $y$. Since our basis only cares about $x$, any changes to $z$ have no effect on $P(+)$. Table~\ref{tab:shrinking_coefficient} compiles that coefficient for each noise mechanism.
+However, after the noise the state vector is shortened by a factor $s$, which we call the ``shrinking coefficient''. The shrinking coefficient of each mechanism is the factor by which the mechanism multiplies the off-diagonal entries of the density matrix $\rho$. This is because, if we write the Bloch-vector form of Section~\ref{subsec:notation} as a matrix, the $x$ and $y$ values of the vector lie on the off-diagonal entries, and thus anything that alters those entries alters $x$ and $y$. Since our basis only cares about $x$, any changes to $z$ have no effect on $P(+)$. Table~\ref{tab:shrinking_coefficient} compiles that coefficient for each noise mechanism.
 
 \begin{table}[H]
   \caption{Shrinking coefficient for each noise mechanism}
@@ -986,7 +814,7 @@ we can rewrite \eqref{eq:sigma_j} in terms of the difference between $\rho$ and 
 \end{equation}
 from here we can see that the difference between the two states is just the difference between the state of data subject $j$ and everyone else's over the number of data subjects.
 
-Then, calculating the distance $d_j$ with Definition~\ref{def:trace_distance}, we get
+Then, calculating the trace distance $d_j$, we get
 \begin{equation}
   d_j = \tau(\rho, \sigma_j) = \frac{1}{2}\Tr\abs{\rho - \sigma_j}
   \label{eq:d_j}
