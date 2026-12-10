@@ -1,66 +1,60 @@
+\let\texyear\year % ieeeaccess.cls redefines \year, which breaks TikZ (quantikz)
 \documentclass{ieeeaccess}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
+\usepackage{algorithm}
 \usepackage{graphicx}
 \graphicspath{{imgs/}}
 \usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{physics}
+\DeclareMathOperator{\minmax}{minmax}
+\usepackage{multirow}
+\let\accessyear\year \let\year\texyear
+\usepackage{quantikz}
+\let\year\accessyear
+\definecolor{accessblue}{cmyk}{1,0.3,0,0.2}
+\definecolor{greycolor}{cmyk}{0,0,0,.8}
+\definecolor{navy}{HTML}{1B2A5E}
+\definecolor{cData}{HTML}{56B4E9}
+\newlength\qdpabstractwidth\setlength\qdpabstractwidth{\dimexpr\titlewidth-.5em-1.5mm\relax}\let\abstractwidth\qdpabstractwidth
+\raggedbottom
+\def\xfigwd{0pt}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{lemma}{Lemma}[section]
+
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
-    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \begin{document}
 \history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
 \doi{10.1109/TQE.2020.DOI}
 
-\title{Preparation of Papers for IEEE Transactions on Quantum Engineering (March 2020)}
-\author{\uppercase{First A. Author}\authorrefmark{1}, \IEEEmembership{Fellow, IEEE},
-\uppercase{Second B. Author\authorrefmark{2}, and Third C. Author,
-Jr}.\authorrefmark{3},
-\IEEEmembership{Member, IEEE}}
-\address[1]{National Institute of Standards and 
-Technology, Boulder, CO 80305 USA (email: author@boulder.nist.gov)}
-\address[2]{Department of Physics, Colorado State University, Fort Collins, 
-CO 80523 USA (email: author@lamar.colostate.edu)}
-\address[3]{Electrical Engineering Department, University of Colorado, Boulder, CO 
-80309 USA}
-\tfootnote{This paragraph of the first footnote will contain support 
-information, including sponsor and financial support acknowledgment. For 
-example, ``This work was supported in part by the U.S. Department of 
-Commerce under Grant BS123456.''}
+\title{A study of experimental privacy budget quantification in quantum differential privacy simulations}
+\author{\uppercase{Tomas Sierra Sanchez}\authorrefmark{1},
+\uppercase{Valérie E. Gauthier-Umaña\authorrefmark{2}, and Juan F. Perez}.\authorrefmark{3}}
+\address[1]{Department of Systems and Computing Engineering, Universidad de los Andes  (email: t.sierras@uniandes.edu.co)}
+\address[2]{Department of Systems and Computing Engineering, Universidad de los Andes, Bogotá D.C, Colombia}
+\address[3]{Department of Industrial Engineering, Universidad de los Andes, Bogotá D.C, Colombia (email: jf.perez33@uniandes.edu.co)}
+\address[4]{Department of Systems and Computing Engineering, Universidad de los Andes (email: a.henaog@uniandes.edu.co)}
 
 \markboth
-{Author \headeretal: Preparation of Papers for IEEE Transactions on Quantum Engineering}
-{Author \headeretal: Preparation of Papers for IEEE Transactions on Quantum Engineering}
-
-\corresp{Corresponding author: First A. Author (email: author@ boulder.nist.gov).}
+{Sierra Sanchez \headeretal: A study of experimental privacy budget quantification in quantum differential privacy simulations}
+{Sierra Sanchez \headeretal: A study of experimental privacy budget quantification in quantum differential privacy simulations}
 
 \begin{abstract}
-These instructions give you guidelines for preparing papers for 
-IEEE Transactions on Quantum Engineering (TQE). Use this document as a template if you are 
-using \LaTeX. Otherwise, use this document as a set of 
-instructions. The electronic file of your paper will be formatted further 
-at IEEE. Paper titles should be written in uppercase and lowercase letters, 
-not all uppercase. Avoid writing long formulas with subscripts in the title; 
-short formulas that identify the elements are fine (e.g., "Nd--Fe--B"). Do 
-not write ``(Invited)'' in the title. Full names of authors are preferred in 
-the author field, but are not required. Put a space between authors' 
-initials. The abstract must be a concise yet comprehensive reflection of 
-what is in your article. In particular, the abstract must be self-contained, 
-without abbreviations, footnotes, or references. The abstract must be between 
-150--250 words. Be sure that 
-you adhere to these limits; otherwise, you will need to edit your abstract 
-accordingly. The abstract must be written as one paragraph, and should not 
-contain displayed mathematical equations or tabular material. The abstract 
-should include three or four different keywords or phrases, as this will 
-help readers to find it. It is important to avoid over-repetition of such 
-phrases as this can result in a page being rejected by search engines. 
-Ensure that your abstract reads well and is grammatically correct.
+
+  Differential privacy is a promise made by the data holder to the data subjects of a dataset: adding or removing any one of them will change the probability of any result released from the data by a factor of at most $e^{\epsilon}$, where $\epsilon$ is the privacy budget. Zhou and Ying proposed theoretical bounds for the privacy budget of quantum noise mechanisms, as well as an algorithm to estimate it experimentally. Using their work as a base, we study the privacy budget achieved on the German Credit dataset to experimentally explore how well quantum noise mechanisms protect the data. We propose an encoding methodology to pass the data into quantum simulations and an experimental pipeline that compares the experimental privacy budget with the theoretical bounds of the depolarizing, generalized amplitude damping and phase-amplitude damping mechanisms, in both the central and local settings. We also propose an experiment to understand what the classical release of the quantum private data actually assures. In the central setting, the experimental privacy budget was below the theoretical upper bound in all cases, with the bound exceeding it by a factor of 1.3 to 3.4. In the local setting, the experimental budget reached the theoretical bound for categorical variables with an even number of categories, thanks to characteristics of both the measurement and the encoding. Finally, the classical release experiment showed that a categorical variable attains its local privacy budget, and that the cost of privacy appears within the standard deviation of the released estimator, which grew 1.8 to 2.8 times after the noise.
+
 \end{abstract}
 
 \begin{keywords}
-Enter key words or phrases in alphabetical 
-order, separated by commas. For a list of suggested keywords, send a blank 
-email to keywords@ieee.org or visit \underline
-{http://www.ieee.org/organizations/pubs/ani\_prod/keywrd98.txt}
+  Differential privacy, Quantum computing, Quantum noise, Privacy budget, Quantum simulations
 \end{keywords}
 
 \titlepgskip=-15pt
@@ -69,656 +63,1213 @@ email to keywords@ieee.org or visit \underline
 
 \section{Introduction}
 \label{sec:introduction}
-\PARstart{T}{his} is going to be the introduction to the thesis.
+\PARstart{N}{owadays} our most important asset is data. From our liked posts, our daily google maps routine all the way with our intention to vote, we are now in a place where companies, governments and third parties want to analyse our data with different intentions. With this in mind it has become crucial to set clear boundaries as to how that data is going to be collected, managed and distributed. One of the tools to set such boundaries is differential privacy (DP). Differential privacy describes a promise that is made by a data holder to a data subject: ``You will not be affected, adversely or otherwise, by allowing your data to be used in any study or analysis, no matter what other studies, data sets, or information sources, are available''~\cite{dwork2014algorithmic}. In other words, differential privacy is the process that a data holder must do in order to ensure that a single data subject's data cannot be extracted from the study as a whole.
 
-\section{Units}
-Use either SI (MKS) or CGS as primary units. (SI units are strongly 
-encouraged.) English units may be used as secondary units (in parentheses). 
-This applies to papers in data storage. For example, write ``15 
-Gb/cm$^{2}$ (100 Gb/in$^{2})$.'' An exception is when 
-English units are used as identifiers in trade, such as ``3\textonehalf-in 
-disk drive.'' Avoid combining SI and CGS units, such as current in amperes 
-and magnetic field in oersteds. This often leads to confusion because 
-equations do not balance dimensionally. If you must use mixed units, clearly 
-state the units for each quantity in an equation.
+On the other hand, quantum information and computation is rapidly becoming mainstream as a response to the growing necessity of larger and faster computation. Quantum computing significantly advances computational capabilities, outperforming its classical counterpart in certain areas~\cite[Sec.~1.4.5]{Nielsen_Chuang_2010}. Given the inherent noise of current quantum hardware, one could argue that it is a perfect scenario for differential privacy. In fact, the promise that the data holder makes to the data subject in classical DP will not change in the quantum setting; however, the means that the data holder will take to reach that promise do.
 
-The SI unit for magnetic field strength $H$ is A/m. However, if you wish to use 
-units of T, either refer to magnetic flux density $B$ or magnetic field 
-strength symbolized as $\mu _{0}H$. Use the center dot to separate 
-compound units, e.g., ``A$\cdot $m$^{2}$.''
+The motivation for this project is to understand the literature that involves techniques of quantum differential privacy (QDP), in particular the theoretical privacy budgets derived by Zhou and Ying~\cite{zhou2017differential}, and to contrast those techniques with experimental data collected in a quantum simulation experiment.
 
-\section{Some Common Mistakes}
-The word ``data'' is plural, not singular. The subscript for the 
-permeability of vacuum $\mu _{0}$ is zero, not a lowercase letter 
-``o.'' The term for residual magnetization is ``remanence''; the adjective 
-is ``remanent''; do not write ``remnance'' or ``remnant.'' Use the word 
-``micrometer'' instead of ``micron.'' A graph within a graph is an 
-``inset,'' not an ``insert.'' The word ``alternatively'' is preferred to the 
-word ``alternately'' (unless you really mean something that alternates). Use 
-the word ``whereas'' instead of ``while'' (unless you are referring to 
-simultaneous events). Do not use the word ``essentially'' to mean 
-``approximately'' or ``effectively.'' Do not use the word ``issue'' as a 
-euphemism for ``problem.'' When compositions are not specified, separate 
-chemical symbols by en-dashes; for example, ``NiMn'' indicates the 
-intermetallic compound Ni$_{0.5}$Mn$_{0.5}$ whereas 
-``Ni--Mn'' indicates an alloy of some composition 
-Ni$_{x}$Mn$_{1-x}$.
+Our main contributions involve the proposal and subsequent study of a series of experiments that measure the privacy budget $\epsilon$ with which the data is protected, in both the central and local settings of differential privacy, and compare it with the theoretical budget. These experiments were run as quantum simulations in the PennyLane Python framework~\cite{bergholm2018pennylane} using classical data. Since the classical data needs a way to be translated into qubits for the simulator to use, we also propose encoding methods for the various types of variables used throughout the experiments. Finally, we study what happens when the noisy quantum data is measured and released as a classical statistic, and what that release costs in privacy and precision.
 
-\Figure[t!](topskip=0pt, botskip=0pt, midskip=0pt){imgs/fig1.png}
-{Magnetization as a function of applied field.
-It is good practice to explain the significance of the figure in the caption.\label{fig1}}
+Our results show that, in the central setting, the experimental privacy budget was below the theoretical one in all cases. The theoretical privacy budget accounts for the worst case over every pair of states at distance at most $d$, while the leave-one-out pairs handle specifically the neighboring states within the dataset. Since the experimental budget was below the results showed that the dataset doesn't contain the worst possible pair of states which the theoretical does. In the local setting, the experimental budget reached the theoretical bound for categorical variables with an even number of categories. This is due to the fact that their encoding produces two opposite states with the largest possible distance $d=1$ which the theoretical bound accounts for. Finally, the classical release experiment showed that the cost of privacy appears in the standard deviation of the released estimate, which grew 1.8 to 2.8 times after the noise.
 
-Be aware of the different meanings of the homophones ``affect'' (usually a 
-verb) and ``effect'' (usually a noun), ``complement'' and ``compliment,'' 
-``discreet'' and ``discrete,'' ``principal'' (e.g., ``principal 
-investigator'') and ``principle'' (e.g., ``principle of measurement''). Do 
-not confuse ``imply'' and ``infer.'' 
+The rest of this paper is organized as follows. Section~\ref{sec:background} introduces formal definitions of the topics used throughout this paper, so that the reader is familiar with each term and methodology used later. Section~\ref{sec:related_work} briefly discusses previous work on topics that align with ours. Section~\ref{sec:data_processing_and_analysis} details the processing and analysis made to select, clean and encode the classical variables into usable quantum data. Sections~\ref{sec:finding_epsilon} and~\ref{sec:measurement_release} detail the design of the experiments, and Section~\ref{sec:experimental_results} analyzes their results. Finally, Section~\ref{sec:discussion_and_conclusion} gathers the overall insights and discusses possible future work.
 
-Prefixes such as ``non,'' ``sub,'' ``micro,'' ``multi,'' and ``ultra'' are 
-not independent words; they should be joined to the words they modify, 
-usually without a hyphen. There is no period after the ``et'' in the Latin 
-abbreviation ``\emph{et al.}'' (it is also italicized). The abbreviation ``i.e.,'' means 
-``that is,'' and the abbreviation ``e.g.,'' means ``for example'' (these 
-abbreviations are not italicized).
+\section{Background}
+\label{sec:background}
 
-A general IEEE styleguide is available at \underline{http://www.ieee.}\break\underline{org/authortools}.
+In this section we introduce the background that the reader might find useful for understanding this work. We first present the quantum information concepts used throughout the paper: quantum states, channels, the Bloch sphere, trace distance, measurement, and the noise channels later used as privacy mechanisms. We then present the classical definition of differential privacy and, finally, its quantum counterpart, together with the tools of Zhou and Ying~\cite{zhou2017differential} to obtain $\epsilon$ both theoretically and experimentally.
 
-\section{Guidelines for Graphics Preparation and Submission}
-\label{sec:guidelines}
+\subsection{Quantum Information and Computation}
 
-\subsection{Types of Graphics}
-The following list outlines the different types of graphics published in 
-IEEE journals. They are categorized based on their construction, and use of 
-color/shades of gray:
+\begin{definition}
+  (Quantum states~\cite{watrous_quantum_channels}). A quantum state of a system is described by a density matrix $\rho$ whose entries are complex numbers and whose indices (for both its rows and columns) have been placed in correspondence with the classical state set $\Sigma$. A density matrix is Hermitian ($\rho = \rho^{\dagger}$, where $^{\dagger}$ denotes the conjugate transpose), positive semidefinite (all its eigenvalues are non-negative) and has unit trace (its diagonal entries sum to one).
+  In particular, when $\Sigma = \{0, 1\}$ the system is a \textbf{qubit}, and a pure qubit state is a unit vector
+  \[
+    \ket{\psi} = \alpha\ket{0} + \beta\ket{1}, \qquad \alpha, \beta \in \mathbb{C}, \quad \abs{\alpha}^2 + \abs{\beta}^2 = 1,
+  \]
+  whose density matrix is the outer product
+  \[
+    \rho = \ket{\psi}\bra{\psi} =
+    \begin{pmatrix} \abs{\alpha}^2 & \alpha\beta^{*} \\ \alpha^{*}\beta & \abs{\beta}^2
+    \end{pmatrix}.
+  \]
 
-\subsubsection{Color/Grayscale figures}
-{Figures that are meant to appear in color, or shades of black/gray. Such 
-figures may include photographs, illustrations, multicolor graphs, and 
-flowcharts.}
+  Here $\ket{0} = (1, 0)^{T}$ and $\ket{1} = (0, 1)^{T}$ form the computational basis, the bra $\bra{\psi} = \ket{\psi}^{\dagger}$ is the conjugate transpose of the ket $\ket{\psi}$, and $\alpha^{*}$ denotes the complex conjugate of $\alpha$.
+  \label{def:quantum_state}
+\end{definition}
 
-\subsubsection{Line Art figures}
-{Figures that are composed of only black lines and shapes. These figures 
-should have no shades or half-tones of gray, only black and white.}
+The state vectors of a system whose classical state set $\Sigma$ has $D$ elements belong to the complex vector space $\mathbb{C}^{D}$, called its Hilbert space $\mathcal{H}$, and its density matrices are $D \times D$ matrices acting on it. A qubit has $\mathcal{H}_2 = \mathbb{C}^{2}$, and a system of $n$ qubits has dimension $D = 2^{n}$.
 
-\subsubsection{Photos, Including Author Photos}
-{True photos may be in JPEG format (.JPG), but JPEG should not be used for computer-generated images. Head and shoulders photos of authors appear at the end of our papers.}
+\begin{definition}
+  (Mixed state~\cite{zhou2017differential}). A mixed state of a quantum system is an ensemble
 
-\subsubsection{Tables}
-{Data charts which are typically black and white, but sometimes include 
-color.}
+  \[
+    \mathbb{E} = \{(p_1,\ket{\psi_1}),...,(p_k,\ket{\psi_k})\}
+  \]
 
-\begin{table}
-\caption{Units for Magnetic Properties}
-\label{table}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{|p{25pt}|p{75pt}|p{115pt}|}
-\hline
-Symbol& 
-Quantity& 
-Conversion from Gaussian and \par CGS EMU to SI $^{\mathrm{a}}$ \\
-\hline
-$\Phi $& 
-magnetic flux& 
-1 Mx $\to  10^{-8}$ Wb $= 10^{-8}$ V$\cdot $s \\
-$B$& 
-magnetic flux density, \par magnetic induction& 
-1 G $\to  10^{-4}$ T $= 10^{-4}$ Wb/m$^{2}$ \\
-$H$& 
-magnetic field strength& 
-1 Oe $\to  10^{3}/(4\pi )$ A/m \\
-$m$& 
-magnetic moment& 
-1 erg/G $=$ 1 emu \par $\to 10^{-3}$ A$\cdot $m$^{2} = 10^{-3}$ J/T \\
-$M$& 
-magnetization& 
-1 erg/(G$\cdot $cm$^{3}) =$ 1 emu/cm$^{3}$ \par $\to 10^{3}$ A/m \\
-4$\pi M$& 
-magnetization& 
-1 G $\to  10^{3}/(4\pi )$ A/m \\
-$\sigma $& 
-specific magnetization& 
-1 erg/(G$\cdot $g) $=$ 1 emu/g $\to $ 1 A$\cdot $m$^{2}$/kg \\
-$j$& 
-magnetic dipole \par moment& 
-1 erg/G $=$ 1 emu \par $\to 4\pi \times  10^{-10}$ Wb$\cdot $m \\
-$J$& 
-magnetic polarization& 
-1 erg/(G$\cdot $cm$^{3}) =$ 1 emu/cm$^{3}$ \par $\to 4\pi \times  10^{-4}$ T \\
-$\chi , \kappa $& 
-susceptibility& 
-1 $\to  4\pi $ \\
-$\chi_{\rho }$& 
-mass susceptibility& 
-1 cm$^{3}$/g $\to  4\pi \times  10^{-3}$ m$^{3}$/kg \\
-$\mu $& 
-permeability& 
-1 $\to  4\pi \times  10^{-7}$ H/m \par $= 4\pi \times  10^{-7}$ Wb/(A$\cdot $m) \\
-$\mu_{r}$& 
-relative permeability& 
-$\mu \to \mu_{r}$ \\
-$w, W$& 
-energy density& 
-1 erg/cm$^{3} \to  10^{-1}$ J/m$^{3}$ \\
-$N, D$& 
-demagnetizing factor& 
-1 $\to  1/(4\pi )$ \\
-\hline
-\multicolumn{3}{p{251pt}}{Vertical lines are optional in tables. Statements that serve as captions for 
-the entire table do not need footnote letters. }\\
-\multicolumn{3}{p{251pt}}{$^{\mathrm{a}}$Gaussian units are the same as cg emu for magnetostatics; Mx 
-$=$ maxwell, G $=$ gauss, Oe $=$ oersted; Wb $=$ weber, V $=$ volt, s $=$ 
-second, T $=$ tesla, m $=$ meter, A $=$ ampere, J $=$ joule, kg $=$ 
-kilogram, H $=$ henry.}
-\end{tabular}
-\label{tab1}
+  which in turn can be represented by the density operator
+
+  \[
+    \rho_{\mathbb{E}} = \sum_{i}p_i\ket{\psi_i}\bra{\psi_i}
+  \]
+
+  thus the resulting $\rho_{\mathbb{E}}$ will be the density matrix representation of the ensemble.
+
+  Here the system is in the pure state $\ket{\psi_i}$ with probability $p_i$, so $p_i \geq 0$ and $\sum_{i} p_i = 1$. Throughout this paper we use the terms density operator and density matrix interchangeably.
+  \label{def:mixed_state}
+\end{definition}
+
+\begin{definition}
+  (Quantum channel~\cite{watrous_quantum_channels}). A quantum channel describes a linear mapping over density matrices.
+  \label{def:quantum_channel}
+\end{definition}
+
+Every quantum channel $\mathcal{E}$ can be written in its operator-sum representation~\cite[Sec.~8.2.3]{Nielsen_Chuang_2010}
+\[
+  \mathcal{E}(\rho) = \sum_{k} E_k \rho E_k^{\dagger}, \qquad \sum_{k} E_k^{\dagger} E_k = I,
+\]
+where the matrices $E_k$ are called the Kraus operators of the channel and $I$ is the identity matrix. This form guarantees that $\mathcal{E}(\rho)$ is again a density matrix, with the condition on the right keeping its trace equal to one.
+
+Quantum channels are important as they are the generalization of an operation over a quantum state, and in the case of this project we need to use operations such as the depolarizing channel, which is defined thanks to this general definition.
+
+\begin{definition}
+  (Bloch sphere~\cite{watrous_quantum_channels}). The Bloch sphere is a useful geometrical representation for a single qubit.
+  \label{def:bloch_sphere}
+\end{definition}
+
+\begin{definition}
+  (Bloch sphere representation of a quantum state~\cite{watrous_bloch_sphere}). A pure qubit state can be written in terms of two angles $\theta \in [0, \pi]$ and $\phi \in [0, 2\pi)$ as
+  \[
+    \ket{\psi} = \cos\left(\frac{\theta}{2}\right)\ket{0} + e^{i\phi}\sin\left(\frac{\theta}{2}\right)\ket{1},
+  \]
+  and its density matrix is
+  \[
+    \ket{\psi}\bra{\psi} = \frac{I + \sin\theta\cos\phi\, X + \sin\theta\sin\phi\, Y + \cos\theta\, Z}{2},
+  \]
+  which corresponds to the point $(\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$ on the surface of the Bloch sphere. Mixed states are convex combinations of pure states, so they correspond to points inside the sphere: every state can be written as
+  \[
+    \rho = \frac{I + xX + yY + zZ}{2}, \qquad x^2 + y^2 + z^2 \leq 1,
+  \]
+  where $(x, y, z)$ is its Bloch vector. The completely mixed state $I/2$ sits at the center, $(0, 0, 0)$.
+  \label{def:bloch_representation}
+\end{definition}
+
+Here $X$, $Y$ and $Z$ are the Pauli matrices
+\[
+  X =
+  \begin{pmatrix} 0 & 1 \\ 1 & 0
+  \end{pmatrix}, \quad
+  Y =
+  \begin{pmatrix} 0 & -i \\ i & 0
+  \end{pmatrix}, \quad
+  Z =
+  \begin{pmatrix} 1 & 0 \\ 0 & -1
+  \end{pmatrix},
+\]
+whose eigenvectors correspond to the two points where the $x$, $y$ and $z$ axes, respectively, cross the sphere. For instance, $Z$ gives $\ket{0}$ and $\ket{1}$, and $X$ gives $\ket{\pm} = (\ket{0} \pm \ket{1})/\sqrt{2}$, the basis used for the measurements of Section~\ref{sec:measurement_release}.
+
+
+
+\begin{definition}
+  (Trace distance~\cite{zhou2017differential}). It is the distance between two density operators and it is defined by:
+
+  \[
+    \tau(\rho, \sigma) = \frac{1}{2}\Tr\abs{\rho - \sigma}
+  \]
+
+  where $\Tr(x)$ is the trace of the matrix $x$.
+  \label{def:trace_distance}
+\end{definition}
+
+Here $\abs{A} = \sqrt{A^{\dagger}A}$ is the absolute value of a matrix~\cite[Sec.~9.2.1]{Nielsen_Chuang_2010}, not of its entries, so $\Tr\abs{\rho - \sigma}$ is the sum of the absolute values of the eigenvalues of $\rho - \sigma$. The trace distance lies in $[0, 1]$: it is $0$ only when $\rho = \sigma$, and $1$ when the two states can be told apart perfectly by a measurement.
+
+Another useful form to define the trace distance in terms of vectors, by Nielsen \& Chuang~\cite{Nielsen_Chuang_2010}, is
+
+\begin{definition}
+  (Trace distance~\cite[Sec.~9.2.1, Eq.~(9.20)]{Nielsen_Chuang_2010}). It is the distance between the Bloch vectors $\vec{u}$ and $\vec{v}$ of two qubit states, defined by:
+
+  \[
+    \tau(\vec{u}, \vec{v}) = \frac{1}{2}\norm{\vec{u} - \vec{v}}
+  \]
+  \label{def:trace_distance_vector}
+\end{definition}
+
+Here $\norm{(x, y, z)} = \sqrt{x^2 + y^2 + z^2}$ is the Euclidean norm (length) of a vector in $\mathbb{R}^3$. Since $\vec{u}$ and $\vec{v}$ are the Bloch vectors of Definition~\ref{def:bloch_representation}, for two qubit states $\rho$ and $\sigma$ with Bloch vectors $\vec{u}$ and $\vec{v}$ this gives the same value as Definition~\ref{def:trace_distance}, $\tau(\rho, \sigma) = \tau(\vec{u}, \vec{v})$.
+
+Figure~\ref{fig:bloch_sphere} shows these definitions on the Bloch sphere: a pure state $\rho$ on the surface with its angles $\theta$ and $\phi$, a mixed state $\sigma$ inside the sphere, and the trace distance between them as half the Euclidean distance between their Bloch vectors.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.85\columnwidth]{bloch_sphere.png}
+  \caption{Bloch sphere representation of a pure state $\rho$ with Bloch vector $\vec{u}$ and angles $\theta$ and $\phi$, a mixed state $\sigma$ with Bloch vector $\vec{v}$, and their trace distance $\tau(\rho, \sigma) = \frac{1}{2}\norm{\vec{u} - \vec{v}}$.}
+  \label{fig:bloch_sphere}
+\end{figure}
+
+\begin{definition}
+  (Quantum measurement~\cite{zhou2017differential}). It is the way to extract information from a quantum system. Mathematically, a measurement is modeled as a set of matrices $M = \{K_m\}$ with the condition of
+
+  \[
+    \sum_m K^{\dagger}_{m}K_{m} = I
+  \]
+
+  with $I$ the identity on the Hilbert space of the system (i.e., for a qubit, $I$ is the $2\times2$ identity matrix), where each index $m$ labels one possible outcome of the measurement.
+  \label{def:quantum_measurement}
+\end{definition}
+
+When talking about quantum differential privacy below, it will not really matter what the quantum state collapses into. Given this liberty, we can define a POVM (Positive Operator-Valued Measure) which is a simplification over the measurement where we get a set of matrices $M = \{M_m\}$ with $M_m = K^{\dagger}_{m}K_{m}$ $\forall m$. This is possible since we only care about the probabilities, and so $p_m = \Tr(K_{m} \rho K^{\dagger}_{m}) = \Tr(M_m\rho)$.
+
+Each $M_m$ is positive semidefinite and, by the condition of Definition~\ref{def:quantum_measurement}, $\sum_m M_m = I$. For matrices we write $A \leq B$ when $B - A$ is positive semidefinite, so every POVM element satisfies $0 \leq M_m \leq I$; these are the matrices $M$ over which Definition~\ref{def:dpd} takes its supremum, excluding $M = 0$.
+
+\begin{definition}
+  (Quantum noise~\cite{zhou2017differential}). It is an inherent physical process that occurs on the quantum state that causes it to change in some way.
+  \label{def:quantum_noise}
+\end{definition}
+
+We are interested in three types of noise: generalized amplitude damping, phase-amplitude damping and depolarizing noise. Each one of these types represents a unique physical process which is summarized in greater detail in \cite{song2025hybrid} and \cite{zhou2017differential}. We write $\mathcal{E}$ for a noise channel and $\mathcal{M}$ when the channel is used as a privacy mechanism. The definitions of the noise channels are:
+
+\begin{definition}
+  (Generalized amplitude damping mechanism~\cite{zhou2017differential}). The generalized amplitude damping channel operation ($\mathcal{E}_{GAD}$) over a density matrix $\rho$ is defined as
+
+  \[
+    \mathcal{E}_{GAD}(\rho) = \sum_{k = 0}^{3}E_{k}\rho E_{k}^{\dagger}
+  \]
+
+  in the 2-dimensional Hilbert space
+
+  where
+
+  \begin{align*}
+    E_0 &= \sqrt{\eta}
+    \begin{pmatrix} 1 & 0 \\ 0 & \sqrt{1-\gamma}
+    \end{pmatrix}, &
+    E_1 &= \sqrt{\eta}
+    \begin{pmatrix} 0 & \sqrt{\gamma} \\ 0 & 0
+    \end{pmatrix}, \\
+    E_2 &= \sqrt{1-\eta}
+    \begin{pmatrix} \sqrt{1-\gamma} & 0 \\ 0 & 1
+    \end{pmatrix}, &
+    E_3 &= \sqrt{1-\eta}
+    \begin{pmatrix} 0 & 0 \\ \sqrt{\gamma} & 0
+    \end{pmatrix}
+  \end{align*}
+
+  and $\eta$ and $\gamma$ are two parameters
+  and the generalized amplitude damping mechanism ($\mathcal{M}_{GAD}$) is the mapping
+
+  \[
+    \mathcal{M}_{GAD}(\rho) = \mathcal{E}_{GAD}(\rho)
+  \]
+  \label{def:gad}
+\end{definition}
+
+\begin{definition}
+  (Phase damping channel~\cite{zhou2017differential}). The phase damping channel operation ($\mathcal{E}_{PD}$) over a density matrix $\rho$ is defined as
+
+  \[
+    \mathcal{E}_{PD}(\rho) = \sum_{k = 0}^{1}E_{k}\rho E_{k}^{\dagger}
+  \]
+
+  in the 2-dimensional Hilbert space
+
+  where
+
+  \[
+    E_0 =
+    \begin{pmatrix} 1 & 0 \\ 0 & \sqrt{1-\lambda}
+    \end{pmatrix}, \quad
+    E_1 =
+    \begin{pmatrix} 0 & 0 \\ 0 & \sqrt{\lambda}
+    \end{pmatrix}
+  \]
+
+  with $\lambda$ being a parameter
+  \label{def:phase_damping}
+\end{definition}
+
+\begin{definition}
+  (Phase-amplitude damping mechanism~\cite{zhou2017differential}). The phase-amplitude damping channel operation ($\mathcal{E}_{PAD}$) over a density matrix $\rho$ in the Hilbert space $\mathcal{H}_2$ is defined as the mapping
+
+  \[
+    \mathcal{M}_{PAD}(\rho) = \mathcal{E}_{GAD}(\mathcal{E}_{PD}(\rho))
+  \]
+  \label{def:pad}
+\end{definition}
+
+\begin{definition}
+  (Depolarizing channel mechanism~\cite{zhou2017differential}). The depolarizing channel operation ($\mathcal{E}_{DEP}$) over a density matrix $\rho$ with a Hilbert space dimension $D$ and $I$ the $D \times D$ identity matrix can be represented by the quantum operation
+
+  \[
+    \mathcal{E}_{DEP}(\rho) = \frac{pI}{D} + (1-p)\rho
+  \]
+
+  where $p$ is the probability parameter
+
+  and the depolarizing mechanism ($\mathcal{M}_{DEP}$) is the mapping
+
+  \[
+    \mathcal{M}_{DEP}(\rho) = \mathcal{E}_{DEP}(\rho)
+  \]
+  \label{def:dep}
+\end{definition}
+
+
+\subsection{Differential Privacy}
+
+In their work, Dwork and Roth~\cite{dwork2014algorithmic} formalize the promise described in Section~\ref{sec:introduction}. However, for our scope we thought it better to use the definition posed by \cite{zhou2017differential}:
+
+\begin{definition}
+  (Differential privacy~\cite[Def.~1]{zhou2017differential}). A randomized function $\mathcal{K}$ gives $(\epsilon, \delta)$-differential privacy if for all data sets $x$ and $x^{\prime}$ differing on one single participant, and for any set of possible outcomes $S \subseteq \mathrm{Range}(\mathcal{K})$:
+  \[
+    \Pr[\mathcal{K}(x) \in S] \leq e^{\epsilon} \Pr[\mathcal{K}(x^{\prime}) \in S] + \delta.
+  \]
+  Informally, $\delta$ is the probability with which this bound is allowed to fail. If $\delta = 0$, we say that $\mathcal{K}$ is $\epsilon$-differentially private.
+  \label{def:dp}
+\end{definition}
+
+We are interested in the privacy guarantee $\epsilon$ when $\delta = 0$. The value of $\epsilon$ can be interpreted as a privacy guarantee from the differentially private algorithm as it implies that adding or removing one record (i.e., adding or removing a data subject) in the dataset $x$ will change the probability of any output by a factor of at most $e^{\epsilon}$. In other words, an analyst who wants to analyze the dataset will not be able to reliably tell if a data subject was included in the dataset or not.
+
+In order to bound this $\epsilon$, we define the privacy loss of an output as:
+
+\begin{definition}
+  (Privacy loss~\cite[Sec.~2.3]{dwork2014algorithmic}). Let $x$ and $x^{\prime}$ be data sets differing on one single participant and let $\xi$ be an output of $\mathcal{K}$. The privacy loss incurred by observing $\xi$ is
+  \[
+    \mathcal{L}^{(\xi)}_{\mathcal{K}(x) \| \mathcal{K}(x^{\prime})} = \ln\left(\frac{\Pr[\mathcal{K}(x) = \xi]}{\Pr[\mathcal{K}(x^{\prime}) = \xi]}\right)
+  \]
+  where the symbol $\|$ separates the two output distributions being compared.
+  \label{def:privacy_loss}
+\end{definition}
+
+This privacy loss will be used to experimentally measure $\epsilon_{exp}$ in the experiments explained in Section~\ref{sec:finding_epsilon}.
+
+Throughout this paper, we refer to three roles that an individual might take in the context of differential privacy. A \textbf{data subject} is an individual whose record is part of the dataset. The \textbf{data holder} is the individual or party of individuals that collects the records, applies the differentially private mechanisms and releases the results. This individual is the one making the promise mentioned in Definition~\ref{def:dp}. The \textbf{analyst} is whoever receives the released results and wants to learn from them. The analyst never sees the original data, only what the data holder releases, which in turn means that Definition~\ref{def:dp} is what limits how much the analyst can learn about any single data subject from the released data.
+
+We consider the two settings that can be thought of when working on differential privacy: \textbf{Central} and \textbf{Local}. The central setting (or curator model, as explained in~\cite{dwork2014algorithmic} and by Definition~\ref{def:dp}) explains how the trusted data holder receives the unprotected data, applies differentially private methods to the data and releases the outputs computed from them. On the other hand, the local setting explains how each data subject is responsible for applying a differentially private method to their own data and then releases the result. In other words, each data subject takes over the part of the data holder's role that applies the mechanism, so the data holder only collects outcomes that are already private and no longer needs to be trusted.
+
+
+\subsection{Quantum Differential Privacy}
+
+As mentioned in Section~\ref{sec:introduction}, the promise of differential privacy does not change in the quantum setting, but the means to reach it do. Zhou and Ying~\cite{zhou2017differential} define quantum differential privacy as follows
+
+\begin{definition}
+  (Quantum differential privacy~\cite{zhou2017differential}). Let $d \in (0,1]$ and $\epsilon,\delta \geq 0$ be three constants. A quantum operation $\mathcal{E}$ is $(\epsilon, \delta)$-differentially private if for every POVM $M = \{M_m\}$, for all outputs $S \subseteq \mathrm{Out}(M)$ and for all inputs $\rho, \sigma$ such that $\tau(\rho, \sigma)\leq d$, it holds that:
+
+  \[
+    \Pr[\mathcal{E}(\rho)\in_{M}S] \leq e^{\epsilon} \Pr[\mathcal{E}(\sigma)\in_{M}S] + \delta
+  \]
+
+  Here $\mathrm{Out}(M)$ is the set of all possible outcomes of the POVM $M$, and $\Pr[\mathcal{E}(\rho) \in_{M} S] = \sum_{m \in S} \Tr(M_m \mathcal{E}(\rho))$ is the probability that measuring $\mathcal{E}(\rho)$ with $M$ gives an outcome in $S$.
+  \label{def:qdp}
+\end{definition}
+
+There are many ways to obtain $\epsilon$ in theory; however, Zhou and Ying proposed the following algorithm to obtain a quantity called proportional distance which can help obtain $\epsilon$.
+
+\begin{definition}
+  (Proportional Distance~\cite{zhou2017differential}). For two density operators $\rho$ and $\sigma$, their proportional distance is defined as:
+
+  \[
+    \mathrm{PD}(\rho, \sigma) = \sup_{\{M_m\}, m} \max\left(\ln\frac{q_m}{p_m}, \ln\frac{p_m}{q_m}\right)
+  \]
+
+  where the supremum $\sup$ (the least upper bound) is over all POVMs $\{M_m\}$ and all possible outcomes $m$,
+
+  \[
+    p_m \equiv \Tr[\rho M_m], \quad q_m \equiv \Tr[\sigma M_m]
+  \]
+
+  are the probabilities of obtaining outcome $m$ when the measurement is performed on $\rho$, $\sigma$, respectively, and we make the conventions $\frac{0}{0} = 1$, $\frac{1}{0} = +\infty$, $\ln 0 = -\infty$, $\ln{+\infty} = +\infty$.
+  \label{def:proportional_distance}
+\end{definition}
+
+
+
+\begin{proposition}[Zhou and Ying~\cite{zhou2017differential}]
+  \[
+    \mathrm{PD}(\rho, \sigma) = \sup_{\ket{\psi}} \max\left(\ln\frac{\bra{\psi}\rho\ket{\psi}}{\bra{\psi}\sigma\ket{\psi}}, \ln\frac{\bra{\psi}\sigma\ket{\psi}}{\bra{\psi}\rho\ket{\psi}}\right)
+  \]
+  where the supremum is over all pure states, and $\bra{\psi}\rho\ket{\psi}$ is the probability of obtaining $\ket{\psi}$ when measuring $\rho$ in a basis that contains $\ket{\psi}$.
+  \label{prop:pd_pure_states}
+\end{proposition}
+
+\begin{definition}
+  ($\mathrm{dPD}$~\cite{zhou2017differential}). For two density operators $\rho$ and $\sigma$,
+  \[
+    \mathrm{dPD}(\rho, \sigma) = \sup_{0 < M \leq I} \ln\frac{\Tr(M\rho)}{\Tr(M\sigma)}
+  \]
+  so that
+  \begin{equation}
+    \mathrm{PD}(\rho, \sigma) = \max\left(\mathrm{dPD}(\rho, \sigma), \mathrm{dPD}(\sigma, \rho)\right).
+    \label{eq:pd_dpd}
+  \end{equation}
+  \label{def:dpd}
+\end{definition}
+
+As the reader can observe, dPD is the quantum counterpart of the privacy loss of Definition~\ref{def:privacy_loss}, where $\Tr(M\rho)$ plays the role of the $\Pr[\mathcal{K}(x) = \xi]$, but instead of a single output it takes the largest privacy loss over all outputs of all possible measurements. Now since Definition~\ref{def:qdp} with $\delta = 0$ requires $e^{\epsilon}$ to bound this ratio for every output and in both directions, the smallest $\epsilon$ for a pair of noisy states is exactly their PD~\eqref{eq:pd_dpd}, and thus if we can find dPD in both directions, we can find $\epsilon$. Algorithm~\ref{alg:dpd}~\cite{zhou2017differential} provides a linear programming algorithm in order to compute dPD between two density operators $\sigma$ and $\rho$ with an accuracy of $\mathit{acc}$.
+
+\begin{algorithm}[!t]
+  \caption{Computing $\mathrm{dPD}$ \cite{zhou2017differential}}
+  \label{alg:dpd}
+  \begin{algorithmic}[1]
+    \REQUIRE density operators $\rho$, $\sigma$ in a Hilbert space $\mathcal{H}$ of dimension $D$; desired accuracy $\mathit{acc}$
+    \STATE $r \gets 0$, $r_{prev} \gets \infty$
+    \WHILE{$|r - r_{prev}| > \mathit{acc}$}
+    \STATE $r_{prev} \gets r$
+    \STATE $r \gets \max_i (\rho_{ii}/\sigma_{ii})$
+    \STATE $A \gets \rho - r\,\sigma$
+    \STATE Diagonalize $A = P \Lambda P^{\dagger}$ ($P$ unitary, $\Lambda$ diagonal)
+    \STATE $\rho \gets P^{\dagger} \rho P$
+    \STATE $\sigma \gets P^{\dagger} \sigma P$
+    \ENDWHILE
+    \RETURN $\ln r$
+  \end{algorithmic}
+\end{algorithm}
+
+\begin{theorem}[Zhou and Ying~\cite{zhou2017differential}]
+  Let $\eta = 0.5$ in $\mathcal{E}_{GAD}$. For all inputs $\rho$ and $\sigma$ with $\tau(\rho, \sigma) \leq d$, the generalized amplitude damping mechanism $\mathcal{M}_{GAD}$ provides $\epsilon$-differential privacy where
+  \[
+    \epsilon = \ln\left[1 + \frac{2d\sqrt{1-\gamma}}{1-\sqrt{1-\gamma}}\right]
+  \]
+  \label{thm:epsilon_gad}
+\end{theorem}
+
+\begin{theorem}[Zhou and Ying~\cite{zhou2017differential}]
+  Let $\eta = 0.5$ in $\mathcal{E}_{GAD}$. If the parameter $\gamma$ in $\mathcal{E}_{GAD}$ and $\lambda$ in $\mathcal{E}_{PD}$ satisfy $\lambda \leq \gamma$, then for all inputs $\rho$ and $\sigma$ such that $\tau(\rho, \sigma) \leq d$, the phase-amplitude damping mechanism $\mathcal{M}_{PAD}$ provides $\epsilon$-differential privacy where
+  \[
+    \epsilon = \ln\left[1 + \frac{2d\sqrt{1-\gamma}\sqrt{1-\lambda}}{1-\sqrt{1-\gamma}\sqrt{1-\lambda}}\right]
+  \]
+  \label{thm:epsilon_pad}
+\end{theorem}
+
+\begin{theorem}[Zhou and Ying~\cite{zhou2017differential}]
+  For all inputs $\rho$ and $\sigma$ such that $\tau(\rho, \sigma) \leq d$, the depolarizing mechanism $\mathcal{M}_{DEP}$ in the $D$-dimension Hilbert space provides $\epsilon$-differential privacy where
+  \[
+    \epsilon = \ln\left[1 + \frac{1-p}{p}\, dD\right]
+  \]
+  \label{thm:epsilon_dep}
+\end{theorem}
+
+\begin{corollary}[Zhou and Ying~\cite{zhou2017differential}]
+  For each $i \in [k]$, let $\mathcal{M}_i : \mathcal{H}_i \to \mathcal{H}'_i$ be an $\epsilon_i$-differentially private quantum algorithm, and assume that they are independent. Their combination
+  \[
+    \mathcal{M}_{[k]} : \bigotimes_{i=1}^{k} \mathcal{H}_i \to \bigotimes_{i=1}^{k} \mathcal{H}'_i
+  \]
+  is defined by
+  \[
+    \mathcal{M}_{[k]}(\rho_1, \rho_2, \dots, \rho_k) = \bigotimes_{i=1}^{k} \mathcal{M}_i(\rho_i)
+  \]
+  for all density operators $\rho_i$ in $\mathcal{H}_i$. Then $\mathcal{M}_{[k]}$ is $\left(\sum_{i=1}^{k} \epsilon_i\right)$-differentially private.
+
+  Here $[k] = \{1, \dots, k\}$, and $\otimes$ denotes the tensor product, which describes the joint state of independent systems.
+  \label{cor:composition}
+\end{corollary}
+
+\begin{proposition}[Post-processing, Zhou and Ying~\cite{zhou2017differential}]
+  Let $\mathcal{E}$ be a quantum operation that is $(\epsilon, \delta)$-differentially private. Let $\mathcal{F}$ be a quantum operation. Then the composition of $\mathcal{E}$ and $\mathcal{F}$:
+  \[
+    \mathcal{F} \circ \mathcal{E} : \rho \mapsto \mathcal{F}(\mathcal{E}(\rho))
+  \]
+  is $(\epsilon, \delta)$-differentially private too.
+  \label{prop:post_processing}
+\end{proposition}
+
+\section{Related Work}
+\label{sec:related_work}
+To be able to propose a useful and relevant project, we first needed to narrow down the related work and possible research topics in the area of quantum differential privacy. In order to achieve this we searched through different databases with topics such as: Differential privacy, quantum differential privacy, quantum machine learning, quantum differential privacy mechanism, among others to get a general view of previous research in these areas. The search found 55 relevant papers that focused on different topics whose distributions and count of each are compiled in Figure~\ref{fig:state_of_qdp}.
+
+\begin{figure*}[!t]
+  \centering
+  \resizebox{\textwidth}{!}{
+    \begin{tikzpicture}[
+        font=\small,
+        box/.style={draw=navy, fill=white, text=navy, rounded corners, align=center, text width=4.4cm, minimum height=1.0cm, anchor=north},
+        kept/.style={box, fill=cData!30},
+        arr/.style={-latex, thick, draw=navy}
+      ]
+      \node[box] (priv) at (9.6,0) {\textbf{Privacy}};
+      \node[kept] (cdp) at (2.7,-1.6) {\textbf{Classical DP (17)}};
+      \node[box] (qp) at (16.5,-1.6) {\textbf{Quantum Privacy (38)}};
+      \node[box, text width=6cm] (qdp) at (9.6,-3.2) {\textbf{Quantum Differential Privacy (22)}};
+      \node[kept] (found) at (2.7,-4.8) {\textbf{QDP Foundations (11)}\\ Information Theory\\ Privacy Amplification\\ Composition};
+      \node[kept] (mech) at (9.6,-4.8) {\textbf{QDP Mechanisms (9)}\\ Depolarizing / Shot Noise\\ Bit-Flip / Phase-Flip\\ Hybrid Mechanisms};
+      \node[box] (ver) at (16.5,-4.8) {\textbf{QDP Verification (2)}};
+      \node[box] (app) at (9.6,-7.6) {\textbf{Applications (16)}};
+      \node[kept] (qml) at (6.15,-9.2) {\textbf{QML + QDP (10)}\\ DP-QML\\ QDP-GAN\\ QCNN\\ QPATE};
+      \node[box] (qfl) at (13.05,-9.2) {\textbf{QFL + Privacy (6)}\\ Federated QML\\ QFL + DP\\ Gradient Hiding\\ Tensor Networks};
+      \draw[arr] (priv.south) -- ++(0,-0.3) -| (cdp.north);
+      \draw[arr] (priv.south) -- ++(0,-0.3) -| (qp.north);
+      \draw[arr] (qp.south) |- (qdp.east);
+      \draw[arr] (qdp.south) -- ++(0,-0.3) -| (found.north);
+      \draw[arr] (qdp.south) -- (mech.north);
+      \draw[arr] (qdp.south) -- ++(0,-0.3) -| (ver.north);
+      \draw[arr] (mech.south) -- (app.north);
+      \draw[arr] (app.south) -- ++(0,-0.3) -| (qml.north);
+      \draw[arr] (app.south) -- ++(0,-0.3) -| (qfl.north);
+    \end{tikzpicture}
+  }
+  \caption{State of the art of quantum differential privacy (own elaboration, based on the literature review described above). Shaded boxes mark the branches studied further.}
+  \label{fig:state_of_qdp}
+\end{figure*}
+
+We had 17 papers with theory on the classical theory and applications of differential privacy which gave us an idea of the basics and the theory behind our work. From this branch we chose to focus on papers such as \cite{dwork2014algorithmic} which gave the mathematical foundations and motivation of classical differential privacy.
+
+On the other hand, we had another branch of papers which were focused on different levels of quantum privacy. Since we wanted to focus on quantum differential privacy mechanisms, we chose to skip the 6 papers of quantum federated learning (QFL) and 2 of QDP verification as the former is another topic entirely and the latter was based on the verification of the mechanisms themselves. In that regard, we chose a subset of papers on the topics of QDP foundations, QDP mechanisms and some applications of QDP and quantum machine learning (QML).
+
+The most interesting papers we chose to study further, and their contributions to our own work, were: \cite{watkins2023quantum} in which a hybrid quantum machine learning framework was proposed to allow differential privacy to be used during training. This paper was interesting as it gave us insights on the practical applications that QDP could have. \cite{song2025hybrid} tested different quantum differential privacy mechanisms along with proposing its own \textbf{Lifted} quantum differential privacy, which enhanced the randomness induced in the quantum states. This paper was important as it gave us a detailed explanation on the different quantum noise mechanisms that could be used to provide differential privacy in the quantum setting. \cite{yang2023improved} made an extended analysis to characterize the protection quantum noise can offer in the setting of quantum-classical algorithms. This one was important as it gave us the most and least likely noise mechanisms to give positive QDP results. Finally, in the study of Zhou and Ying~\cite{zhou2017differential}, they define a framework of differential privacy in the quantum setting and examine how different noise mechanisms change the protection of a privacy budget $\epsilon$. This paper became the cornerstone of this project as it gave us theoretical bounds and an algorithm to measure and analyze differential privacy with quantum noise mechanisms.
+
+\section{Data Processing and Analysis}
+\label{sec:data_processing_and_analysis}
+
+This section details the data processing and analysis methodology that was used in order to prepare the classical Statlog (German Credit Data) dataset~\cite{hofmann1994german, germancredit2026} for use in the quantum setting. Firstly, we outline the dataset characteristics, then the variable selection procedures and, lastly, the quantum encoding procedures for the selected data.
+
+\subsection{Dataset description}
+
+The selected dataset is the Statlog (German Credit Data) dataset created by Professor Hans Hofmann \cite{hofmann1994german}. This multivariate dataset aims to classify people as a good or bad credit risk. The original dataset is composed of 1000 instances that span 21 variables (7 numerical, 13 categorical, and the target).
+
+In the original dataset created by Professor Hofmann, all non-numerical variables use an attribute code to define their characteristics (e.g., the status of a person whose checking account is less than 0 Deutsche Marks (DM) is A11). For that reason, we decided to use a curated version of the dataset \cite{germancredit2026} which transforms all the labels to their definition as a means of simplifying the readers' understanding of the dataset by eliminating that intermediate layer of label and category. Every mention of the dataset henceforth will refer to this curated version and not the original compiled by Professor Hofmann.
+
+A simple data analysis concluded that the dataset did not have any problem in terms of completeness (as all rows include all 21 variables) or uniqueness (as there is no instance of an exact duplicate). For these reasons, no special cleaning procedure was done prior to variable selection.
+
+\subsection{Variable selection with PhiK}
+\label{subsec:var_selection}
+
+In order to hold quantum data for a dataset that contains 1000 instances of 20 variables each, the simulation would, at a maximum, store 1000 $2^n \times 2^n$ density matrices, with $n$ being the number of qubits used. This means that using the full 20 variables, one per qubit, would imply $2^{20} \times 2^{20} \approx 1.1 \times 10^{12}$ complex entries, and at 16 bytes each, that is about 16 TiB per matrix. It was decided that a correlation study over the target variable would be an adequate way to reduce this load. The reasons for this decision are: First, we did not aim to produce a classifier and thus could use a smaller number of variables in the experiments. Second, the variables selected from a correlation study would be the most likely candidates to be chosen as significant by a classifier.
+
+As mentioned previously, however, most of the variables in this dataset are not numeric and thus a popular correlation analysis such as the Pearson correlation is not an adequate choice to evaluate variable correlation. For starters, for a nominal variable the Pearson coefficient relies on an arbitrary choice for the label and since the proportions of the target variable in the dataset for each category are not the same across the board, a change in category label implies a change in the coefficient. Moreover, the Pearson coefficient identifies linear relationships between variables well but fails for nonlinear cases.
+
+For these reasons it was decided to use the PhiK method \cite{BAAK2020107043PHIK} to select the variables which show a consistently stronger correlation with the target variable. PhiK is a stronger candidate as it works well for both numerical and categorical variables and it is able to identify nonlinear relationships between them.
+
+We used Baak et al.'s PhiK library to measure the correlation and significance between each variable and the target and recorded the results in Table~\ref{tab:phik}. It is important to note that the library returns, for a pair of variables, two results: the first is $\phi_{K}$ which is the measurement of how strong the relationship between the two variables is. This result is calculated by calibrating a $\chi^2$ test statistic to a contingency table (populated with the categorical variables or binned numerical variables) with respect to a bivariate normal distribution. This calibration returns a $\phi_{K}$ with range of 0 (no association) to 1 (complete association). Since $\phi_{K}$ depends on the counts of the contingency table, renumbering the categories no longer affects the end result. The second result is $Z$ which is a conversion of the p-value from the independence test into a number of standard deviations. A higher $Z$ provides more evidence that the variable is not independent from the target.
+
+\begin{table}[htbp]
+  \caption{$\phi_K$ correlation of each feature with the target and its statistical significance with a cutoff of $Z > 2.81$.}
+  \label{tab:phik}
+  \centering
+  \begin{tabular}{lrrc}
+    \toprule
+    Feature & $\phi_K$ & $Z$ & Significant \\
+    \midrule
+    \texttt{status\_account}           & 0.512 & 10.965       & Yes \\
+    \texttt{credit\_history}           & 0.197 & 6.912        & Yes \\
+    \texttt{month\_duration}           & 0.285 & 5.648        & Yes \\
+    \texttt{status\_savings}           & 0.147 & 5.283        & Yes \\
+    \texttt{credit\_amount}            & 0.241 & 4.388        & Yes \\
+    \texttt{collateral}                & 0.217 & 4.009        & Yes \\
+    \texttt{purpose}                   & 0.204 & 3.715        & Yes \\
+    \texttt{housing}                   & 0.077 & 3.601        & Yes \\
+    \texttt{years\_employment}         & 0.098 & 3.053        & Yes \\
+    \texttt{other\_installment\_plans} & 0.063 & 2.891        & Yes \\
+    \texttt{is\_foreign\_worker}       & 0.109 & 2.545        & No  \\
+    \texttt{age}                       & 0.142 & 2.177        & No  \\
+    \texttt{status\_and\_sex}          & 0.123 & 1.953        & No  \\
+    \texttt{secondary\_obligor}        & 0.041 & 1.835        & No  \\
+    \texttt{payment\_to\_income\_ratio}& 0.075 & 1.045        & No  \\
+    \texttt{telephone}                 & 0.021 & 0.689        & No  \\
+    \texttt{n\_credits}                & 0.000 & 0.043        & No  \\
+    \texttt{job}                       & 0.000 & $-0.390$     & No  \\
+    \texttt{residence\_since}          & 0.000 & $-1.070$     & No  \\
+    \texttt{n\_guarantors}             & 0.000 & $-\infty$    & No  \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
-\subsection{Multipart figures}
-Figures compiled of more than one sub-figure presented side-by-side, or 
-stacked. If a multipart figure is made up of multiple figure
-types (one part is lineart, and another is grayscale or color) the figure 
-should meet the stricter guidelines.
-
-\subsection{File Formats For Graphics}\label{formats}
-Format and save your graphics using a suitable graphics processing program 
-that will allow you to create the images as PostScript (PS), Encapsulated 
-PostScript (.EPS), Tagged Image File Format (.TIFF), Portable Document 
-Format (.PDF), Portable Network Graphics (.PNG), or Metapost (.MPS), sizes them, and adjusts 
-the resolution settings. When 
-submitting your final paper, your graphics should all be submitted 
-individually in one of these formats along with the manuscript.
-
-\subsection{Sizing of Graphics}
-Most charts, graphs, and tables are one column wide (3.5 inches/88 
-millimeters/21 picas) or page wide (7.16 inches/181 millimeters/43 
-picas). The maximum depth a graphic can be is 8.5 inches (216 millimeters/54
-picas). When choosing the depth of a graphic, please allow space for a 
-caption. Figures can be sized between column and page widths if the author 
-chooses, however it is recommended that figures are not sized less than 
-column width unless when necessary. 
-
-The final printed size of author photographs is exactly
-1 inch wide by 1.25 inches tall (25.4 millimeters$\,\times\,$31.75 millimeters/6 
-picas$\,\times\,$7.5 picas). Author photos printed in editorials measure 1.59 inches 
-wide by 2 inches tall (40 millimeters$\,\times\,$50 millimeters/9.5 picas$\,\times\,$12 
-picas).
-
-\subsection{Resolution }
-The proper resolution of your figures will depend on the type of figure it 
-is as defined in the ``Types of Figures'' section. Author photographs, 
-color, and grayscale figures should be at least 300dpi. Line art, including 
-tables should be a minimum of 600dpi.
-
-\subsection{Vector Art}
-In order to preserve the figures' integrity across multiple computer 
-platforms, we accept files in the following formats: .EPS/.PDF/.PS. All 
-fonts must be embedded or text converted to outlines in order to achieve the 
-best-quality results.
-
-\subsection{Color Space}
-The term color space refers to the entire sum of colors that can be 
-represented within the said medium. For our purposes, the three main color 
-spaces are Grayscale, RGB (red/green/blue) and CMYK 
-(cyan/magenta/yellow/black). RGB is generally used with on-screen graphics, 
-whereas CMYK is used for printing purposes.
-
-All color figures should be generated in RGB or CMYK color space. Grayscale 
-images should be submitted in Grayscale color space. Line art may be 
-provided in grayscale OR bitmap colorspace. Note that ``bitmap colorspace'' 
-and ``bitmap file format'' are not the same thing. When bitmap color space 
-is selected, .TIF/.TIFF/.PNG are the recommended file formats.
-
-\subsection{Accepted Fonts Within Figures}
-When preparing your graphics IEEE suggests that you use of one of the 
-following Open Type fonts: Times New Roman, Helvetica, Arial, Cambria, and 
-Symbol. If you are supplying EPS, PS, or PDF files all fonts must be 
-embedded. Some fonts may only be native to your operating system; without 
-the fonts embedded, parts of the graphic may be distorted or missing.
-
-A safe option when finalizing your figures is to strip out the fonts before 
-you save the files, creating ``outline'' type. This converts fonts to 
-artwork what will appear uniformly on any screen.
-
-\subsection{Using Labels Within Figures}
-
-\subsubsection{Figure Axis labels }
-Figure axis labels are often a source of confusion. Use words rather than 
-symbols. As an example, write the quantity ``Magnetization,'' or 
-``Magnetization M,'' not just ``M.'' Put units in parentheses. Do not label 
-axes only with units. As in Fig. 1, for example, write ``Magnetization 
-(A/m)'' or ``Magnetization (A$\cdot$m$^{-1}$),'' not just ``A/m.'' Do not label axes with a ratio of quantities and 
-units. For example, write ``Temperature (K),'' not ``Temperature/K.'' 
-
-Multipliers can be especially confusing. Write ``Magnetization (kA/m)'' or 
-``Magnetization (10$^{3}$ A/m).'' Do not write ``Magnetization 
-(A/m)$\,\times\,$1000'' because the reader would not know whether the top 
-axis label in Fig. 1 meant 16000 A/m or 0.016 A/m. Figure labels should be 
-legible, approximately 8 to 10 point type.
-
-\subsubsection{Subfigure Labels in Multipart Figures and Tables}
-Multipart figures should be combined and labeled before final submission. 
-Labels should appear centered below each subfigure in 8 point Times New 
-Roman font in the format of (a) (b) (c). 
-
-\subsection{File Naming}
-Figures (line artwork or photographs) should be named starting with the 
-first 5 letters of the author's last name. The next characters in the 
-filename should be the number that represents the sequential 
-location of this image in your article. For example, in author 
-``Anderson's'' paper, the first three figures would be named ander1.tif, 
-ander2.tif, and ander3.ps.
-
-Tables should contain only the body of the table (not the caption) and 
-should be named similarly to figures, except that `.t' is inserted 
-in-between the author's name and the table number. For example, author 
-Anderson's first three tables would be named ander.t1.tif, ander.t2.ps, 
-ander.t3.eps.
-
-Author photographs should be named using the first five characters of the 
-pictured author's last name. For example, four author photographs for a 
-paper may be named: oppen.ps, moshc.tif, chen.eps, and duran.pdf.
-
-If two authors or more have the same last name, their first initial(s) can 
-be substituted for the fifth, fourth, third$\ldots$ letters of their surname 
-until the degree where there is differentiation. For example, two authors 
-Michael and Monica Oppenheimer's photos would be named oppmi.tif, and 
-oppmo.eps.
-
-\subsection{Referencing a Figure or Table Within Your Paper}
-When referencing your figures and tables within your paper, use the 
-abbreviation ``Fig.'' even at the beginning of a sentence. Do not abbreviate 
-``Table.'' Tables should be numbered with Roman Numerals.
-
-\subsection{Checking Your Figures: The IEEE Graphics Analyzer}
-The IEEE Graphics Analyzer enables authors to pre-screen their graphics for 
-compliance with TQE standards before submission. 
-The online tool, located at
-\underline{http://graphicsqc.ieee.org/}, allows authors to 
-upload their graphics in order to check that each file is the correct file 
-format, resolution, size and colorspace; that no fonts are missing or 
-corrupt; that figures are not compiled in layers or have transparency, and 
-that they are named according to TQE naming 
-convention. At the end of this automated process, authors are provided with 
-a detailed report on each graphic within the web applet, as well as by 
-email.
-
-For more information on using the Graphics Analyzer or any other graphics 
-related topic, contact the IEEE Graphics Help Desk by email at 
-graphics@ieee.org.
-
-\subsection{Submitting Your Graphics}
-Because IEEE will do the final formatting of your paper,
-you do not need to position figures and tables at the top and bottom of each 
-column. In fact, all figures, figure captions, and tables can be placed at 
-the end of your paper. In addition to, or even in lieu of submitting figures 
-within your final manuscript, figures should be submitted individually, 
-separate from the manuscript in one of the file formats listed above in 
-Section \ref{formats}. Place figure captions below the figures; place table titles 
-above the tables. Please do not include captions as part of the figures, or 
-put them in ``text boxes'' linked to the figures. Also, do not place borders 
-around the outside of your figures.
-
-\subsection{Color Processing/Printing in IEEE Journals}
-As an electronically published journal, TQE allows authors to use color without extra charge, 
-yet authors should consider the possibility that some readers will print articles, 
-causing color to be automatically converted to grayscale.
-
-\section{Conclusion}
-A conclusion section is not required. Although a conclusion may review the 
-main points of the paper, do not replicate the abstract as the conclusion. A 
-conclusion might elaborate on the importance of the work or suggest 
-applications and extensions. 
-
-Appendixes, if needed, appear before the acknowledgment.
-
-\section*{Acknowledgment}
-
-The preferred spelling of the word ``acknowledgment'' in American English is 
-without an ``e'' after the ``g.'' Use the singular heading even if you have 
-many acknowledgments. Avoid expressions such as ``One of us (S.B.A.) would 
-like to thank $\ldots$ .'' Instead, write ``F. A. Author thanks $\ldots$ .'' In most 
-cases, sponsor and financial support acknowledgments are placed here.
-
-\section*{References and Footnotes}
-
-\subsection{References}
-References need not be cited in text. When they are, they appear on the 
-line, in square brackets, inside the punctuation. Multiple references are 
-each numbered with separate brackets. When citing a section in a book, 
-please give the relevant page numbers. In text, refer simply to the 
-reference number. Do not use ``Ref.'' or ``reference'' except at the 
-beginning of a sentence: ``Reference \cite{b3} shows $\ldots$ .'' Please do not use 
-automatic endnotes in \emph{Word}, rather, type the reference list at the end of the 
-paper using the ``References'' style.
-
-Reference numbers are set flush left and form a column of their own, hanging 
-out beyond the body of the reference. The reference numbers are on the line, 
-enclosed in square brackets. In all references, the given name of the author 
-or editor is abbreviated to the initial only and precedes the last name. Use 
-them all; use \emph{et al.} only if names are not given. Use commas around Jr., 
-Sr., and III in names. Abbreviate conference titles. When citing IEEE 
-transactions, provide the issue number, page range, volume number, year, 
-and/or month if available. When referencing a patent, provide the day and 
-the month of issue, or application. References may not include all 
-information; please obtain and include relevant information. Do not combine 
-references. There must be only one reference with each number. If there is a 
-URL included with the print reference, it can be included at the end of the 
-reference. 
-
-Other than books, capitalize only the first word in a paper title, except 
-for proper nouns and element symbols. For papers published in translation 
-journals, please give the English citation first, followed by the original 
-foreign-language citation See the end of this document for formats and 
-examples of common references. For a complete discussion of references and 
-their formats, see the IEEE style manual at
-\underline{http://www.ieee.org/authortools}.
-
-\subsection{Footnotes}
-Number footnotes separately in superscript numbers.\footnote{It is recommended that footnotes 
-be avoided (except for 
-the unnumbered footnote on the first page identifying the virtual special issue, if applicable). Instead, 
-try to integrate the footnote information into the text.} Place the actual 
-footnote at the bottom of the column in which it is cited; do not put 
-footnotes in the reference list (endnotes). Use letters for table footnotes 
-(see Table \ref{table}).
-
-\section{Submitting Your Paper for Review}
-
-
-\subsection{Copyright}
-TQE uses the Creative Commons license CC BY. This is a standardized, highly permissive 
-license that gives anybody the right to copy, redistribute, and remix the material 
-provided that attribution is given. For more information see 
-\underline{https://creativecommons.org/licenses/by/4.0/}. 
-Authors will be prompted to agree to the 
-license by the submission system. You are responsible for obtaining any necessary 
-approvals and/or security clearances. For additional information on intellectual 
-property rights, visit the IEEE Intellectual Property Rights department web page at 
-\underline{https://www.ieee.org/publications/rights/index.html}. 
-
-\section{Publication Principles}
-The two types of contents of that are published are; 1) peer-reviewed and 2) 
-archival. TQE publishes scholarly 
-articles of archival value as well as tutorial expositions and critical 
-reviews of classical subjects and topics of current interest. 
-
-Authors should consider the following points:
-
-\begin{enumerate}
-\item Technical papers submitted for publication must advance the state of knowledge and must cite relevant prior work. 
-\item The length of a submitted paper should be commensurate with the importance, or appropriate to the complexity, of the work. For example, an obvious extension of previously published work might not be appropriate for publication or might be adequately treated in just a few pages.
-\item Authors must convince both peer reviewers and the editors of the scientific and technical merit of a paper; the standards of proof are higher when extraordinary or unexpected results are reported. 
-\item Because replication is required for scientific progress, papers submitted for publication must provide sufficient information to allow readers to perform similar experiments or calculations and 
-use the reported results. Although not everything need be disclosed, a paper 
-must contain new, useable, and fully described information. For example, a 
-specimen's chemical composition need not be reported if the main purpose of 
-a paper is to introduce a new measurement technique. Authors should expect 
-to be challenged by reviewers if the results are not supported by adequate 
-data and critical details.
-\item Papers that describe ongoing work or announce the latest technical achievement, 
-which are suitable for presentation at a professional conference, may not be appropriate 
-for publication.
-
-\section{IEEE Publishing Policy}
-The general IEEE policy requires that authors should only submit original 
-work that has neither appeared elsewhere for publication, nor is under 
-review for another refereed publication. The submitting author must disclose 
-all prior publication(s) and current submissions when submitting a 
-manuscript. Do not publish ``preliminary'' data or results. The submitting 
-author is responsible for obtaining agreement of all coauthors and any 
-consent required from employers or sponsors before submitting an article. 
-TQE strongly discourages courtesy 
-authorship; it is the obligation of the authors to cite only relevant prior 
-work.
-
-TQE does not publish conference 
-records or proceedings, but can publish articles related to conferences that 
-have undergone rigorous peer review. Minimally, two reviews are required for 
-every article submitted for peer review.
-
-\end{enumerate}
-
-\section{Reference Examples}
-
-\begin{itemize}
-
-\item \emph{Basic format for books:}\\
-J. K. Author, ``Title of chapter in the book,'' in \emph{Title of His Published Book, x}th ed. City of Publisher, (only U.S. State), Country: Abbrev. of Publisher, year, ch. $x$, sec. $x$, pp. \emph{xxx--xxx.}\\
-See \cite{b1,b2}.
-
-\item \emph{Basic format for periodicals:}\\
-J. K. Author, ``Name of paper,'' \emph{Abbrev. Title of Periodical}, vol. \emph{x, no}. $x, $pp\emph{. xxx--xxx, }Abbrev. Month, year, DOI. 10.1109.\emph{XXX}.123456.\\
-See \cite{b3}--\cite{b5}.
-
-\item \emph{Basic format for reports:}\\
-J. K. Author, ``Title of report,'' Abbrev. Name of Co., City of Co., Abbrev. State, Country, Rep. \emph{xxx}, year.\\
-See \cite{b6,b7}.
-
-\item \emph{Basic format for handbooks:}\\
-\emph{Name of Manual/Handbook, x} ed., Abbrev. Name of Co., City of Co., Abbrev. State, Country, year, pp. \emph{xxx--xxx.}\\
-See \cite{b8,b9}.
-
-\item \emph{Basic format for books (when available online):}\\
-J. K. Author, ``Title of chapter in the book,'' in \emph{Title of
-Published Book}, $x$th ed. City of Publisher, State, Country: Abbrev.
-of Publisher, year, ch. $x$, sec. $x$, pp. \emph{xxx--xxx}. [Online].
-Available: \underline{http://www.web.com}\\
-See \cite{b10}--\cite{b13}.
-
-\item \emph{Basic format for journals (when available online):}\\
-J. K. Author, ``Name of paper,'' \emph{Abbrev. Title of Periodical}, vol. $x$, no. $x$, pp. \emph{xxx--xxx}, Abbrev. Month, year. Accessed on: Month, Day, year, DOI: 10.1109.\emph{XXX}.123456, [Online].\\
-See \cite{b14}--\cite{b16}.
-
-\item \emph{Basic format for papers presented at conferences (when available online): }\\
-J.K. Author. (year, month). Title. presented at abbrev. conference title. [Type of Medium]. Available: site/path/file\\
-See \cite{b17}.
-
-\item \emph{Basic format for reports and handbooks (when available online):}\\
-J. K. Author. ``Title of report,'' Company. City, State, Country. Rep. no., (optional: vol./issue), Date. [Online] Available: site/path/file\\
-See \cite{b18,b19}.
-
-\item \emph{Basic format for computer programs and electronic documents (when available online): }\\
-Legislative body. Number of Congress, Session. (year, month day). \emph{Number of bill or resolution}, \emph{Title}. [Type of medium]. Available: site/path/file\\
-\textbf{\emph{NOTE: }ISO recommends that capitalization follow the accepted practice for the language or script in which the information is given.}\\
-See \cite{b20}.
-
-\item \emph{Basic format for patents (when available online):}\\
-Name of the invention, by inventor's name. (year, month day). Patent Number [Type of medium]. Available: site/path/file\\
-See \cite{b21}.
-
-\item \emph{Basic format}\emph{for conference proceedings (published):}\\
-J. K. Author, ``Title of paper,'' in \emph{Abbreviated Name of Conf.}, City of Conf., Abbrev. State (if given), Country, year, pp. \emph{xxxxxx.}\\
-See \cite{b22}.
-
-\item \emph{Example for papers presented at conferences (unpublished):}\\
-See \cite{b23}.
-
-\item \emph{Basic format for patents}$:$\\
-J. K. Author, ``Title of patent,'' U.S. Patent \emph{x xxx xxx}, Abbrev. Month, day, year.\\
-See \cite{b24}.
-
-\item \emph{Basic format for theses (M.S.) and dissertations (Ph.D.):}
-\begin{enumerate}
-\item J. K. Author, ``Title of thesis,'' M.S. thesis, Abbrev. Dept., Abbrev. Univ., City of Univ., Abbrev. State, year.
-\item J. K. Author, ``Title of dissertation,'' Ph.D. dissertation, Abbrev. Dept., Abbrev. Univ., City of Univ., Abbrev. State, year.
-\end{enumerate}
-See \cite{b25,b26}.
-
-\item \emph{Basic format for the most common types of unpublished references:}
-\begin{enumerate}
-\item J. K. Author, private communication, Abbrev. Month, year.
-\item J. K. Author, ``Title of paper,'' unpublished.
-\item J. K. Author, ``Title of paper,'' to be published.
-\end{enumerate}
-See \cite{b27}--\cite{b29}.
-
-\item \emph{Basic formats for standards:}
-\begin{enumerate}
-\item \emph{Title of Standard}, Standard number, date.
-\item \emph{Title of Standard}, Standard number, Corporate author, location, date.
-\end{enumerate}
-See \cite{b30,b31}.
-
-\item \emph{Article number in~reference examples:}\\
-See \cite{b32,b33}.
-
-\item \emph{Example when using et al.:}\\
-See \cite{b34}.
-
-\end{itemize}
-
-\begin{thebibliography}{00}
-
-\bibitem{b1} G. O. Young, ``Synthetic structure of industrial plastics,'' in \emph{Plastics,} 2\textsuperscript{nd} ed., vol. 3, J. Peters, Ed. New York, NY, USA: McGraw-Hill, 1964, pp. 15--64.
-
-\bibitem{b2} W.-K. Chen, \emph{Linear Networks and Systems.} Belmont, CA, USA: Wadsworth, 1993, pp. 123--135.
-
-\bibitem{b3} J. U. Duncombe, ``Infrared navigation---Part I: An assessment of feasibility,'' \emph{IEEE Trans. Electron Devices}, vol. ED-11, no. 1, pp. 34--39, Jan. 1959, DOI 10.1109/TED.2016.2628402.
-
-\bibitem{b4} E. P. Wigner, ``Theory of traveling-wave optical laser,'' \emph{Phys. Rev}., vol. 134, pp. A635--A646, Dec. 1965, DOI 10.1109.XXX.123456.
-
-\bibitem{b5} E. H. Miller, ``A note on reflector arrays,'' \emph{IEEE Trans. Antennas Propagat}., to be published.
-
-\bibitem{b6} E. E. Reber, R. L. Michell, and C. J. Carter, ``Oxygen absorption in the earth's atmosphere,'' Aerospace Corp., Los Angeles, CA, USA, Tech. Rep. TR-0200 (4230-46)-3, Nov. 1988.
-
-\bibitem{b7} J. H. Davis and J. R. Cogdell, ``Calibration program for the 16-foot antenna,'' Elect. Eng. Res. Lab., Univ. Texas, Austin, TX, USA, Tech. Memo. NGL-006-69-3, Nov. 15, 1987.
-
-\bibitem{b8} \emph{Transmission Systems for Communications}, 3\textsuperscript{rd} ed., Western Electric Co., Winston-Salem, NC, USA, 1985, pp. 44--60.
-
-\bibitem{b9} \emph{Motorola Semiconductor Data Manual}, Motorola Semiconductor Products Inc., Phoenix, AZ, USA, 1989.
-
-\bibitem{b10} G. O. Young, ``Synthetic structure of industrial
-plastics,'' in Plastics, vol. 3, Polymers of Hexadromicon, J. Peters,
-Ed., 2\textsuperscript{nd} ed. New York, NY, USA: McGraw-Hill, 1964, pp. 15-64.
-[Online]. Available:
-\underline{http://www.bookref.com}.
-
-\bibitem{b11} \emph{The Founders' Constitution}, Philip B. Kurland
-and Ralph Lerner, eds., Chicago, IL, USA: Univ. Chicago Press, 1987.
-[Online]. Available: \underline{http://press-pubs.uchicago.edu/founders/}
-
-\bibitem{b12} The Terahertz Wave eBook. ZOmega Terahertz Corp., 2014.
-[Online]. Available:
-\underline{http://dl.z-thz.com/eBook/zomega\_ebook\_pdf\_1206\_sr.pdf}. Accessed on: May 19, 2014.
-
-\bibitem{b13} Philip B. Kurland and Ralph Lerner, eds., \emph{The
-Founders' Constitution.} Chicago, IL, USA: Univ. of Chicago Press,
-1987, Accessed on: Feb. 28, 2010, [Online] Available:
-\underline{http://press-pubs.uchicago.edu/founders/}
-
-\bibitem{b14} J. S. Turner, ``New directions in communications,'' \emph{IEEE J. Sel. Areas Commun}., vol. 13, no. 1, pp. 11-23, Jan. 1995, DOI 10.1109.XXX.123456.
-
-\bibitem{b15} W. P. Risk, G. S. Kino, and H. J. Shaw, ``Fiber-optic frequency shifter using a surface acoustic wave incident at an oblique angle,'' \emph{Opt. Lett.}, vol. 11, no. 2, pp. 115--117, Feb. 1986, DOI 10.1109.XXX.123456.
-
-\bibitem{b16} P. Kopyt \emph{et al., ``}Electric properties of graphene-based conductive layers from DC up to terahertz range,'' \emph{IEEE THz Sci. Technol.,} to be published. DOI: 10.1109/TTHZ.2016.2544142.
-
-\bibitem{b17} PROCESS Corporation, Boston, MA, USA. Intranets:
-Internet technologies deployed behind the firewall for corporate
-productivity. Presented at INET96 Annual Meeting. [Online].
-Available: \underline{http://home.process.com/Intranets/wp2.htp}
-
-\bibitem{b18} R. J. Hijmans and J. van Etten, ``Raster: Geographic analysis and modeling with raster data,'' R Package Version 2.0-12, Jan. 12, 2012. [Online]. Available: \underline {http://CRAN.R-project.org/package=raster} 
-
-\bibitem{b19} Teralyzer. Lytera UG, Kirchhain, Germany [Online].
-Available:
-\underline{http://www.lytera.de/Terahertz\_THz\_Spectroscopy.php?id=home}, Accessed on: Jun. 5, 2014
-
-\bibitem{b20} U.S. House. 102\textsuperscript{nd} Congress, 1\textsuperscript{st} Session. (1991, Jan. 11). \emph{H. Con. Res. 1, Sense of the Congress on Approval of}  \emph{Military Action}. [Online]. Available: LEXIS Library: GENFED File: BILLS
-
-\bibitem{b21} Musical toothbrush with mirror, by L.M.R. Brooks. (1992, May 19). Patent D 326 189 [Online]. Available: NEXIS Library: LEXPAT File: DES
-
-\bibitem{b22} D. B. Payne and J. R. Stern, ``Wavelength-switched pas- sively coupled single-mode optical network,'' in \emph{Proc. IOOC-ECOC,} Boston, MA, USA, 1985, pp. 585--590, DOI 10.1109.XXX.123456.
-
-\bibitem{b23} D. Ebehard and E. Voges, ``Digital single sideband detection for interferometric sensors,'' presented at the \emph{2\textsuperscript{nd} Int. Conf. Optical Fiber Sensors,} Stuttgart, Germany, Jan. 2-5, 1984.
-
-\bibitem{b24} G. Brandli and M. Dick, ``Alternating current fed power supply,'' U.S. Patent 4 084 217, Nov. 4, 1978.
-
-\bibitem{b25} J. O. Williams, ``Narrow-band analyzer,'' Ph.D. dissertation, Dept. Elect. Eng., Harvard Univ., Cambridge, MA, USA, 1993.
-
-\bibitem{b26} N. Kawasaki, ``Parametric study of thermal and chemical nonequilibrium nozzle flow,'' M.S. thesis, Dept. Electron. Eng., Osaka Univ., Osaka, Japan, 1993.
-
-\bibitem{b27} A. Harrison, private communication, May 1995.
-
-\bibitem{b28} B. Smith, ``An approach to graphs of linear forms,'' unpublished.
-
-\bibitem{b29} A. Brahms, ``Representation error for real numbers in binary computer arithmetic,'' IEEE Computer Group Repository, Paper R-67-85.
-
-\bibitem{b30} IEEE Criteria for Class IE Electric Systems, IEEE Standard 308, 1969.
-
-\bibitem{b31} Letter Symbols for Quantities, ANSI Standard Y10.5-1968.
-
-\bibitem{b32} R. Fardel, M. Nagel, F. Nuesch, T. Lippert, and A. Wokaun, ``Fabrication of organic light emitting diode pixels by laser-assisted forward transfer,'' \emph{Appl. Phys. Lett.}, vol. 91, no. 6, Aug. 2007, Art. no. 061103, DOI. 10.1109.XXX.123456.
-
-\bibitem{b33} J. Zhang and N. Tansu, ``Optical gain and laser characteristics of InGaN quantum wells on ternary InGaN substrates,'' \emph{IEEE Photon. J.}, vol. 5, no. 2, Apr. 2013, Art. no. 2600111, DOI. 10.1109.XXX.123456.
-
-\bibitem{b34} S. Azodolmolky~\emph{et al.}, Experimental demonstration of an impairment aware network planning and operation tool for transparent/translucent optical networks,''~\emph{J. Lightw. Technol.}, vol. 29, no. 4, pp. 439--448, Sep. 2011, DOI. 10.1109.XXX.123456.
-
-\end{thebibliography}
-
-\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{imgs/a1.png}}]{First A. Author} (M'76--SM'81--F'87) and all authors may include 
-biographies. Biographies are often not included in conference-related
-papers. This author became a Member (M) of IEEE in 1976, a Senior
-Member (SM) in 1981, and a Fellow (F) in 1987. The first paragraph may
-contain a place and/or date of birth (list place, then date). Next,
-the author's educational background is listed. The degrees should be
-listed with type of degree in what field, which institution, city,
-state, and country, and year the degree was earned. The author's major
-field of study should be lower-cased. 
-
-The second paragraph uses the pronoun of the person (he or she) and not the 
-author's last name. It lists military and work experience, including summer 
-and fellowship jobs. Job titles are capitalized. The current job must have a 
-location; previous positions may be listed 
-without one. Information concerning previous publications may be included. 
-Try not to list more than three books or published articles. The format for 
-listing publishers of a book within the biography is: title of book 
-(publisher name, year) similar to a reference. Current and previous research 
-interests end the paragraph. The third paragraph begins with the author's 
-title and last name (e.g., Dr.\ Smith, Prof.\ Jones, Mr.\ Kajor, Ms.\ Hunter). 
-List any memberships in professional societies other than the IEEE. Finally, 
-list any awards and work for IEEE committees and publications. If a 
-photograph is provided, it should be of good quality, and 
-professional-looking. Following are two examples of an author's biography.
-\end{IEEEbiography}
-
-\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{imgs/a2.png}}]{Second B. Author} was born in Greenwich Village, New York, NY, USA in 
-1977. He received the B.S. and M.S. degrees in aerospace engineering from 
-the University of Virginia, Charlottesville, in 2001 and the Ph.D. degree in 
-mechanical engineering from Drexel University, Philadelphia, PA, in 2008.
-
-From 2001 to 2004, he was a Research Assistant with the Princeton Plasma 
-Physics Laboratory. Since 2009, he has been an Assistant Professor with the 
-Mechanical Engineering Department, Texas A{\&}M University, College Station. 
-He is the author of three books, more than 150 articles, and more than 70 
-inventions. His research interests include high-pressure and high-density 
-nonthermal plasma discharge processes and applications, microscale plasma 
-discharges, discharges in liquids, spectroscopic diagnostics, plasma 
-propulsion, and innovation plasma applications. He is an Associate Editor of 
-the journal \emph{Earth, Moon, Planets}, and holds two patents. 
-
-Dr. Author was a recipient of the International Association of Geomagnetism 
-and Aeronomy Young Scientist Award for Excellence in 2008, and the IEEE 
-Electromagnetic Compatibility Society Best Symposium Paper Award in 2011. 
-\end{IEEEbiography}
-
-\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{imgs/a3.png}}]{Third C. Author, Jr.} (M'87) received the B.S. degree in mechanical 
-engineering from National Chung Cheng University, Chiayi, Taiwan, in 2004 
-and the M.S. degree in mechanical engineering from National Tsing Hua 
-University, Hsinchu, Taiwan, in 2006. He is currently pursuing the Ph.D. 
-degree in mechanical engineering at Texas A{\&}M University, College 
-Station, TX, USA.
-
-From 2008 to 2009, he was a Research Assistant with the Institute of 
-Physics, Academia Sinica, Tapei, Taiwan. His research interest includes the 
-development of surface processing and biological/medical treatment 
-techniques using nonthermal atmospheric pressure plasmas, fundamental study 
-of plasma sources, and fabrication of micro- or nanostructured surfaces. 
-
-Mr. Author's awards and honors include the Frew Fellowship (Australian 
-Academy of Science), the I. I. Rabi Prize (APS), the European Frequency and 
-Time Forum Award, the Carl Zeiss Research Award, the William F. Meggers 
-Award and the Adolph Lomb Medal (OSA).
-\end{IEEEbiography}
+For the variable selection we chose to use $Z$ because, although $\phi_{K}$ measures the correlation between variables, the significance $Z$ of that correlation indicates whether that correlation is significant enough to be told apart from chance. The Bonferroni method states that, to ensure that the probability of at least one false positive across $k$ tests (in our case $k = 20$ for $20$ variables against the target) is at most $\alpha = 0.05$, each individual test must use a significance level of $\alpha' = \alpha/k = 0.05/20 = 0.0025$ \cite{bland1995multiple}. Here a false positive is a variable that is independent of the target but is selected anyway. Since $\alpha' = 0.0025$ corresponds to $Z \approx 2.81$, we used $Z > 2.81$ as the cutoff for the selection of the variables.
+
+As the reader can observe in Table~\ref{tab:phik}, the selection took 10 out of the 20 variables, which, as mentioned before, now leaves a maximum of 1000 $2^{10} \times 2^{10}$ matrices as opposed to 1000 $2^{20} \times 2^{20}$ should we use one qubit per variable. We will show how we lowered that number in Section~\ref{subsec:encoding_variables}. The definition and type of each variable is recorded in Appendix~\ref{ap:selected_features}.
+
+\subsection{Encoding of classical variables into quantum}
+\label{subsec:encoding_variables}
+
+Having chosen a reduced set of variables from the dataset (10 from the original 20), the next step was to encode the classical information from each variable into qubits which could be used in the quantum simulation. For this it is important to note that the variables were divided into two groups, each with its own encoding:
+
+\subsubsection{Categorical Variables}
+
+These are categorical variables whose categories do not follow a natural ranking. An example of this is the variable \texttt{purpose}, which has ten categories (car (new), vacation, education, among others). As the reader can observe, these categories do not follow a natural order, as there is no way to tell if, say, car goes before or after education. Due to this, it was decided to separate them from the categorical (ordinal) variables that will be mentioned later on.
+
+The proposed encoding for these types of variables is given by Definition~\ref{def:encoding_categorical}.
+
+\begin{definition}
+  (Method for encoding categorical variables). For a categorical variable with $K$ categories, when encoding the label $c \in \{0, \dots, K - 1\}$, the resulting encoded qubit state $\ket{\psi}$ is given by the equation
+
+  \[
+    \ket{\psi} = RZ(\phi)H\ket{0} \quad \text{with} \quad \phi = \frac{2\pi c}{K}
+  \]
+  \label{def:encoding_categorical}
+\end{definition}
+
+
+This encoding ends up with a qubit state in one of $K$ equally distributed points across the equator of the Bloch sphere. We choose to place the qubit on the equator because, from Definition~\ref{def:trace_distance_vector}, we can express $\tau$ in terms of the angle between two points of a circle $\Delta$ and the radius of that circle as $r\sin{\frac{\Delta}{2}}$. With this expression the reader can note that the minimum distance $\tau$ is maximized for all other angles on the sphere when the radius is maximum, which happens at the equator of the sphere. Moreover, one could argue that having a smaller $\theta$ (i.e., the angle of rotation about the y-axis of the Bloch sphere) would reduce $\epsilon$, and one would be right if not for the fact that it comes with the tradeoff of making the categories less distinguishable. In the case where $\theta = 0$, any rotation over the z-axis would be invalidated, since without a rotation over the y-axis it would only add a global phase.
+
+This method assures then that $\tau$ between two categories is at least $\sin(\frac{\pi}{K})$. What this means in theory is that the privacy in the local setting will not change the final $\epsilon$, as regardless of the labels given to any category, the angle between the labels themselves might change, but the possible angles between different categories will remain the same. However, what this encoding does not prevent is the fact that different categories can have different proportions. The labels given to each category can impact the distance $\tau$ between the dataset and that same dataset without a data subject included, which, as will be explained in Section~\ref{sec:finding_epsilon}, is crucial when computing $\epsilon_{exp}$ and $\epsilon_{theo}$ and therefore, in theory, can lead to different results. In Appendix~\ref{ap:selected_features} we compiled the $c$ values given to each variable's categories.
+
+\subsubsection{Numerical and ordinal variables}
+
+These are variables which are either ranges of an amount (ordinal) or numerical. An example of these variables is \texttt{month\_duration}, which gives the loan's duration in months. A loan that goes for 4 months is clearly shorter than a loan that goes for 72, thus it is important to preserve that order. The encoding method which we believed would be able to preserve this order was dense angle encoding~\cite{ibm_encoding}.
+
+The question that remained, however, was: which variables were going to be encoded together? To answer this question we first created all 15 possible arrangements of the 5 numerical and ordinal variables into two pairs and a single variable. Then, we once again used the PhiK method to analyze the correlation between each pair of variables which is documented in Table~\ref{tab:phik_numerical_ordinal} (Appendix~\ref{ap:selected_features}). From this comparison, we concluded that the combination of variables that yielded the smallest correlation in the worst case was \texttt{status\_account} as the lone variable, \texttt{status\_savings} and \texttt{month\_duration} as the first pair, and \texttt{years\_employment} and \texttt{credit\_amount} as the second pair. We chose this combination as the smallest correlation between the worst pair would imply that the qubits carried as little redundant information within each qubit as possible.
+
+Before the encoding definition, we defined the function $\minmax$, which normalizes a value $a \in [\min, \max]$ to $a \in [0 , \pi ]$.
+
+\begin{definition}
+  ($\min$-$\max$ normalization). Given a value $a \in [\min, \max]$ with $\min, \max \in \mathbb{R}$ we define the function $\minmax$ as
+
+  \[
+    \minmax(\min, \max, a) = \pi \times \frac{a-\min}{\max-\min}
+  \]
+  \label{def:minmax}
+\end{definition}
+
+With this definition the method to encode numerical and ordinal variables is dense angle encoding~\cite{ibm_encoding}, which we define as:
+
+\begin{definition}
+  (Method for encoding numerical and ordinal variables with dense angle encoding). For an ordinal variable with $K$ categories and a numerical variable with range $[n_{\min}, n_{\max}]$, when encoding the ordinal variable with label $c \in \{0, \dots, K-1\}$ and the numerical variable with value $n \in [n_{\min}, n_{\max}]$, the resulting dense angle encoding is given by
+
+  \begin{align*}
+    \ket{\psi} &= RZ(\phi)RY(\theta)\ket{0},\\
+    \text{with } \phi &= \minmax(n_{\min}, n_{\max}, n),\\
+    \text{and } \theta &= \minmax(-0.5, K - 0.5, c)
+  \end{align*}
+  \label{def:encoding_dense_angle}
+\end{definition}
+
+Because of the pairing selection, the definition only needs to cover the case where an ordinal variable is paired with a numerical one. Thus it is important to note that the reason $\minmax$ is calibrated from $-0.5$ to $K-0.5$ for the ordinal variables is so that the resulting categories cannot reach the poles, which would result in the gate RZ being invalidated. This calibration then sets each category into the middle of a bin of length $\frac{\pi}{K}$. An exception to this definition is the lone variable \texttt{status\_account}, since it does not need this calibration as there is no RZ gate to invalidate, so the range for $\minmax$ is $[0, K-1]$.
+
+As the reader can observe, thanks to dense angle encoding we can actually reduce the number of qubits necessary for encoding the full 10 variables to 8 which helps reduce the computational toll from the original $2^{10}\times 2^{10}$ matrices with a 1:1 qubit-to-variable encoding to $2^{8}\times 2^{8}$ matrices. The final quantum circuit can be seen in Figure~\ref{fig:quantum_encoding_circuit}.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{circuit.pdf}
+  \caption{8-qubit encoding circuit for the 10 selected variables}
+  \label{fig:quantum_encoding_circuit}
+\end{figure}
+
+\section{Finding the experimental privacy budget}
+\label{sec:finding_epsilon}
+
+Before starting with the in-depth explanation of each experiment it is important to mention the noise parameters chosen for all the different mechanisms mentioned in Section~\ref{sec:background} as well as the accuracy selected for the dPD algorithm $\mathit{acc}$. All of these parameters are just that, parameters, so the selection was made mainly as a way to, firstly, execute all the tests with the same parameters and thus allow for a comparison between experiments. And, secondly, abide by the restrictions imposed on $\lambda$ and $\gamma$ by Theorem~\ref{thm:epsilon_pad} and on $\eta$ by Theorem~\ref{thm:epsilon_gad}. Furthermore, due to the nature of the PAD mechanism, it was important to choose a $\lambda \in (0, 0.5)$ to allow the mechanism to behave differently from GAD and DEP. The selection of parameters is compiled in Table~\ref{tab:parameters_experiments}.
+
+\begin{table}[H]
+  \caption{Selection of parameters for noise mechanisms and accuracy}
+  \label{tab:parameters_experiments}
+  \centering
+  \begin{tabular}{ll}
+    \toprule
+    Mechanism & Parameters\\
+    \midrule
+    Depolarizing & $p = 0.5$ \\
+    Generalized Amplitude Damping & $\eta = 0.5$, $\gamma = 0.5$ \\
+    Phase-Amplitude Damping & $\eta = 0.5$, $\gamma = 0.5$, $\lambda = 0.25$ \\
+    \midrule
+    dPD & $\mathit{acc} = 0.001$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Central Setting}
+\label{subsec:experiment_central_setting}
+
+The first experiment that was carried out was finding the $\epsilon_{theo}$ and $\epsilon_{exp}$ in a central setting for each qubit $k$ of the dataset (recall the encoding from Section~\ref{subsec:encoding_variables}). In other words, we wanted to see what privacy guarantee each of the mechanisms $\mathcal{M}_{GAD}$, $\mathcal{M}_{PAD}$ and $\mathcal{M}_{DEP}$ provided. In order to accomplish this, we designed the pipeline documented in Figure~\ref{fig:central_setting}.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{pipeline-1.pdf}
+  \caption{Experimental pipeline for finding $\epsilon_{exp}$ and $\epsilon_{theo}$}
+  \label{fig:central_setting}
+\end{figure*}
+
+The pipeline begins by calculating some values that will be used during the leave-one-out loop: encoding the full column using the methodology provided in Section~\ref{sec:data_processing_and_analysis}, which will become our set $\{\rho_i^{k}\}$, containing the states of each data subject in the dataset for that column. That complete set will be aggregated into a single matrix $\rho^{k}$, which will hold an average of all the data subjects of the dataset for the column $k$. Then noise from the selected noise mechanism will be applied to that density matrix, resulting in the matrix $\rho'^{k}$. With those two matrices calculated, the pipeline will begin a loop that iterates over each data subject of the dataset in order to compare the original against a leave-one-out version of the dataset where the row $j$ is removed.
+
+For each row $j$, the process is as follows: aggregate the set $\{\rho_i^{k}\}$ with the row $j$ removed, which results in the density matrix $\sigma_j^{k}$, the aggregation of all data subjects except $j$. From $\sigma_j^{k}$ both $\sigma_j^{\prime k}$ and $d_j$ will be calculated. $\sigma_j^{\prime k}$ is the density matrix that results from applying the selected noise mechanism to $\sigma_j^{k}$, and $d_j$ is the trace distance between $\rho^{k}$ and $\sigma_{j}^{k}$, which has to be calculated with the pre-noise matrices as per Theorems~\ref{thm:epsilon_gad} through~\ref{thm:epsilon_dep}. Lastly, it will calculate $\epsilon_{exp}^{j}$, which is the $\epsilon_{exp}$ for the $j$-th row and corresponds to the maximum of the values that Algorithm~\ref{alg:dpd} returns in both directions.
+
+With all those values, the only remaining step of the pipeline is to input them into each method for finding $\epsilon$. On the theoretical side, the pipeline will input the maximum trace distance and the noise mechanism's parameters into one of the theorems defined in Section~\ref{sec:background} (for the depolarizing mechanism $D=2$, as we are calculating on a per-qubit basis) for the resulting $\epsilon_{theo}$ of the column. In the case of $\epsilon_{exp}$, it is the maximum $\epsilon_{exp}^{j}$ over all rows $j$. To avoid confusion it is important to note that unlike $\epsilon_{theo}$, $\epsilon_{exp}$ covers only the $n$ leave-one-out pairs of the dataset, and thus it can be interpreted as the maximum privacy loss that the dataset can offer for that noise mechanism. The privacy budget of the mechanism under Definition~\ref{def:qdp}, which we denote $\epsilon^{d}$, must instead cover every pair of states with $\tau(\rho, \sigma) \leq d$, where $d = \max_j d_j$ is the same distance used for $\epsilon_{theo}$:
+\[
+  \epsilon^{d} = \sup_{\tau(\rho, \sigma) \leq d} \mathrm{PD}\big(\mathcal{M}(\rho), \mathcal{M}(\sigma)\big).
+\]
+In short, Theorems~\ref{thm:epsilon_gad} through~\ref{thm:epsilon_dep} give $\epsilon_{theo}$ as an upper bound on $\epsilon^{d}$, while $\epsilon_{exp}$ is a lower bound on it, since the pairs of the dataset are only some of the pairs that $\epsilon^{d}$ covers.
+
+With the $\epsilon_{exp}^{k}$ and $\epsilon_{theo}^{k}$ calculated for each column $k$ of the dataset, the only thing that remains is to add them to find the upper bound of $\epsilon_{exp}$ and $\epsilon_{theo}$ of the dataset. In the pipeline, the data holder would keep the 8 qubits as a single state $\bigotimes_{k=0}^{7} \rho^{k}$ and apply the noise mechanism to each one of them, which is the operation
+\[
+  \Big(\bigotimes_{k=0}^{7} \mathcal{M}\Big)\Big(\bigotimes_{k=0}^{7} \rho^{k}\Big).
+\]
+Because of Lemma~\ref{lem:product_channel}, this is equal to
+\[
+  \bigotimes_{k=0}^{7} \mathcal{M}(\rho^{k}) = \bigotimes_{k=0}^{7} \rho^{\prime k},
+\]
+which is the combination $\mathcal{M}_{[8]}(\rho^{0}, \dots, \rho^{7})$ defined in Corollary~\ref{cor:composition}, and thus the addition is valid.
+
+
+\begin{lemma}
+  For $i = 1, \dots, k$, let $\mathcal{E}_i(\rho) = \sum_{a} E_{i,a}\, \rho\, E_{i,a}^{\dagger}$ be a quantum operation on $\mathcal{H}_i$ and $\rho_i$ a density operator on $\mathcal{H}_i$. Then
+  \[
+    \Big(\bigotimes_{i=1}^{k} \mathcal{E}_i\Big)\Big(\bigotimes_{i=1}^{k} \rho_i\Big) = \bigotimes_{i=1}^{k} \mathcal{E}_i(\rho_i).
+  \]
+  \label{lem:product_channel}
+\end{lemma}
+
+For readability, the proof of Lemma~\ref{lem:product_channel} is deferred to Appendix~\ref{ap:composition_proof}.
+
+In the case of the depolarizing mechanism, we can actually modify the pipeline by removing the need to encode each column individually and applying the noise to the full 8 columns, since Theorem~\ref{thm:epsilon_dep} allows it. This, however, is classified as a separate experiment, since both the aggregation and the release that the data holder would perform are over the full 8-qubit matrix (a single channel with $D = 256$ instead of one channel per qubit, so Lemma~\ref{lem:product_channel} does not apply), thus not allowing for a comparison against the original pipeline. Later on, in Section~\ref{sec:discussion_and_conclusion}, we will discuss how these methods yield very different privacy results.
+
+
+\subsection{Local Setting}
+\label{subsec:experiment_local_setting}
+
+We have now considered an experiment where a trusted data holder applies the noise to the data and releases the data. This experiment, however, tries to answer the question of what would happen if it were each data subject applying the noise, the local setting.
+
+In the central setting we defined neighbors as two aggregated density matrices, the one for the full 1000 $\rho$ rows and the leave-one-out $\sigma$. In this setting (as mentioned in Section~\ref{sec:background}), however, since it is just one data subject at a time who is privatizing their data, it would not make sense to compare two different data subjects as neighbors, as in reality what the analyst would want to know is ``what was data subject A's original category?''. With this idea, this experiment defines the neighbors as the possible states that each label is encoded into, and because of Definition~\ref{def:qdp} we can compare two states as neighbors by their trace distance $\tau$. This experiment, however, limits the variables we can encode. As mentioned in Section~\ref{subsec:encoding_variables} the numerical variables need to be normalized within the Bloch sphere with the minimum and maximum values of the variables. In the local setting a single data subject has no way to access that data and thus cannot encode it in that manner. With that limitation in mind, this setting calculates the $\epsilon$ for all the categorical variables and the sole variable \texttt{status\_account} since the other two ordinal variables are accompanied in the same qubit by a numerical variable and thus cannot be encoded independently. Figure~\ref{fig:local_setting} shows the pipeline for the local setting experiment.
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{pipeline-2.pdf}
+  \caption{Pipeline for the local setting experiment for finding $\epsilon$ for a categorical or ordinal variable}
+  \label{fig:local_setting}
+\end{figure*}
+
+The experiment begins by defining two sets $\{\rho_c\}$ which are all the density matrices that result from encoding the $c$-th label and $\{\rho_c^{\prime}\}$ which is the set of all the density matrices $\rho_c$ that have been passed over the noise mechanism $\mathcal{M}$. Then, for each pair of labels $\{c, c^{\prime}\}, c < c^{\prime}$, we calculate both the trace distance between the original noiseless density matrices $\rho_c$ and $\rho_{c^{\prime}}$ and the $\epsilon_{exp}$ which is the same procedure as the central setting just with inputs $\rho_c^{\prime}$ and $\rho_{c^{\prime}}^{\prime}$. Then, at the end, we make the same search for the maximum $\epsilon_{theo}$ and $\epsilon_{exp}$ of all the analyzed pairs and that is the final result of the variable. Note that in this case $\epsilon_{exp}$ covers every pair of categories that the encoding can produce, so unlike in the central setting it is not a lower estimate but the exact privacy budget of the encoded variable under $\mathcal{M}$, up to the accuracy $\mathit{acc}$ of Algorithm~\ref{alg:dpd}. It is still at most $\epsilon^{d} \leq \epsilon_{theo}$, and it equals $\epsilon_{theo}$ only when the encoding produces the worst pair: for categorical variables with even $K$, two opposite pure states on the equator. For odd $K$ it comes close, as the encoding will not be able to produce that worst pair.
+
+
+\section{Measurement and Classical release of a categorical variable}
+\label{sec:measurement_release}
+
+With the previous two experiments we have been able to find $\epsilon_{theo}$ and $\epsilon_{exp}$ for both settings of differential privacy. This, however, leaves one important question to answer: what does this privacy budget actually look like after the classical release of the data? The previous experiments did not need to answer this question to compute $\epsilon$, as we had the full distribution (density matrix) of the qubits.
+
+To answer this question, we first need to clarify the concept of a \textbf{copy}. In this work, a copy is one qubit in a specific quantum state, either a pure state $\ket{\psi}$ or a mixed state with density matrix $\rho$. When that copy is measured, it collapses into one of the two states of the measurement basis (i.e., $\ket{+}$ or $\ket{-}$ for the $X$ basis). Since a single measurement gives only one outcome, estimating the distribution  (in the central setting) will require many copies which as will be seen later on in Section~\ref{sec:discussion_and_conclusion} this will imply a trade-off for differential privacy.
+
+Figure~\ref{fig:release_designs} shows what happens to the data after the pipelines of Subsections~\ref{subsec:experiment_central_setting} and~\ref{subsec:experiment_local_setting}. In the central setting, the final state is the aggregation of the full dataset, $\rho = \frac{1}{n}\sum_{i=1}^{n}\rho_i$, so by the law of total probability, measuring a copy of $\rho^{\prime}$ is no different from drawing a random data subject $i$ and then measuring their state. In other words, every data subject is hidden within the full aggregation, and the privacy of each copy is the $\epsilon$ calculated in Subsection~\ref{subsec:experiment_central_setting}. However, each new copy needed to estimate the distribution is another draw and thus costs another $\epsilon$, resulting in a total of $N\epsilon$ because of Corollary~\ref{cor:composition}, with $N$ being the number of copies measured. In the local setting, on the other hand, each data subject only needs a single measurement. Since a measurement (Definition~\ref{def:quantum_measurement}) can be thought of as a quantum operation in itself, Proposition~\ref{prop:post_processing} implies that the final $\epsilon$ is at most the one found in the local setting experiment.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{pipeline-3.pdf}
+  \caption{The two methodologies for measuring each setting of quantum differential privacy}
+  \label{fig:release_designs}
+\end{figure*}
+
+With this in mind, we propose an experiment that measures the encoded qubit of the variable \texttt{collateral} in the local setting; the central setting is discussed analytically in Section~\ref{sec:discussion_and_conclusion}. We chose only \texttt{collateral} because, as will be shown shortly, this variable is the worst-case scenario for privacy: it has an opposite pair of categories ($\phi = 0$ and $\phi = \pi$), so a single measurement reaches the full local $\epsilon$. Moreover, every other variable would require a very similar analysis to the one done for \texttt{collateral}, so we believe a single variable is sufficient to get the point across.
+
+Measuring a qubit first requires choosing a measurement basis, and for the categorical encoding of Section~\ref{subsec:encoding_variables} this choice is not arbitrary. Since the encoding leaves the qubits of the categorical variables on the equator ($\theta = \frac{\pi}{2}$), measuring in the $Z$ basis would return $\ket{0}$ with probability $P(0) = \frac{1 + \cos\theta}{2} = \frac{1}{2}$ (and the same for $\ket{1}$) for every category, so the analyst would not get any useful information back about the category of the qubit they are reading. For the experiment we therefore chose $X$ as the measurement basis. We chose $X$ instead of another basis that also distinguishes states on the equator, such as $Y$, because $X$ aligns the label car (0) with the basis state $\ket{+}$.
+
+Now that the basis is clear, the next step is to find the probability of each outcome for each category. In the $X$ basis, a state with Bloch angles $\theta$ and $\phi$ (Definition~\ref{def:bloch_representation}) gives $P(+) = \frac{1 + \sin\theta\cos\phi}{2}$, which on the equator becomes $P(+) = \frac{1 + \cos\phi}{2}$. The four categories of \texttt{collateral} (see Table~\ref{tab:label_categorical}) sit at $\phi = 0, \frac{\pi}{2}, \pi$ and $\frac{3\pi}{2}$, respectively, so their probabilities of measuring $\ket{+}$ are $1, \frac{1}{2}, 0$ and $\frac{1}{2}$, with $P(-) = 1 - P(+)$.
+
+This immediately shows one limitation of the measurement, noted in~\cite{watrous_limitations}: a measurement can only tell two states apart perfectly if they are orthogonal to one another, and since a qubit has at most two mutually orthogonal states, we cannot distinguish all four categories perfectly with a single measurement.
+
+This limitation, however, ties nicely to the value that the experiment will actually measure, which is also what the analyst who uses QDP will actually receive. Since a single outcome cannot reveal a data subject's category, the analyst can only use the population statistic $F$: the fraction of the population whose measurement gave a particular state ($\ket{+}$ for the experiment). Since each data subject gives $\ket{+}$ with probability $P(+|c)$, with $c$ being their category, the expected value of $F$ is
+\begin{equation}
+  E[F] = \sum_{c} \Omega_c \, P(+|c),
+  \label{eq:expected_F}
+\end{equation}
+with $\Omega_c$ being the proportion of category $c$ (i.e., the fraction of data subjects in the original dataset with category $c$). For the selected variable \texttt{collateral},
+\begin{align}
+  E[F] &= (0.232 \times 1) + \left(0.282 \times \tfrac{1}{2}\right) \nonumber \\
+  &\quad + (0.332 \times 0) + \left(0.154 \times \tfrac{1}{2}\right) = 0.45,
+  \label{eq:expected_F_collateral}
+\end{align}
+which means that, on average, $45\%$ of the measurements give the state $\ket{+}$.
+
+This result also shows another important point: even without any noise, the measurement itself does not offer a deterministic output, since the categories none and savings give $\ket{+}$ with probability $\frac{1}{2}$. Since the experiment, and the project as a whole, aims to observe the privacy that the noise mechanisms offer and not the randomness of the measurement, we set a baseline $F_B$, the statistic of measuring the population without any noise, and $F_C$, the same statistic measured with noise.
+
+As mentioned before, the probability of measuring the state $\ket{+}$ without noise is
+\begin{equation}
+  P_B(+) = \frac{1+\cos\phi}{2}.
+  \label{eq:p_b}
+\end{equation}
+However, after the noise the state vector is shortened by a factor $s$, which we call the ``shrinking coefficient''. The shrinking coefficient of each mechanism is the factor by which the mechanism multiplies the off-diagonal entries of the density matrix $\rho$. This is because, if we write the representation in Definition~\ref{def:bloch_representation} as a matrix, the $x$ and $y$ values of the vector lie on the off-diagonal entries, and thus anything that alters those entries alters $x$ and $y$. Since our basis only cares about $x$, any changes to $z$ have no effect on $P(+)$. Table~\ref{tab:shrinking_coefficient} compiles that coefficient for each noise mechanism.
+
+\begin{table}[H]
+  \caption{Shrinking coefficient for each noise mechanism}
+  \label{tab:shrinking_coefficient}
+  \centering
+  \begin{tabular}{lll}
+    \toprule
+    Mechanism & $s$ & $s$ with Table~\ref{tab:parameters_experiments} \\
+    \midrule
+    $\mathcal{M}_{DEP}$ (Def.~\ref{def:dep}) & $1 - p$ & $0.5$ \\
+    $\mathcal{M}_{GAD}$ (Def.~\ref{def:gad}) & $\sqrt{1 - \gamma}$ & $\approx 0.707$ \\
+    $\mathcal{M}_{PAD}$ (Def.~\ref{def:pad}) & $\sqrt{1 - \lambda}\,\sqrt{1 - \gamma}$ & $\approx 0.612$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+With this fact, the probability of measuring $\ket{+}$ after noise becomes
+\begin{equation}
+  P_C(+) = \frac{1+s\cos\phi}{2}.
+  \label{eq:p_c}
+\end{equation}
+We can write $P_C(+)$ in terms of $P_B(+)$ by solving \eqref{eq:p_b} for $\cos\phi$,
+\begin{equation}
+  \cos\phi = 2P_B(+) - 1,
+  \label{eq:cos_phi}
+\end{equation}
+and substituting it into \eqref{eq:p_c}, which gives
+\begin{equation}
+  P_C(+) = \frac{1+s\left(2P_B(+) - 1\right)}{2},
+  \label{eq:p_c_of_p_b}
+\end{equation}
+or, equivalently,
+\begin{equation}
+  P_C(+) - \frac{1}{2} = s\left(P_B(+) - \frac{1}{2}\right).
+  \label{eq:shrink_relation}
+\end{equation}
+Averaging both sides of \eqref{eq:shrink_relation} over all the data subjects gives
+\begin{equation}
+  E[F_C] - \frac{1}{2} = s\left(E[F_B] - \frac{1}{2}\right).
+  \label{eq:expected_shrink}
+\end{equation}
+As the reader can observe, the distance between $E[F_C]$ and $\frac{1}{2}$ after noise is the shrinking coefficient times the distance between $E[F_B]$ and $\frac{1}{2}$ prior to noise. The reason $s$ can come out of the average is that it is the same for each data subject who uses the same noise mechanism on their data.
+
+Equation~\eqref{eq:expected_shrink}, however, is between expected values, which the analyst has no access to. What the analyst does have is the observed fraction $F_C$ obtained by measuring each data subject once, together with the shrinking coefficient $s$, which is public since the parameters of the noise mechanism are public. Replacing $E[F_C]$ with the observed $F_C$ and solving for the noiseless value gives the estimator $\hat{F}$:
+\begin{align}
+  F_C - \tfrac{1}{2} &= s\left(\hat{F} - \tfrac{1}{2}\right), \nonumber \\
+  \hat{F} &= \frac{1}{2} + \frac{F_C - \frac{1}{2}}{s}.
+  \label{eq:estimator}
+\end{align}
+This estimator is unbiased since, by the linearity of the expected value and \eqref{eq:expected_shrink},
+\begin{align}
+  E[\hat{F}] &= \frac{1}{2} + \frac{E[F_C] - \frac{1}{2}}{s} \nonumber \\
+  &= \frac{1}{2} + \frac{s\left(E[F_B] - \frac{1}{2}\right)}{s} = E[F_B].
+  \label{eq:unbiased}
+\end{align}
+Moreover, since $\hat{F}$ is computed only from the released measurements and the public $s$, it is a classical post-processing of the released data and does not increase $\epsilon$~\cite[Prop.~2.1]{dwork2014algorithmic}.
+
+The estimator $\hat{F}$ solves the problem for the expected value, but not for the standard deviation: the correction returns the center to $E[F_B]$, but it cannot undo the randomness that the noise added to each measurement. Each data subject $i$ can be thought of as a random variable $X_i$ with a Bernoulli distribution of parameter $P_i(+)$, whose variance is
+\begin{equation}
+  \mathrm{Var}(X_i) = P_i(+)\left(1 - P_i(+)\right),
+  \label{eq:var_person}
+\end{equation}
+with $P_i(+) = P_B(+)$ without noise and $P_i(+) = P_C(+)$ with noise. Writing \eqref{eq:shrink_relation} as $P_C(+) = \frac{1}{2} + a$ and $1 - P_C(+) = \frac{1}{2} - a$, with $a = s\left(P_B(+) - \frac{1}{2}\right)$, and substituting it into \eqref{eq:var_person}, we get the variance of each data subject after the noise in terms of $P_B(+)$:
+\begin{equation}
+  P_C(+)\left(1 - P_C(+)\right) = \frac{1}{4} - s^2\left(P_B(+) - \frac{1}{2}\right)^2.
+  \label{eq:var_person_c}
+\end{equation}
+Substituting the values of $P_B(+)$ from Table~\ref{tab:collateral_probabilities}, the variance of each data subject is $\frac{1-s^2}{4}$ for the categories car and real estate, and $\frac{1}{4}$ for none and savings.
+
+\begin{table}[H]
+  \caption{Probabilities of measuring the state $\ket{+}$ wihile using $\ket{+}$ and the variance of each respective measurement before $B$ and after noise $C$}
+  \label{tab:collateral_probabilities}
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{lccccc}
+    \toprule
+    Category & $\phi$ & $P_B(+)$ & $P_C(+)$ & \multicolumn{2}{c}{$\mathrm{Var}(X_i)$} \\
+    \cmidrule(l){5-6}
+    & & & & B & C \\
+    \midrule
+    car (0)         & $0$                & $1$            & $\tfrac{1+s}{2}$ & $0$            & $\tfrac{1-s^2}{4}$ \\
+    none (1)        & $\tfrac{\pi}{2}$   & $\tfrac{1}{2}$ & $\tfrac{1}{2}$   & $\tfrac{1}{4}$ & $\tfrac{1}{4}$ \\
+    real estate (2) & $\pi$              & $0$            & $\tfrac{1-s}{2}$ & $0$            & $\tfrac{1-s^2}{4}$ \\
+    savings (3)     & $\tfrac{3\pi}{2}$  & $\tfrac{1}{2}$ & $\tfrac{1}{2}$   & $\tfrac{1}{4}$ & $\tfrac{1}{4}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Finally, since $F = \frac{1}{n}\sum_{i} X_i$ and the data subjects are independent, the variance of $F$ is the sum of the variances of all the data subjects divided by $n^2$:
+\begin{equation}
+  \mathrm{Var}(F) = \frac{1}{n^2}\sum_{i=1}^{n}\mathrm{Var}(X_i).
+  \label{eq:var_F}
+\end{equation}
+Grouping the data subjects by category, with $\Omega_c$ the proportion of category $c$ as in \eqref{eq:expected_F} and the labels of Table~\ref{tab:collateral_probabilities},
+\begin{equation}
+  \mathrm{Var}(F_C) = \frac{(\Omega_0 + \Omega_2)(1 - s^2) + \Omega_1 + \Omega_3}{4n},
+  \label{eq:var_fc}
+\end{equation}
+and $\mathrm{Var}(F_B)$ is the case $s = 1$. Since \eqref{eq:estimator} divides $F_C$ by $s$, $\mathrm{Var}(\hat{F}) = \mathrm{Var}(F_C)/s^2$, doing the square root to get the standard deviation we get,
+\begin{equation}
+  \mathrm{std}(\hat{F}) = \mathrm{std}(F_C)/s
+  \label{eq:corrected_std}
+\end{equation}
+
+
+So far we have shown the ideal distributions for the population measurements. The question that remains is: how much does one single measurement reveal about its owner?
+
+To answer this question, let us recall Definition~\ref{def:qdp}, restricted to the $X$-basis measurement and a single data subject. In this case we want that, for any two categories $c$ and $c^{\prime}$ and any outcome $o \in \{+, -\}$, the following condition is met:
+\begin{equation}
+  P_C(o|c) \leq e^{\epsilon_{meas}}\, P_C(o|c^{\prime}).
+  \label{eq:measure_condition}
+\end{equation}
+Solving for $\epsilon_{meas}$ (the privacy budget of the measurement), the smallest value that satisfies \eqref{eq:measure_condition} for every pair of categories and every outcome is
+\begin{equation}
+  \epsilon_{meas} = \max_{c,\, c^{\prime},\, o} \ln\frac{P_C(o|c)}{P_C(o|c^{\prime})}.
+  \label{eq:epsilon_measurement}
+\end{equation}
+That is to say, the privacy of the data subject is set by the pair of categories, and the outcome, with the largest ratio.
+
+Using Table~\ref{tab:collateral_probabilities}, we find that the worst pair is car and real estate, since they give the largest ratio of $P_C(+)$. Inputting the values of $P_C(+)$ into \eqref{eq:epsilon_measurement}, we get
+\begin{align}
+  \epsilon_{meas} &= \ln\frac{(1+s)/2}{(1-s)/2} \nonumber \\
+  &= \ln\frac{1+s}{1-s}.
+  \label{eq:epsilon_measurement_replaced}
+\end{align}
+
+Equation~\eqref{eq:epsilon_measurement_replaced} is precisely the $\epsilon$ found for \texttt{collateral} in the local setting experiment of Subsection~\ref{subsec:experiment_local_setting}. Therefore, for this measurement the bound of Proposition~\ref{prop:post_processing} holds with equality: the measurement goes from releasing at most the local $\epsilon$ to releasing exactly that $\epsilon$.
+
+With the preliminaries in place, we can use Figure~\ref{fig:measurement_experiment} to explain the experiment that will help us understand what the privacy actually looks like for the data.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{pipeline-4.pdf}
+  \caption{Experiment to measure the distributions of $F_B$ and $\hat{F}$ for $\texttt{collateral}$}
+  \label{fig:measurement_experiment}
+\end{figure*}
+
+The experiment begins by encoding the 1000 data subjects of the dataset into their individual qubits. Then two branches run in parallel. In branch B, each qubit is measured in the $X$ basis and we record the statistic $F_B$. In branch C, noise is applied to each qubit, resulting in the density matrix $\rho_i^{\prime} = \mathcal{M}(\rho_i)$ for the $i$-th data subject, which we then measure to get $F_C$ and correct with \eqref{eq:estimator} to get $\hat{F}$; this branch is run once for each mechanism of Table~\ref{tab:shrinking_coefficient}. In both branches, each outcome is sampled with the probability given by the Born rule, $\bra{+}\rho\ket{+}$, which matches \eqref{eq:p_b} and \eqref{eq:p_c}.
+
+Each run of the experiment represents one possible release of the data, in which every data subject is measured exactly once. We call these runs repetitions rather than shots, since shots would suggest measuring the same data subject many times, which is precisely what breaks the privacy guarantee. The experiment is repeated $R = 2000$ times, which gives a relative error of about $1/\sqrt{2R} \approx 1.6\%$ in the estimated standard deviations, and both branches share the same random numbers so that the noise is the only thing that changes from one branch to the other. Finally, we report the mean and standard deviation of $F_B$, $F_C$ and $\hat{F}$ over the repetitions, and compare them with \eqref{eq:expected_F_collateral}, \eqref{eq:expected_shrink} and \eqref{eq:var_fc}.
+
+\section{Experimental Results}
+\label{sec:experimental_results}
+
+In this section we detail the results of the three experiments detailed in Sections~\ref{sec:finding_epsilon} through \ref{sec:measurement_release} in the same order that they were detailed above.
+
+\subsection{Finding the experimental privacy budget}
+
+\subsubsection{Central Setting}
+\label{subsubsec:central_results}
+
+Table~\ref{tab:central_results} compiles the results of the central setting experiment done with all three noise mechanisms. This table also includes the run with the depolarizing noise over the full $256 \times 256$ joint density matrix. On it we compiled three things: the maximum trace distance between the original matrix $\rho$ and the $j$-th leave-one-out matrix $\sigma_j$, the theoretical epsilon $\epsilon_{theo}$ and the found experimental epsilon $\epsilon_{exp}$. To help with the reader's understanding of the table all numbers were multiplied by $10^{3}$.
+
+\begin{table*}[!t]
+  \caption{Results of the $\epsilon_{theo}$ and $\epsilon_{exp}$ for the central setting experiments with all three noise mechanisms.}
+  \label{tab:central_results}
+  \centering
+  \begin{tabular}{clccccccc}
+    \toprule
+    & & \multicolumn{7}{c}{All values $\times 10^{-3}$} \\
+    \cmidrule(l){3-9}
+    & & & \multicolumn{2}{c}{DEP} & \multicolumn{2}{c}{PAD} & \multicolumn{2}{c}{GAD} \\
+    \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(l){8-9}
+    $k$ & Variable(s) & $\max_j d_j$ & $\epsilon_{theo}$ & $\epsilon_{exp}$ & $\epsilon_{theo}$ & $\epsilon_{exp}$ & $\epsilon_{theo}$ & $\epsilon_{exp}$ \\
+    \midrule
+    0 & \texttt{collateral}                                 & 0.567 & 1.133 & 0.608 & 1.789 & 0.758 & 2.733 & 0.887 \\
+    1 & \texttt{purpose}                                    & 0.513 & 1.026 & 0.520 & 1.620 & 0.639 & 2.475 & 0.739 \\
+    2 & \texttt{credit\_history}                            & 0.675 & 1.349 & 0.817 & 2.130 & 1.051 & 3.253 & 1.267 \\
+    3 & \texttt{housing}                                    & 0.709 & 1.416 & 0.927 & 2.236 & 1.255 & 3.415 & 1.566 \\
+    4 & \texttt{other\_installment\_plans}                  & 0.773 & 1.545 & 1.150 & 2.439 & 1.595 & 3.725 & 2.080 \\
+    5 & \texttt{status\_savings}, \texttt{month\_duration}  & 0.788 & 1.574 & 1.187 & 2.486 & 1.594 & 3.796 & 2.000 \\
+    6 & \texttt{years\_employment}, \texttt{credit\_amount} & 0.806 & 1.611 & 1.192 & 2.544 & 1.625 & 3.885 & 2.080 \\
+    7 & \texttt{status\_account}                            & 0.708 & 1.414 & 0.943 & 2.234 & 1.020 & 3.411 & 1.100 \\
+    \midrule
+    \multicolumn{3}{l}{Sum over $k$ (Corollary~\ref{cor:composition})} & 11.068 & 7.345 & 17.478 & 9.537 & 26.694 & 11.721 \\
+    \midrule
+    \multicolumn{2}{l}{All 8 qubits, joint ($D = 256$)} & 0.999 & 227.670 & 199.849 & -- & -- & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+In all 24 cases, $\epsilon_{exp} < \epsilon_{theo}$. This is good as $\epsilon_{theo}$ is the upper bound for the privacy budget given by the longest possible distance $d$ among the dataset's leave-one-out pairs, and $\epsilon_{exp}$ is the lower bound. For starters, at every iteration of Algorithm~\ref{alg:dpd} the matrices are $\rho^{\prime}$ and $\sigma^{\prime}$ rotated by a unitary $P$ (lines 6 through 8). When we calculate $\rho_{ii}$ and $\sigma_{ii}$, we are measuring over $\ket{\psi_i} = P\ket{i}$ and because $P$ is unitary, $\ket{\psi_i}$ is a unit vector. From that result, the maximum ratio $r$ of line 4 is the ratio for a particular pure state, which means that the result produced by the algorithm $\epsilon_{exp}^{j}$ is at most $\mathrm{PD}(\rho^{\prime}, \sigma_{j}^{\prime})$, since PD is no more than the supremum over all pure states (Proposition~\ref{prop:pd_pure_states}). Next, every leave-one-out pair satisfies $\tau(\rho, \sigma_j) = d_j \leq d = \max_j d_j$, so $(\rho, \sigma_j)$ is one of the pairs covered by the supremum that defines $\epsilon^{d}$, and thus $\mathrm{PD}(\rho^{\prime}, \sigma_{j}^{\prime}) \leq \epsilon^{d}$. On the other hand, Theorems~\ref{thm:epsilon_gad} through~\ref{thm:epsilon_dep} guarantee that the mechanism is $\epsilon_{theo}$-differentially private (Definition~\ref{def:qdp} with $\delta = 0$) for every pair of inputs at trace distance at most $d = \max_j d_j$, which includes every leave-one-out pair $(\rho, \sigma_j)$. Taking a single outcome $S = \{m\}$ in Definition~\ref{def:qdp}, the privacy loss (Definition~\ref{def:privacy_loss}) of every outcome of every measurement is at most $\epsilon_{theo}$, and since PD is the largest of these privacy losses (Definition~\ref{def:proportional_distance}), $\mathrm{PD}(\mathcal{M}(\rho), \mathcal{M}(\sigma)) \leq \epsilon_{theo}$ for every such pair. As $\epsilon^{d}$ is the supremum over exactly these pairs, $\epsilon^{d} \leq \epsilon_{theo}$. Associating these results, we find the final bound
+\begin{equation}
+  \epsilon_{exp}^{j} \leq \mathrm{PD}(\rho^{\prime}, \sigma_{j}^{\prime}) \leq \epsilon^{d} \leq \epsilon_{theo}
+  \label{eq:final_bound}
+\end{equation}
+for every row $j$, and therefore $\epsilon_{exp} \leq \epsilon^{d}\leq \epsilon_{theo}$.
+
+The upper bound $\epsilon_{theo}$ in \eqref{eq:final_bound} is not loose, since there is a pair at distance $d$ that reaches it. For DEP, take the pure state $\rho = \ket{0}\bra{0}$, with Bloch vector $(0, 0, 1)$, and $\sigma$ with Bloch vector $(0, 0, 1-2d)$, so that $\tau(\rho, \sigma) = d$. After the noise, the probability of measuring $\ket{1}$ is $1/4$ for $\rho^{\prime}$ and $1/4 + d/2$ for $\sigma^{\prime}$, so the privacy loss of that outcome is $\ln(1 + 2d)$, which is exactly $\epsilon_{theo}$ from Theorem~\ref{thm:epsilon_dep} with $p = 0.5$ and $D = 2$. Hence $\epsilon^{d} \geq \epsilon_{theo}$, and together with \eqref{eq:final_bound}, $\epsilon^{d} = \epsilon_{theo}$. The same holds for PAD and GAD with the pair placed on the equator, with Bloch vectors $(1, 0, 0)$ and $(1-2d, 0, 0)$, where these mechanisms shrink the Bloch vector the least.
+
+Analyzing the table some more we can see a couple more interesting results. The privacy budget computed for each mechanism holds for every column that $\epsilon_{DEP} < \epsilon_{PAD} < \epsilon_{GAD}$, this is a callback to our ``shrinking coefficient'' mentioned in Table~\ref{tab:shrinking_coefficient} and Theorems~\ref{thm:epsilon_gad} through~\ref{thm:epsilon_dep} because the $\epsilon$ increases with $s, d$ so if we hold $d$ constant then the results should align with the smallest to the biggest $s$ of Table~\ref{tab:shrinking_coefficient}. And in the case of the theo/exp ratio is $1.33 - 1.97$ for DEP, $1.53 - 2.54$ for PAD and $1.79 - 3.35$ for GAD so one could say the GAD is the loosest out of the three mechanisms.
+
+In terms of the distance we can observe that most of them are close to $10^{-3}$ for values ranging from $0.513$ to $0.806 \times 10^{-3}$. This can be explained if we write the states we are finding the distance from $\rho$ and $\sigma_j$ as
+\begin{equation}
+  \rho = \frac{1}{n}\sum_{i} \rho_i, \qquad \sigma_j = \frac{1}{n-1}\sum_{i \neq j} \rho_i
+  \label{eq:aggregates}
+\end{equation}
+but since everyone except data subject $j$ is just everyone minus the state of data subject $j$ we have
+\begin{equation}
+  \sum_{i \neq j} \rho_i = \sum_{i} \rho_i - \rho_j = n\rho - \rho_j
+  \label{eq:sum_except_j}
+\end{equation}
+from \eqref{eq:aggregates} we get
+\begin{equation}
+  \sigma_j = \frac{n\rho - \rho_j}{n-1}
+  \label{eq:sigma_j}
+\end{equation}
+we can rewrite \eqref{eq:sigma_j} in terms of the difference between $\rho$ and $\sigma_j$ to get
+\begin{equation}
+  \begin{aligned}
+    n\rho &= (n-1)\sigma_j + \rho_j, \\
+    \rho - \sigma_j &= \frac{\rho_j - \sigma_j}{n}
+  \end{aligned}
+  \label{eq:difference_neighbours}
+\end{equation}
+from here we can see that the difference between the two states is just the difference between the state of data subject $j$ and everyone else's over the number of data subjects.
+
+Then, calculating the distance $d_j$ with Definition~\ref{def:trace_distance}, we get
+\begin{equation}
+  d_j = \tau(\rho, \sigma_j) = \frac{1}{2}\Tr\abs{\rho - \sigma_j}
+  \label{eq:d_j}
+\end{equation}
+and simplifying with \eqref{eq:difference_neighbours} we get
+\begin{equation}
+  \begin{aligned}
+    d_j &= \frac{1}{2}\Tr\abs{\frac{\rho_j - \sigma_j}{n}} \\
+    &= \frac{1}{n}\cdot\frac{1}{2}\Tr\abs{\rho_j - \sigma_j} = \frac{\tau(\rho_j, \sigma_j)}{n}
+  \end{aligned}
+  \label{eq:d_j_person}
+\end{equation}
+
+and considering that the largest distance between two states in the Bloch sphere is 2 (so trace distance $\tau =1$), then at most the distance can become $\frac{1}{n} = 10^{-3}$. This can also give insights as to why even though \texttt{housing} and \texttt{other\_installment\_plans} have the same $K=3$ the proportions of the categories are different and thus the relationship between a single data subject against the rest changes and so does the worst $d$.
+
+Finally in Table~\ref{tab:central_results} we can observe that there is a row for the full 8 qubit side experiment. This experiment yielded a privacy budget almost 20x larger that the per qubit sum and in Section~\ref{sec:discussion_and_conclusion} we will discuss the implications this with regards to the release of the information.
+
+\subsubsection{Local Setting}
+
+Table~\ref{tab:local_results} shows the results of the local experiment for the variables selected. On the table we can find the number of categories $K$ each variable has, their maximum trace distance between two states, and the $\epsilon_{theo}$ and $\epsilon_{exp}$ for each variable.
+
+\begin{table*}[!t]
+  \caption{Results for the local setting experiment of finding the theoretical and experimental privacy budget $\epsilon_{theo}$ and $\epsilon_{exp}$}
+  \label{tab:local_results}
+  \centering
+  \begin{tabular}{lcccccccc}
+    \toprule
+    & & & \multicolumn{2}{c}{DEP} & \multicolumn{2}{c}{PAD} & \multicolumn{2}{c}{GAD} \\
+    \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(l){8-9}
+    Variable & $K$ & $\max_{c,c'} d_{cc'}$ & $\epsilon_{theo}$ & $\epsilon_{exp}$ & $\epsilon_{theo}$ & $\epsilon_{exp}$ & $\epsilon_{theo}$ & $\epsilon_{exp}$ \\
+    \midrule
+    \texttt{collateral}                        & 4  & 1     & 1.099 & 1.099 & 1.425 & 1.425 & 1.763 & 1.763 \\
+    \texttt{purpose}                           & 10 & 1     & 1.099 & 1.099 & 1.425 & 1.425 & 1.763 & 1.763 \\
+    \texttt{credit\_history}                   & 5  & 0.951 & 1.065 & 1.049 & 1.388 & 1.365 & 1.721 & 1.693 \\
+    \texttt{housing}                           & 3  & 0.866 & 1.005 & 0.962 & 1.318 & 1.257 & 1.645 & 1.567 \\
+    \texttt{other\_installment\_plans}         & 3  & 0.866 & 1.005 & 0.962 & 1.318 & 1.257 & 1.645 & 1.567 \\
+    \texttt{status\_account} (ordinal)         & 4  & 1     & 1.099 & 1.099 & 1.425 & 1.117 & 1.763 & 1.290 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  {\footnotesize For \texttt{status\_account}, the worst pair is $(0,3)$ for DEP and $(0,2)$ (or, equivalently, $(1,3)$) for PAD and GAD; for the categorical variables, every pair at the maximum distance gives the same $\epsilon$.\par}
+\end{table*}
+
+These results actually agree with the bound of \eqref{eq:final_bound}. In this setting we are actually looking directly at the states that each encoding will return. For categorical variables (not ordinal) which have an even number of categories (e.g., $K=4$ or $K=10$) then we are assured that there is going to be a pair of states $c, c^{\prime}$ whose distance along the equator is going to be maximal ($d=1$) measuring the two variables along X gives the ratio found in \eqref{eq:epsilon_measurement_replaced}. Which is equal for Theorems~\ref{thm:epsilon_gad} through \ref{thm:epsilon_dep} with $d=1$. For an odd number of categories (e.g., $K=3$) that bound is closer but never equal to the theoretical $\epsilon$ as the widest distance between a pair as $K$ grows will approach 1 but will never be exactly that.
+
+Along that line these results also agree with the fact that as was mentioned in Section~\ref{subsec:experiment_local_setting} this experiment does not depend on the data. We can observe this by comparing the variables \texttt{housing} and \texttt{other\_installment\_plans} in the central and local setting. For the central setting as it was already mentioned the privacy budgets change from one variable to the other even though the number of categories remains the same because the experiment cares about each data subject's category relative to the others. While in the local setting the experiment only cares about the worst distance between two encoded categories, and because for \texttt{housing} and \texttt{other\_installment\_plans} there is an equal number of categories then the encoding returns the same three possible states and the worst pair is the same in both.
+
+In the case of the ordinal variable \texttt{status\_account}, it is here that the true effects of the different encoding can be shown. The reader can recall from Section~\ref{subsec:encoding_variables} that this variable was encoded around the Y axis with a $RY$ gate, which leaves its states in the $x$--$z$ plane. Moreover, not all the mechanisms shrink the value of $x$ in the same proportion (recall Table~\ref{tab:shrinking_coefficient}) which means that, for example, for the worst pair that the experiment found, which is $120^{\circ}$ apart ($d=0.866$), the next thing that is going to matter is the shrinkage in $x$. For DEP these are the same, so the distance wins and the maximum is once again the poles. GAD and PAD agree with DEP on the poles, as there is no $x$ component between them and all three mechanisms shrink $z$ by the same factor of $0.5$, giving $\epsilon_{exp} = \ln 3$. However, since this encoding allows other pairs of categories to have an $x$ component, and GAD and PAD shrink $x$ less than $z$, a pair of categories not completely opposite to each other can give a larger $\epsilon$ ($1.290$ for GAD and $1.117$ for PAD). This is also why neither reaches its $\epsilon_{theo}$: the theorems have to cover the worst-case scenario for a given $d$, which is the pair of states that stays the furthest apart after shrinking. For GAD and PAD, this pair lies on the equator, which a variable like $\texttt{collateral}$ reaches while $\texttt{status\_account}$ does not.
+
+One last observation that has to be mentioned is that the local $\epsilon$ is about 1000 times that of the central $\epsilon$. This might, at first glance, look like the local setting is worse overall. However, the reader might remember the explanation in Section~\ref{sec:measurement_release} about copies and what the analyst has to do to read the information of both methods, and recall that on one the $\epsilon$ is consumed $N$ times per reading while in the local setting it is consumed once. In Section~\ref{sec:discussion_and_conclusion} we will discuss this topic further.
+
+\subsection{Measurement and Classical release of categorical variables}
+\label{subsec:measurement_results}
+
+The last results we are going to explore are the ones for the experiment of the local measurement and release of the data. In Table~\ref{tab:measurement_results} we can observe the expected values and standard deviations of $\hat{F}$ and $F_C$ for all mechanisms, including the control, which has no noise, as well as the $\epsilon_{meas}$ and the shrinking coefficient $s$ for each one. In Figure~\ref{fig:measurement_histograms} there are three histograms which compile the distributions that $F_B$ and the corrected $\hat{F}$ had.
+
+\begin{table*}[!t]
+  \caption{Results of the measurement experiments for the statistics $F_C$ and $\hat{F}$ for the 2000 repetitions}
+  \label{tab:measurement_results}
+  \centering
+  \begin{tabular}{lcccccccccc}
+    \toprule
+    & & & \multicolumn{2}{c}{$E[F_C]$} & \multicolumn{2}{c}{Std.\ dev.\ of $F_C$} & \multicolumn{2}{c}{$E[\hat{F}]$} & \multicolumn{2}{c}{Std.\ dev.\ of $\hat{F}$} \\
+    \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(l){10-11}
+    Mechanism & $s$ & $\epsilon_{meas}$ & Theo. & Sim. & Theo. & Sim. & Theo. & Sim. & Theo. & Sim. \\
+    \midrule
+    No noise (B: $F_B$) & --    & --    & --     & --     & --      & --      & 0.4500 & 0.4500 & 0.01044 & 0.01027 \\
+    DEP                 & 0.500 & 1.099 & 0.4750 & 0.4751 & 0.01465 & 0.01426 & 0.4500 & 0.4502 & 0.02931 & 0.02852 \\
+    PAD                 & 0.612 & 1.425 & 0.4694 & 0.4694 & 0.01404 & 0.01364 & 0.4500 & 0.4500 & 0.02293 & 0.02227 \\
+    GAD                 & 0.707 & 1.763 & 0.4646 & 0.4646 & 0.01340 & 0.01304 & 0.4500 & 0.4500 & 0.01895 & 0.01844 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{histograms.png}
+  \caption{Density histogram of the fraction of data subjects whose measured state was $\ket{+}$ without noise, $F_B$, and post noise and corrected, $\hat{F}$, for DEP, PAD and GAD (left to right)}
+  \label{fig:measurement_histograms}
+\end{figure*}
+
+We can observe that the mean value of $F_C$ matches the theory and, after the correction $\hat{F}$, the mean value returns to that of $F_B$ yet the standard deviation increases in all cases. The simulated standard deviations are all slightly below the theoretical ones, by $1.6\%$ (for $F_B$) up to $2.9\%$ (for $\hat{F}$ with PAD). Since $1/\sqrt{2R} \approx 1.6\%$ is the typical size of this error (one standard error), and about $95\%$ of runs fall within two standard errors ($3.2\%$), these differences are expected. Moreover, all of them deviate in the same direction because both branches share the same random numbers, so this is a single fluctuation rather than four independent ones.
+
+The change in the standard deviation is the real cost of privacy, which we will discuss further in Section~\ref{sec:discussion_and_conclusion}, but straight from the data of Table~\ref{tab:measurement_results} the reader can observe that each mechanism gives a standard deviation $2.78$, $2.17$ and $1.80$ times larger than $\mathrm{std}(F_B)$ in each respective case. This is thanks to the denominator of \eqref{eq:corrected_std}, which results in the corrected standard deviation being inversely proportional to the shrinking coefficient and thus a smaller $s$ (more shrinking) implies a larger std. This gives a reason to the ultimate trade-off of differential privacy: with a larger $s$ (less noise), the $\epsilon$ will be bigger as data subjects will be able to be distinguished more easily and, at the same time, the corrected $\hat{F}$ will have a more precise density.
+
+Lastly, the reader might have noticed that the values for $\epsilon_{meas}$ are the same values that resulted from $\epsilon_{exp}$ from the local setting experiment for \texttt{collateral}. This is thanks in part to Proposition~\ref{prop:post_processing} since the measurement itself will be a quantum operation and thus be bounded by the $\epsilon$ of the noise mechanism. Moreover, the variable \texttt{collateral} measured with $X$ will give complete distinction between the worst pair without noise (car and real estate). After noise, as shown in \eqref{eq:epsilon_measurement_replaced}, the value will be reached for the states which result in the longest trace distance $d=1$ apart.
+
+
+\section{Discussion and Conclusion}
+\label{sec:discussion_and_conclusion}
+
+
+The first contribution of this work was the encoding of the classical data: we took existing encoding methods and proposed a parametrization of each (Definitions~\ref{def:encoding_categorical} and~\ref{def:encoding_dense_angle}) that turns our classical data into quantum states. This encoding was later used in our proposed experiments to study the effects of differential privacy in quantum simulations.
+
+In the central setting experiment we found how far below the bound $\epsilon_{exp}$ falls, a bound that is not loose since $\epsilon^{d} = \epsilon_{theo}$ (Section~\ref{subsubsec:central_results}). Moreover, this bound was reached in the local setting for the categorical variables with even $K$, because within the encoded states there existed a pair of opposite pure states, whose distance $d = 1$ is the maximum possible. The central setting, on the other hand, was not able to reach that bound. Even though its leave-one-out pairs do reach the distance $d$, the aggregated states already sit inside the Bloch sphere, so their outcome probabilities are closer to those of the completely mixed state $\frac{I}{2}$ and change little after noise in relative terms when one participant is removed, which keeps the privacy loss small. With this in mind, $\epsilon_{exp}$ gave us insight as to the largest privacy loss that the dataset's leave-one-out pairs actually produce (central setting, data-dependent), and what privacy the encoding can produce (local setting, data-independent). However, $\epsilon_{exp}$ is not a privacy guarantee for the central setting as Definition~\ref{def:qdp} must hold for every pair at distance at most $d$, including pairs that are not in the dataset, and a different dataset could place its aggregate closer to the surface of the sphere. A data holder must therefore set the privacy budget to $\epsilon_{theo}$, and cannot use $\epsilon_{exp}$ instead.
+
+In the local setting, where each data subject is responsible for adding noise to their own data, the privacy budget is much bigger (about 1000 times that of the central setting). At first glance this might look like a straight argument to only use the central setting when protecting data; however, as seen in Section~\ref{sec:measurement_release}, this comes with a trade-off, since the data holder needs $N$ independent copies to read the central state (as a single measurement gives only one outcome), so the smaller $\epsilon$ is spent $N$ times, resulting in a total privacy budget of $N\epsilon$ (Corollary~\ref{cor:composition}). On the other hand, the bigger budget of the local mechanism is spent only once, as each data subject measures their own state a single time. For the single qubit of \texttt{collateral} under DEP and $N = 1000$ copies (the same number of outcomes the local release gets, one per data subject), neither method is clearly better: in the central setting $\epsilon_{tot} = 1000 \times 0.000608 = 0.608$, while in the local setting $\epsilon = 1.099$.
+
+Lastly, one might try to apply the noise directly on the full 8-qubit density matrix, as the DEP mechanism allows. However, the resulting $\epsilon$ is about 20 to 27 times bigger than the sum of the per-qubit budgets. This is because in Theorem~\ref{thm:epsilon_dep} $\epsilon$ grows with $D$: in Definition~\ref{def:dep}, a bigger $D$ spreads the identity term over more dimensions, so each direction receives only $p/D$ of the noise, while $\rho$ is still only compressed by a factor of $(1-p)$. Since this is also a central release, the same reasoning about measurement applies, and with $N = 1000$ copies the total budget becomes $\epsilon_{tot} = 1000 \times 0.199849 = 199.849$, which makes this method completely useless to protect the data.
+
+We also provided an approach to understand the true cost of privacy. As seen in Subsection~\ref{subsec:measurement_results}, after the noise and the correction the standard deviation of $\hat{F}$ increases, which means that the released values become more dispersed around the original mean. Both effects come from the same shrinking coefficient $s$: a smaller $s$ lowers $\epsilon_{meas}$, so an analyst has less chance of identifying a single data subject, but it also widens the standard deviation, so the analyst gets a less precise estimate.
+
+This work has two main limitations. First, the experiments were carried out on quantum simulators, where the noise channels are applied exactly through their Kraus operators. On real hardware these operations are more difficult to carry out, since they require extra environment qubits to produce the decoherence and measurement shots to estimate the resulting states. Second, the proposed encoding and the experiments to measure the privacy budget respond to specific choices: the German Credit dataset and a single set of noise parameters (Table~\ref{tab:parameters_experiments}).
+
+As future work we propose implementing the mechanisms on real hardware, parameter sweeps, a comparison with the Lifted QDP of Song et al.~\cite{song2025hybrid}, and joining these mechanisms with variational quantum circuits to build a private quantum machine learning pipeline.
+
+\clearpage
+\appendices
+
+\renewcommand{\thelemma}{\Alph{section}.\arabic{lemma}}
+\renewcommand{\theproposition}{\Alph{section}.\arabic{proposition}}
+
+\section{Per-qubit noise as a combined mechanism}
+\label{ap:composition_proof}
+
+In this appendix we prove Lemma~\ref{lem:product_channel} which is used in Section~\ref{sec:finding_epsilon} in order to allow for the addition of the $\epsilon_{theo}^{k}$ and $\epsilon_{exp}^{k}$ for the $k$ qubits by demonstrating that the tensor product of the outputs, $\bigotimes_i\mathcal{E}_i(\rho_i)$, is the same as the tensor product of the operations applied to the tensor product of the states, $(\bigotimes_{i}\mathcal{E}_i)(\bigotimes_{i}\rho_i)$.
+
+\begin{lemma}
+  Let $X_i$ and $U_i$ be linear operators on a vector space $\mathcal{H}_i$, for $i = 1, \dots, k$. Then
+  \[
+    \Big(\bigotimes_{i=1}^{k} X_i\Big)\Big(\bigotimes_{i=1}^{k} U_i\Big) = \bigotimes_{i=1}^{k} X_i U_i.
+  \]
+  \label{lem:mixed_product}
+\end{lemma}
+
+\begin{IEEEproof}
+  Two linear operators are equal if and only if they act in the same way on every vector of the space. The product vectors $e_1 \otimes \dots \otimes e_k$, with each $e_i$ taken from a basis of $\mathcal{H}_i$, span $\bigotimes_{i} \mathcal{H}_i$, and both sides are linear, so it is enough to compare them on these vectors. By the definition of the tensor product of operators, $(\bigotimes_i T_i)(\bigotimes_i v_i) = \bigotimes_i T_i v_i$~\cite[Eq.~(1.8)]{zwiebach2013tensor}.
+  Therefore
+  \begin{align*}
+    \Big(\bigotimes_{i} X_i\Big)\Big(\bigotimes_{i} U_i\Big)\Big(\bigotimes_{i} e_i\Big)
+    &= \Big(\bigotimes_{i} X_i\Big)\Big(\bigotimes_{i} U_i e_i\Big) \\
+    &= \bigotimes_{i} X_i U_i e_i \\
+    &= \Big(\bigotimes_{i} X_i U_i\Big)\Big(\bigotimes_{i} e_i\Big),
+  \end{align*}
+  so both operators agree on every product vector, and hence on all of $\bigotimes_i \mathcal{H}_i$.
+\end{IEEEproof}
+
+\begin{proposition}
+  Let $A_i$ be a linear operator and $\rho_i$ a density operator on $\mathcal{H}_i$, for $i = 1, \dots, k$. Then
+  \begin{align*}
+    \Big(\bigotimes_{i=1}^{k} A_i\Big)\Big(\bigotimes_{i=1}^{k} \rho_i\Big)&\Big(\bigotimes_{i=1}^{k} A_i\Big)^{\dagger} \\
+    &= \bigotimes_{i=1}^{k} A_i \rho_i A_i^{\dagger}.
+  \end{align*}
+  \label{prop:product_operation}
+\end{proposition}
+
+\begin{IEEEproof}
+  The adjoint of a tensor product is the tensor product of the adjoints, $(\bigotimes_i A_i)^{\dagger} = \bigotimes_i A_i^{\dagger}$~\cite[Sec.~1.1.2, Eq.~(1.75)]{watrous2018theory}.
+  Applying Lemma~\ref{lem:mixed_product} twice,
+  \begin{align*}
+    \Big(\bigotimes_{i} A_i\Big)\Big(\bigotimes_{i} \rho_i\Big)\Big(\bigotimes_{i} A_i^{\dagger}\Big)
+    &= \Big(\bigotimes_{i} A_i\Big)\Big(\bigotimes_{i} \rho_i A_i^{\dagger}\Big) \\
+    &= \bigotimes_{i} A_i \rho_i A_i^{\dagger}.
+  \end{align*}
+\end{IEEEproof}
+
+
+\begin{IEEEproof}[Proof of Lemma~\ref{lem:product_channel}]
+  The operation $\bigotimes_i \mathcal{E}_i$ has Kraus operators $E_{1,a_1} \otimes \dots \otimes E_{k,a_k}$, one for each choice of indices $a_1, \dots, a_k$. Applying Proposition~\ref{prop:product_operation} to each term, and then the distributivity (multilinearity) of the tensor product over sums,
+  \begin{align*}
+    &\Big(\bigotimes_{i} \mathcal{E}_i\Big)\Big(\bigotimes_{i} \rho_i\Big) \\
+    &\quad= \sum_{a_1, \dots, a_k} \Big(\bigotimes_{i} E_{i,a_i}\Big)\Big(\bigotimes_{i} \rho_i\Big)\Big(\bigotimes_{i} E_{i,a_i}\Big)^{\dagger} \\
+    &\quad= \sum_{a_1, \dots, a_k} \bigotimes_{i} E_{i,a_i}\, \rho_i\, E_{i,a_i}^{\dagger} \\
+    &\quad= \bigotimes_{i} \sum_{a_i} E_{i,a_i}\, \rho_i\, E_{i,a_i}^{\dagger}
+    = \bigotimes_{i} \mathcal{E}_i(\rho_i).
+  \end{align*}
+\end{IEEEproof}
+
+\section{Details of the selected variables}
+\label{ap:selected_features}
+
+This appendix compiles the details of the variables that were selected for use in the quantum experiments. Table~\ref{tab:variables_descriptions} compiles their name, type and description, Table~\ref{tab:label_categorical} the labels given to each categorical variable's categories using the scikit-learn Python library, and Table~\ref{tab:phik_numerical_ordinal} the $\phi_{K}$ correlation results for all combinations of numerical and ordinal variables, as well as their worst correlation between the two pairs.
+
+\begin{table*}[!t]
+  \caption{Description of the selected variables.}
+  \label{tab:variables_descriptions}
+  \centering
+  \begin{tabular}{llp{0.5\textwidth}}
+    \toprule
+    Name & Type & Description \\
+    \midrule
+    \texttt{status\_account}           & Categorical (Ordinal)     & Status of the existing checking account, in DM (Deutsche Marks) \\
+    \texttt{month\_duration}           & Numerical   & Duration of the credit in months \\
+    \texttt{credit\_amount}            & Numerical   & Credit amount \\
+    \texttt{collateral}                & Categorical & Possible collateral for the loan \\
+    \texttt{purpose}                   & Categorical & Purpose of the credit \\
+    \texttt{credit\_history}           & Categorical & Credit history of the applicant \\
+    \texttt{housing}                   & Categorical & Current housing situation (rented, owned, or free) \\
+    \texttt{years\_employment}         & Categorical (Ordinal)     & Length of time in current employment \\
+    \texttt{status\_savings}           & Categorical (Ordinal)     & Status of the savings account, in DM (Deutsche Marks) \\
+    \texttt{other\_installment\_plans} & Categorical & Whether the client has other installment plans \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{table*}[!t]
+  \caption{Assignment of the label given to each categorical variable's category}
+  \label{tab:label_categorical}
+  \centering
+  \begin{tabular}{llc}
+    \toprule
+    Variable & Category & Label \\
+    \midrule
+    \multirow{4}{*}{\texttt{collateral}}
+    & car & 0 \\
+    & none & 1 \\
+    & real estate & 2 \\
+    & savings agreement/life insurance & 3 \\
+    \midrule
+    \multirow{10}{*}{\texttt{purpose}}
+    & business & 0 \\
+    & car (new) & 1 \\
+    & car (used) & 2 \\
+    & domestic appliances & 3 \\
+    & education & 4 \\
+    & furniture/equipment & 5 \\
+    & others & 6 \\
+    & radio/television & 7 \\
+    & repairs & 8 \\
+    & retraining & 9 \\
+    \midrule
+    \multirow{5}{*}{\texttt{credit\_history}}
+    & all credits at this bank paid back duly & 0 \\
+    & critical account/ other credits existing (not at this bank) & 1 \\
+    & delay in paying off in the past & 2 \\
+    & existing credits paid back duly till now & 3 \\
+    & no credits taken/ all credits paid back duly & 4 \\
+    \midrule
+    \multirow{3}{*}{\texttt{housing}}
+    & for free & 0 \\
+    & own & 1 \\
+    & rent & 2 \\
+    \midrule
+    \multirow{3}{*}{\texttt{other\_installment\_plans}}
+    & bank & 0 \\
+    & none & 1 \\
+    & stores & 2 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+  \caption{Comparison of variable pairs and PhiK metrics}
+  \label{tab:phik_numerical_ordinal}
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lllrrr@{}}
+    \toprule
+    & & & \multicolumn{3}{c}{$\phi_K$} \\
+    \cmidrule(l){4-6}
+    Alone & First pair & Second pair & First pair & Second pair & Worst \\
+    \midrule
+    \texttt{status\_account} & \texttt{status\_savings}, \texttt{month\_duration} & \texttt{years\_employment}, \texttt{credit\_amount} & 0.000 & 0.043 & 0.043 \\
+    \texttt{credit\_amount} & \texttt{status\_account}, \texttt{years\_employment} & \texttt{status\_savings}, \texttt{month\_duration} & 0.088 & 0.000 & 0.088 \\
+    \texttt{status\_savings} & \texttt{status\_account}, \texttt{month\_duration} & \texttt{years\_employment}, \texttt{credit\_amount} & 0.091 & 0.043 & 0.091 \\
+    \texttt{status\_account} & \texttt{status\_savings}, \texttt{credit\_amount} & \texttt{years\_employment}, \texttt{month\_duration} & 0.092 & 0.065 & 0.092 \\
+    \texttt{years\_employment} & \texttt{status\_account}, \texttt{month\_duration} & \texttt{status\_savings}, \texttt{credit\_amount} & 0.091 & 0.092 & 0.092 \\
+    \texttt{month\_duration} & \texttt{status\_account}, \texttt{years\_employment} & \texttt{status\_savings}, \texttt{credit\_amount} & 0.088 & 0.092 & 0.092 \\
+    \texttt{status\_savings} & \texttt{status\_account}, \texttt{credit\_amount} & \texttt{years\_employment}, \texttt{month\_duration} & 0.114 & 0.065 & 0.114 \\
+    \texttt{years\_employment} & \texttt{status\_account}, \texttt{credit\_amount} & \texttt{status\_savings}, \texttt{month\_duration} & 0.114 & 0.000 & 0.114 \\
+    \texttt{credit\_amount} & \texttt{status\_account}, \texttt{month\_duration} & \texttt{status\_savings}, \texttt{years\_employment} & 0.091 & 0.150 & 0.150 \\
+    \texttt{month\_duration} & \texttt{status\_account}, \texttt{credit\_amount} & \texttt{status\_savings}, \texttt{years\_employment} & 0.114 & 0.150 & 0.150 \\
+    \texttt{credit\_amount} & \texttt{status\_account}, \texttt{status\_savings} & \texttt{years\_employment}, \texttt{month\_duration} & 0.200 & 0.065 & 0.200 \\
+    \texttt{month\_duration} & \texttt{status\_account}, \texttt{status\_savings} & \texttt{years\_employment}, \texttt{credit\_amount} & 0.200 & 0.043 & 0.200 \\
+    \texttt{status\_account} & \texttt{status\_savings}, \texttt{years\_employment} & \texttt{credit\_amount}, \texttt{month\_duration} & 0.150 & 0.689 & 0.689 \\
+    \texttt{status\_savings} & \texttt{status\_account}, \texttt{years\_employment} & \texttt{credit\_amount}, \texttt{month\_duration} & 0.088 & 0.689 & 0.689 \\
+    \texttt{years\_employment} & \texttt{status\_account}, \texttt{status\_savings} & \texttt{credit\_amount}, \texttt{month\_duration} & 0.200 & 0.689 & 0.689 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\clearpage
+\section*{Acknowledgments}
+\label{sec:acknowledgment}
+
+I want to thank Valérie, Juan Fernando and Ana for their help all throughout this semester as they helped me push the limits of what I think was possible for this project. I also want to thank my mom, dad and brother for their unconditional help not only in this semester but throughout all my hardships during my time in the university.
+
+\raggedright
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
 
 \EOD
 
