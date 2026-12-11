@@ -1,5 +1,6 @@
 \let\texyear\year % ieeeaccess.cls redefines \year, which breaks TikZ (quantikz)
 \documentclass{ieeeaccess}
+\usepackage{microtype}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
@@ -79,7 +80,22 @@ The rest of this paper is organized as follows. Section~\ref{sec:notation} fixes
 \section{Notation and Quantum Noise Channels}
 \label{sec:notation}
 
-We follow the standard notation of~\cite{Nielsen_Chuang_2010} and only fix here the notation specific to this paper. A qubit state is described either by its Bloch angles $\theta \in [0, \pi]$ and $\phi \in [0, 2\pi)$, with pure states $\ket{\psi} = \cos(\theta/2)\ket{0} + e^{i\phi}\sin(\theta/2)\ket{1}$, or by its Bloch vector $(x, y, z)$, with $\rho = (I + xX + yY + zZ)/2$~\cite{watrous_bloch_sphere}. We denote by $\tau(\rho, \sigma) = \frac{1}{2}\Tr\abs{\rho - \sigma}$ the trace distance between two states, which for qubits with Bloch vectors $\vec{u}$ and $\vec{v}$ equals $\frac{1}{2}\norm{\vec{u} - \vec{v}}$~\cite[Sec.~9.2.1]{Nielsen_Chuang_2010}.
+We follow the standard notation of~\cite{Nielsen_Chuang_2010} and only fix here the notation specific to this paper. A qubit state is described either by its Bloch angles $\theta \in [0, \pi]$ and $\phi \in [0, 2\pi)$, with pure states
+\[
+  \ket{\psi} = \cos\frac{\theta}{2}\ket{0} + e^{i\phi}\sin\frac{\theta}{2}\ket{1},
+\]
+or by its Bloch vector $(x, y, z)$~\cite{watrous_bloch_sphere}, with
+\[
+  \rho = \frac{I + xX + yY + zZ}{2}.
+\]
+We denote by
+\[
+  \tau(\rho, \sigma) = \frac{1}{2}\Tr\abs{\rho - \sigma}
+\]
+the trace distance between two states, which for qubits with Bloch vectors $\vec{u}$ and $\vec{v}$ equals~\cite[Sec.~9.2.1]{Nielsen_Chuang_2010}
+\[
+  \tau(\rho, \sigma) = \frac{1}{2}\norm{\vec{u} - \vec{v}}.
+\]
 
 We use three types of noise as privacy mechanisms: generalized amplitude damping (GAD), phase-amplitude damping (PAD) and depolarizing (DEP) noise. Each one represents a distinct physical process, summarized in greater detail in~\cite{song2025hybrid, zhou2017differential}. We write $\mathcal{E}$ for a noise channel and $\mathcal{M}$ when the channel is used as a privacy mechanism.
 
@@ -306,11 +322,9 @@ dPD is the quantum counterpart of the privacy loss of Definition~\ref{def:privac
 \subsection{Related Work}
 \label{subsec:related_work}
 
-Dwork and Roth~\cite{dwork2014algorithmic} present the mathematical foundations and motivation of classical differential privacy. In the quantum setting, Zhou and Ying~\cite{zhou2017differential} define a framework of differential privacy for quantum operations and examine how different noise mechanisms change the protection given by the privacy budget $\epsilon$. Their theoretical bounds for the depolarizing, generalized amplitude damping and phase-amplitude damping mechanisms, together with their algorithm to compute $\epsilon$, are the basis of this work.
+Several works study which quantum noise mechanisms can provide QDP. Song et al.~\cite{song2025hybrid} test different QDP mechanisms, describe in detail the noise mechanisms that can provide differential privacy in the quantum setting, and propose Lifted QDP, which enhances the randomness induced in the quantum states. Yang et al.~\cite{yang2023improved} extend the analysis of the protection that quantum noise can offer in quantum-classical algorithms, identifying the noise mechanisms most and least likely to provide QDP. On the application side, Watkins et al.~\cite{watkins2023quantum} propose a hybrid quantum machine learning framework that allows differential privacy to be used during training.
 
-Other works study which quantum noise mechanisms can provide QDP. Song et al.~\cite{song2025hybrid} test different QDP mechanisms, describe in detail the noise mechanisms that can provide differential privacy in the quantum setting, and propose Lifted QDP, which enhances the randomness induced in the quantum states. Yang et al.~\cite{yang2023improved} extend the analysis of the protection that quantum noise can offer in quantum-classical algorithms, identifying the noise mechanisms most and least likely to provide QDP. On the application side, Watkins et al.~\cite{watkins2023quantum} propose a hybrid quantum machine learning framework that allows differential privacy to be used during training.
-
-Our work builds on the bounds and algorithm of Zhou and Ying~\cite{zhou2017differential}. Rather than proposing a new mechanism, we contrast their theoretical privacy budgets with experimental ones obtained from encoded classical data, in both the central and local settings.
+Rather than proposing a new mechanism, we contrast the theoretical privacy budgets of Zhou and Ying~\cite{zhou2017differential} with experimental ones obtained from encoded classical data, in both the central and local settings. We also study what happens to privacy when the noisy quantum data is measured and released as a classical statistic.
 
 \section{Data Processing and Analysis}
 \label{sec:data_processing_and_analysis}
